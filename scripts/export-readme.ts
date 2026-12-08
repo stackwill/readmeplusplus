@@ -49,13 +49,13 @@ function summarize(source: string): string {
 function buildFigure(): string {
   const rows = segments.map((segment) => {
     if (segment.kind === "slice") {
-      return `<div class="src row--slice"><b>&lt;!-- rpp:slice id="${segment.id}" --&gt;</b><span>${escapeText(summarize(segment.source))}</span></div><div class="arrow row--slice">→</div><div class="out out--slice">${segment.id}<small>image · 4 PNGs</small></div>`;
+      return `<div class="src row--slice"><b><span class="tag-long">&lt;!-- rpp:slice id="${segment.id}" --&gt;</span><span class="tag-short">slice "${segment.id}"</span></b><span class="sum">${escapeText(summarize(segment.source))}</span></div><div class="arrow row--slice">→</div><div class="out out--slice">${segment.id}<small>image · 4 PNGs</small></div>`;
     }
     const first = segment.source.split("\n").find((line) => line.trim()) ?? "";
     const heading = segment.source.match(/^##\s+(.+)$/m)?.[1];
-    return `<div class="src row--live"><b>&lt;!-- rpp:live --&gt;</b><span>${escapeText(first.slice(0, 44))}</span></div><div class="arrow row--live">→</div><div class="out out--live">${escapeText(heading ?? summarize(first))}<small>real Markdown</small></div>`;
+    return `<div class="src row--live"><b><span class="tag-long">&lt;!-- rpp:live --&gt;</span><span class="tag-short">live</span></b><span class="sum">${escapeText(first.slice(0, 44))}</span></div><div class="arrow row--live">→</div><div class="out out--live">${escapeText(heading ?? summarize(first))}<small>real Markdown</small></div>`;
   });
-  return `<div class="figure"><span class="label figure__head">README.source.md</span><span></span><span class="label figure__head">README.md on GitHub</span>${rows.join("")}</div>`;
+  return `<div class="figure"><span class="label figure__head">README.source.md</span><span></span><span class="label figure__head"><span class="wide">README.md on GitHub</span><span class="narrow">on GitHub</span></span>${rows.join("")}</div>`;
 }
 
 function fillTokens(markdown: string, id: string, heights: Record<string, number>): string {

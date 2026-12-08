@@ -54,7 +54,7 @@ function styles(theme: RenderTheme): string {
     .note--narrow { display: none; }
     @media (max-width: 500px) { .note--narrow { display: inline; } }
     .mono { font-family: ${MONO}; }
-    .label { color: var(--muted); font: 500 12px/1.3 ${MONO}; letter-spacing: .06em; text-transform: uppercase; }
+    .label { color: var(--muted); font: 500 13px/1.3 ${MONO}; letter-spacing: .06em; text-transform: uppercase; }
     code { padding: .15em .38em; border-radius: 6px; background: var(--code); color: var(--ink); font: .84em/1 ${MONO}; }
     .k-proof { color: var(--proof); }
     .k-live { color: var(--live); }
@@ -115,6 +115,7 @@ function styles(theme: RenderTheme): string {
     .out small { display: block; margin-top: 2px; color: var(--muted); font: 500 11px/1.3 ${MONO}; }
     .out--slice { border: 1.5px dashed var(--proof); background: repeating-linear-gradient(135deg, var(--proof-soft) 0 5px, transparent 5px 10px); }
     .out--live { border-left: 4px solid var(--live); background: var(--live-soft); }
+    .src .tag-short, .figure .narrow { display: none; }
     .row--slice { --c: var(--proof); }
     .row--live { --c: var(--live); }
 
@@ -145,16 +146,20 @@ function styles(theme: RenderTheme): string {
       .display .pp { display: block; top: 0; margin-top: .02em; }
       .tag { display: block; margin-top: 18px; }
       .tag p { font-size: 21px; }
-      .tag .label { display: none; }
+      .tag .label { display: block; margin-top: 14px; text-align: left; white-space: normal; }
+      .tag .label br { display: none; }
       .stickers { height: 130px; margin-top: 18px; }
       .sticker { font-size: calc(var(--s, 40px) * .72); }
       .sticker.wide-only { display: none; }
+      .sticker--end { left: auto !important; right: 6px; }
       .demos { grid-template-columns: 1fr; }
       .demo { min-height: 200px; }
       .demos__note .label:last-child { display: none; }
-      .figure { grid-template-columns: 1fr 22px 128px; }
+      .figure { grid-template-columns: 132px 22px 1fr; }
       .src { font-size: 12px; }
-      .src span { display: none; }
+      .src .sum, .figure .wide { display: none; }
+      .src .tag-long { display: none; }
+      .src .tag-short, .figure .narrow { display: inline; }
       .out { padding: 8px 9px; font-size: 13px; }
       .out small { font-size: 10.5px; }
       .end { display: block; }
