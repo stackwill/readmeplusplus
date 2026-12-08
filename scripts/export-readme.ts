@@ -40,8 +40,7 @@ function escapeText(value: string): string {
 function buildStack(heights: Record<string, number>): string {
   const layers = segments.map((segment) => {
     const height = segment.kind === "slice" ? heights[segment.id] ?? 500 : estimateLiveHeight(segment.source);
-    const firstLine = segment.kind === "live" ? segment.source.split("\n").find((line) => line.trim()) ?? "" : "";
-    const name = segment.kind === "slice" ? `${segment.id}.png` : firstLine.replace(/\*\*/g, "").slice(0, 24);
+    const name = segment.kind === "slice" ? `${segment.id}.png` : `live-${segment.index}.md`;
     return { kind: segment.kind, height, name };
   });
   const gap = Math.min(80, 330 / Math.max(1, layers.length - 1));

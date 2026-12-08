@@ -2,32 +2,35 @@
 <div class="hero">
 <h1 class="display">readme<span class="pp">++</span></h1>
 <div class="tag"><p>Your README, <b>designed</b>.<br>The parts people copy stay <i>real Markdown</i>.</p><span class="label">light + dark<br>desktop + phone</span></div>
-{{rpp.stack}}
 </div>
 
 <!-- rpp:live -->
-**Paste this into your coding agent** (Claude Code, Codex, Cursor and others):
+## Install with your agent
+
+Paste this into Claude Code, Codex, Cursor or any coding agent:
 
 ```text
-Read https://raw.githubusercontent.com/stackwill/readmeplusplus/main/INSTALL.md and follow it to give this repository a readme++ README.
+Read https://raw.githubusercontent.com/stackwill/readmeplusplus/main/INSTALL.md and follow it.
+Give this repository a readme++ README.
 ```
 
 <sub>It installs readme++, redesigns your README, keeps commands and links as real Markdown, and shows you the result before anything is committed. Prefer to do it yourself? See [INSTALL.md](INSTALL.md#by-hand).</sub>
 <!-- /rpp:live -->
 
 <!-- rpp:slice id="showcase" -->
+{{rpp.stack}}
 <div class="band">
-<div><span class="num">{{rpp.wide}}<small>px</small></span><span class="label">GitHub's column, exactly</span></div>
-<div><span class="num">{{rpp.narrow}}<small>px</small></span><span class="label">re-laid for phones</span></div>
-<div><span class="num">2<small>themes</small></span><span class="label">picked by GitHub</span></div>
-<div><span class="num">0<small>seams</small></span><span class="label">painted on the page colour</span></div>
+<div><span class="num">{{rpp.wide}}<small>px</small></span><span class="label">fits GitHub's column</span></div>
+<div><span class="num">{{rpp.narrow}}<small>px</small></span><span class="label">redrawn for phones</span></div>
+<div><span class="num">2<small>themes</small></span><span class="label">light and dark, automatic</span></div>
+<div><span class="num">0<small>seams</small></span><span class="label">blends into the page</span></div>
 </div>
 <div class="tiles">
 <div class="tile"><span class="label">Any typeface, any axis</span>
 <div class="ramp">
 <div><span style="font-stretch:75%">readme</span><span>wdth 75</span></div>
 <div><span style="font-stretch:100%">readme</span><span>wdth 100</span></div>
-<div><span style="font-stretch:125%">readme++</span><span>wdth 125</span></div>
+<div><span style="font-stretch:125%">readme</span><span>wdth 125</span></div>
 </div>
 </div>
 <div class="tile"><span class="label">Every slice, four ways</span>
