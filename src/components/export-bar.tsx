@@ -1,7 +1,9 @@
 import { buildWrapperReadme } from "../lib/readme-export";
+import { splitSource } from "../lib/segments";
 import { RENDER_THEMES, type RenderTheme } from "../lib/theme";
 
 interface ExportBarProps {
+  source: string;
   theme: RenderTheme;
   onThemeChange: (nextTheme: RenderTheme) => void;
 }
@@ -18,9 +20,9 @@ function downloadText(filename: string, text: string) {
   URL.revokeObjectURL(url);
 }
 
-export function ExportBar({ theme, onThemeChange }: ExportBarProps) {
+export function ExportBar({ source, theme, onThemeChange }: ExportBarProps) {
   const handleExport = () => {
-    downloadText("README.md", buildWrapperReadme());
+    downloadText("README.md", buildWrapperReadme(splitSource(source)));
   };
 
   return (

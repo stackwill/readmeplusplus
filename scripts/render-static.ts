@@ -13,6 +13,7 @@ const ALLOWED_ASSET_EXTENSIONS = new Set([
   ".png",
   ".svg",
   ".webp",
+  ".woff2",
 ]);
 
 interface StartStaticRendererOptions {
@@ -74,7 +75,11 @@ export async function startStaticRenderer({
         });
       }
 
-      const requestedPath = resolveRequestedPath(sourceDir, url.pathname);
+      const fromFonts = url.pathname.startsWith("/fonts/");
+      const requestedPath = resolveRequestedPath(
+        fromFonts ? resolve(process.cwd(), "public/fonts") : sourceDir,
+        fromFonts ? url.pathname.slice("/fonts".length) : url.pathname,
+      );
       if (!requestedPath || !isAllowedAssetPath(requestedPath)) {
         return new Response("Not found", { status: 404 });
       }

@@ -34,8 +34,9 @@ try {
   }
 
   await assertFileExists(resolve(successOutputDir, "README.md"));
-  await assertFileExists(resolve(successOutputDir, "assets/readme-light.png"));
-  await assertFileExists(resolve(successOutputDir, "assets/readme-dark.png"));
+  for (const variant of ["light", "dark", "light.narrow", "dark.narrow"]) {
+    await assertFileExists(resolve(successOutputDir, `assets/readme/slice-1.${variant}.png`));
+  }
 
   const brokenInputDir = resolve(tempRoot, "broken-input");
   await mkdir(brokenInputDir, { recursive: true });

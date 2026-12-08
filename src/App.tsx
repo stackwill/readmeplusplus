@@ -20,7 +20,7 @@ export default function App() {
             Compose, preview, and export GitHub-ready README imagery.
           </p>
         </div>
-        <ExportBar theme={theme} onThemeChange={setTheme} />
+        <ExportBar source={source} theme={theme} onThemeChange={setTheme} />
       </header>
 
       <section className="status-strip" aria-label="Workspace status">

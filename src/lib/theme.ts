@@ -1,70 +1,78 @@
 export type RenderTheme = "light" | "dark";
 
+/** GitHub's exact README page grounds. Slices paint nothing else, so the seam disappears. */
 export const GITHUB_PAGE_BACKGROUNDS: Record<RenderTheme, string> = {
   light: "#ffffff",
   dark: "#0d1117",
 } as const;
 
-export const GITHUB_RENDER_THEMES = {
+export interface RenderPalette {
+  colorScheme: "light" | "dark";
+  ground: string;
+  ink: string;
+  text: string;
+  muted: string;
+  line: string;
+  lineStrong: string;
+  subtle: string;
+  /** Proof magenta: marks things that are rendered pixels. */
+  proof: string;
+  proofSoft: string;
+  /** Native green: points at real, live Markdown. */
+  live: string;
+  liveSoft: string;
+  link: string;
+  code: string;
+  selection: string;
+}
+
+/** Colour tokens taken from GitHub's own Primer palette so slices sit inside the page. */
+export const GITHUB_RENDER_THEMES: Record<RenderTheme, RenderPalette> = {
   light: {
     colorScheme: "light",
-    panelBackground: "#f8fafc",
-    panelBorder: "#d0d7de",
-    panelShadow: "0 30px 80px rgba(15, 23, 42, 0.12)",
-    textPrimary: "#1f2328",
-    textSecondary: "#434d5a",
-    textMuted: "#57606a",
-    accent: "#0969da",
-    accentSoft: "rgba(9, 105, 218, 0.12)",
-    accentStrong: "#0550ae",
-    codeBackground: "#eef2ff",
-    codeBorder: "#c6d4f7",
-    rule: "#d8dee4",
-    quoteBorder: "#2f81f7",
-    quoteBackground: "rgba(9, 105, 218, 0.07)",
-    tableHeader: "#f3f4f6",
+    ground: "#ffffff",
+    ink: "#1f2328",
+    text: "#1f2328",
+    muted: "#59636e",
+    line: "#d1d9e0",
+    lineStrong: "#818b98",
+    subtle: "#f6f8fa",
+    proof: "#bf3989",
+    proofSoft: "rgba(191, 57, 137, 0.1)",
+    live: "#1a7f37",
+    liveSoft: "rgba(26, 127, 55, 0.1)",
+    link: "#0969da",
+    code: "#f6f8fa",
     selection: "rgba(9, 105, 218, 0.18)",
   },
   dark: {
     colorScheme: "dark",
-    panelBackground: "#161b22",
-    panelBorder: "#30363d",
-    panelShadow: "0 30px 80px rgba(1, 4, 9, 0.55)",
-    textPrimary: "#e6edf3",
-    textSecondary: "#c9d1d9",
-    textMuted: "#8b949e",
-    accent: "#58a6ff",
-    accentSoft: "rgba(88, 166, 255, 0.12)",
-    accentStrong: "#79c0ff",
-    codeBackground: "#0f1724",
-    codeBorder: "#253041",
-    rule: "#21262d",
-    quoteBorder: "#58a6ff",
-    quoteBackground: "rgba(31, 111, 235, 0.12)",
-    tableHeader: "#11161d",
-    selection: "rgba(88, 166, 255, 0.2)",
+    ground: "#0d1117",
+    ink: "#f0f6fc",
+    text: "#f0f6fc",
+    muted: "#9198a1",
+    line: "#3d444d",
+    lineStrong: "#656c76",
+    subtle: "#151b23",
+    proof: "#db61a2",
+    proofSoft: "rgba(219, 97, 162, 0.14)",
+    live: "#3fb950",
+    liveSoft: "rgba(63, 185, 80, 0.14)",
+    link: "#4493f8",
+    code: "#151b23",
+    selection: "rgba(68, 147, 248, 0.25)",
   },
-} as const satisfies Record<
-  RenderTheme,
-  {
-    colorScheme: "light" | "dark";
-    panelBackground: string;
-    panelBorder: string;
-    panelShadow: string;
-    textPrimary: string;
-    textSecondary: string;
-    textMuted: string;
-    accent: string;
-    accentSoft: string;
-    accentStrong: string;
-    codeBackground: string;
-    codeBorder: string;
-    rule: string;
-    quoteBorder: string;
-    quoteBackground: string;
-    tableHeader: string;
-    selection: string;
-  }
->;
+};
 
 export const RENDER_THEMES: readonly RenderTheme[] = ["light", "dark"] as const;
+
+/** GitHub's README column: 838 px on desktop. Narrow slices serve phones and tablets. */
+export const SLICE_WIDTHS = {
+  wide: { width: 838, scale: 2 },
+  narrow: { width: 380, scale: 3 },
+} as const;
+
+export type SliceSize = keyof typeof SLICE_WIDTHS;
+
+/** Below this viewport width GitHub's README column is 570 px or less, so narrow slices win. */
+export const NARROW_MEDIA_MAX = 1011;
