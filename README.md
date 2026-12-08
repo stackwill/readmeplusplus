@@ -73,7 +73,7 @@ Open the editor with a live preview using `bun run dev`. The built-in parts live
 <picture>
   <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/end.dark.narrow.38ceea1423.png">
   <source media="(max-width: 1011px)" srcset="./assets/readme/end.light.narrow.f52383daad.png">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/end.dark.f341fc255f.png">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/end.light.43b8efe214.png">
-  <img alt="readme++ 3 SLICES · 2 LIVE BLOCKS GITHUB'S OWN TYPEFACES" src="./assets/readme/end.light.43b8efe214.png" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/end.dark.f8f6490a46.png">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/end.light.841704f64e.png">
+  <img alt="readme++ 3 SLICES · 2 LIVE BLOCKS GITHUB'S OWN TYPEFACES" src="./assets/readme/end.light.841704f64e.png" width="100%">
 </picture>

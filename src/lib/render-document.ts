@@ -136,7 +136,7 @@ function styles(theme: RenderTheme): string {
 
     /* ---------- End ---------- */
     .end { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-top: 8px; }
-    .end__logo { margin: 0 0 0 -.05em; color: var(--line-strong); font: 900 112px/.84 ${DISPLAY}; font-stretch: 125%; letter-spacing: -.05em; white-space: nowrap; }
+    .end__logo { margin: 0 0 0 -.05em; color: var(--line-strong); font: 900 92px/.84 ${DISPLAY}; font-stretch: 125%; letter-spacing: -.05em; white-space: nowrap; }
     .end__logo span { color: var(--proof); letter-spacing: -.12em; }
     .end__meta { display: grid; justify-items: end; gap: 10px; padding-bottom: 6px; text-align: right; white-space: nowrap; }
     .reg { display: block; }
