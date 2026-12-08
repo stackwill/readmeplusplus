@@ -3,7 +3,7 @@ import { dirname, extname, relative, resolve } from "node:path";
 import { chromium, type Browser, type Page } from "playwright";
 import { buildWrapperReadme, README_ASSET_DIR, sliceAssetPath } from "../src/lib/readme-export";
 import { getSliceDocument } from "../src/lib/render-document";
-import { estimateLiveHeight, splitSource, type Segment } from "../src/lib/segments";
+import { splitSource, type Segment } from "../src/lib/segments";
 import { SLICE_WIDTHS, type RenderTheme, type SliceSize } from "../src/lib/theme";
 
 const input = process.argv[2];
@@ -36,32 +36,32 @@ function escapeText(value: string): string {
   return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }
 
-/** This README's real layers as flat sheets, pulled apart in an isometric stack. Heights follow the real render. */
-function buildStack(heights: Record<string, number>): string {
-  const layers = segments.map((segment) => {
-    const height = segment.kind === "slice" ? heights[segment.id] ?? 500 : estimateLiveHeight(segment.source);
-    const name = segment.kind === "slice" ? `${segment.id}.png` : `live-${segment.index}.md`;
-    return { kind: segment.kind, height, name };
+function summarize(source: string): string {
+  const text = source
+    .replace(/<[^>]+>/g, " ")
+    .replace(/[`*_#>|]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return text.length > 44 ? `${text.slice(0, 43)}…` : text;
+}
+
+/** Source blocks on the left, what GitHub shows on the right: generated from this file's real segments. */
+function buildFigure(): string {
+  const rows = segments.map((segment) => {
+    if (segment.kind === "slice") {
+      return `<div class="src row--slice"><b>&lt;!-- rpp:slice id="${segment.id}" --&gt;</b><span>${escapeText(summarize(segment.source))}</span></div><div class="arrow row--slice">→</div><div class="out out--slice">${segment.id}<small>image · 4 PNGs</small></div>`;
+    }
+    const first = segment.source.split("\n").find((line) => line.trim()) ?? "";
+    const heading = segment.source.match(/^##\s+(.+)$/m)?.[1];
+    return `<div class="src row--live"><b>&lt;!-- rpp:live --&gt;</b><span>${escapeText(first.slice(0, 44))}</span></div><div class="arrow row--live">→</div><div class="out out--live">${escapeText(heading ?? summarize(first))}<small>real Markdown</small></div>`;
   });
-  const gap = Math.min(80, 330 / Math.max(1, layers.length - 1));
-  const sheets = layers.map((layer, index) => {
-    const h = Math.round(Math.max(60, Math.min(170, layer.height * 0.15)));
-    const z = Math.round((layers.length - 1 - index) * gap);
-    const lines = Math.max(1, Math.floor((h - 40) / 11));
-    const bars = Array.from({ length: lines }, (_, i) => {
-      const big = layer.kind === "slice" && index === 0 && i === 0;
-      const width = big ? 78 : 30 + ((i * 37 + index * 23) % 62);
-      return `<i class="${big ? "big" : ""}" style="width:${width}%"></i>`;
-    }).join("");
-    return `<div class="sheet sheet--${layer.kind}" style="top:${-h / 2}px;height:${h}px;transform:translateZ(${z}px)"><div class="sheet__face"><span class="sheet__name">${escapeText(layer.name)}</span><div class="sheet__lines">${bars}</div></div></div>`;
-  });
-  return `<div class="stackfig" aria-hidden="true"><div class="stackfig__iso">${sheets.join("")}</div><span class="note" style="left:0;top:8px">this README, taken apart ↘</span><div class="stackfig__key stackfig__key--l"><span class="key key--slice">rendered image</span><span class="key key--live">real Markdown</span></div><div class="stackfig__key stackfig__key--r"><span class="label">${layers.length} layers</span><span class="label">heights to scale</span></div></div>`;
+  return `<div class="figure"><span class="label figure__head">README.source.md</span><span></span><span class="label figure__head">README.md on GitHub</span>${rows.join("")}</div>`;
 }
 
 function fillTokens(markdown: string, id: string, heights: Record<string, number>): string {
   const pngs = slices.length * 4;
   return markdown
-    .replaceAll("{{rpp.stack}}", buildStack(heights))
+    .replaceAll("{{rpp.figure}}", buildFigure())
     .replaceAll("{{rpp.slices}}", String(slices.length))
     .replaceAll("{{rpp.lives}}", String(lives.length))
     .replaceAll("{{rpp.pngs}}", String(pngs))

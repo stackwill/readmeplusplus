@@ -53,10 +53,12 @@ Built-in classes you can use inside slices (see `~/.readmeplusplus/src/lib/rende
 | --- | --- |
 | `display` + `pp` | Huge display title; `<span class="pp">` colours part of it in the accent |
 | `tag` | Tagline row under the title; `<b>` is accent pink, `<i>` is live green |
+| `stickers` + `sticker` | Rotated glyph stickers for colour; set `--c`, `--s`, `--r` and `left`/`top` per sticker |
+| `demos` + `demo` | A two-column gallery of cards |
 | `label`, `note` | Small mono label; handwritten-style margin note |
-| `band` + `num` | A row of big numbers with labels |
-| `tiles`, `tile`, `ramp`, `law` | Poster layouts |
-| `end`, `end__logo` | Closing logo |
+| `end` + `end__logo` | Closing logo |
+
+Below the visual top, write a normal, complete README in live blocks: install, usage, configuration, limits and credits. Keep the images for the hero and for moments that explain or show something.
 
 A slice may also contain its own `<style>` block, inline SVG and images. Image paths are resolved next to `README.source.md`.
 

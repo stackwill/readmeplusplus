@@ -82,22 +82,3 @@ export function splitSource(source: string): Segment[] {
 
   return segments;
 }
-
-/** Rough height of a live island as GitHub draws it, in CSS px at 838 px wide. Used only by the map figure. */
-export function estimateLiveHeight(source: string): number {
-  let height = 0;
-  let inFence = false;
-  for (const line of source.split("\n")) {
-    if (line.startsWith("```")) {
-      height += inFence ? 16 : 32;
-      inFence = !inFence;
-      continue;
-    }
-    if (inFence) height += 22;
-    else if (/^#{1,6}\s/.test(line)) height += 64;
-    else if (/^\|/.test(line)) height += line.includes("---") ? 0 : 38;
-    else if (!line.trim()) height += 6;
-    else height += Math.max(1, Math.ceil(line.length / 105)) * 24 + 6;
-  }
-  return Math.round(height);
-}
