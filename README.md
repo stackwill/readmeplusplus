@@ -17,9 +17,10 @@
 Paste this into Claude Code, Codex, Cursor or any coding agent:
 
 ```text
-Give this repo a readme++ README.
-Follow INSTALL.md from
-github.com/stackwill/readmeplusplus
+Give this repo a readme++
+README. Follow INSTALL.md in
+stackwill/readmeplusplus
+on GitHub.
 ```
 
 Your agent installs readme++, turns your README into a designed one, checks every rendered image itself, and shows you the result before anything is committed. Prefer doing it by hand? See [Write your own](#write-your-own) and [INSTALL.md](INSTALL.md#by-hand).
