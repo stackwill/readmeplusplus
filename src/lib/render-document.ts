@@ -73,8 +73,8 @@ function styles(theme: RenderTheme): string {
     .tag .label { text-align: right; }
 
     /* The exploded stack: this README's real layers, lying flat, pulled apart. */
-    .stackfig { position: relative; height: 470px; margin: 0 0 30px; }
-    .stackfig__iso { position: absolute; top: 268px; left: 50%; width: 330px; transform-style: preserve-3d; transform: translateX(-50%) rotateX(58deg) rotateZ(-38deg); }
+    .stackfig { position: relative; height: 440px; margin: 0 0 24px; }
+    .stackfig__iso { position: absolute; top: 332px; left: 50%; width: 330px; transform-style: preserve-3d; transform: translateX(-50%) rotateX(58deg) rotateZ(-38deg); }
     .sheet { position: absolute; left: 0; width: 330px; transform-style: preserve-3d; }
     .sheet__face { position: absolute; inset: 0; padding: 12px 14px; overflow: hidden; }
     .sheet--slice .sheet__face { border: 1.5px solid var(--proof); background: var(--ground); background-image: repeating-linear-gradient(135deg, var(--proof-soft) 0 5px, transparent 5px 10px); }
@@ -88,7 +88,7 @@ function styles(theme: RenderTheme): string {
     .sheet--live .sheet__lines { color: var(--live); }
     .sheet__lines i.big { height: 16px; opacity: .55; }
     .stackfig__key { position: absolute; display: grid; gap: 6px; }
-    .stackfig__key--l { left: 0; bottom: 20px; }
+    .stackfig__key--l { left: 0; top: 40px; }
     .stackfig__key--r { right: 0; top: 18px; text-align: right; }
     .key { display: inline-flex; align-items: center; gap: 8px; font: 500 12px/1.2 ${MONO}; letter-spacing: .03em; }
     .key::before { width: 14px; height: 14px; content: ""; }
@@ -102,6 +102,7 @@ function styles(theme: RenderTheme): string {
     .band { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .band > div { padding: 22px 0 20px 20px; }
     .band > div:first-child { padding-left: 0; }
+    .stackfig__key--r, .tag .label, .end__meta { padding-right: 4px; }
     .band > div + div { border-left: 1px solid var(--line); }
     .num { display: block; color: var(--ink); font: 900 64px/.9 ${SANS}; font-stretch: 125%; letter-spacing: -.05em; }
     .num small { margin-left: 4px; color: var(--proof); font: 600 14px/1 ${MONO}; letter-spacing: 0; }
@@ -165,7 +166,7 @@ function styles(theme: RenderTheme): string {
       .stackfig { height: 370px; margin: 0 0 20px; }
       .stackfig__iso { top: 218px; transform: translateX(-50%) scale(.66) rotateX(58deg) rotateZ(-38deg); }
       .stackfig__key--r { display: none; }
-      .stackfig__key--l { bottom: 6px; }
+      .stackfig__key--l { top: auto; bottom: 6px; }
       .stackfig .note { display: none; }
       .band { grid-template-columns: 1fr 1fr; }
       .band > div:nth-child(3) { padding-left: 0; border-left: 0; }
@@ -180,7 +181,7 @@ function styles(theme: RenderTheme): string {
       .ramp span:last-child { display: none; }
       .law { flex-direction: column; align-items: flex-start; gap: 2px; }
       .law span { font-size: 16vw; }
-      .law .plus { display: none; }
+      .law .plus { font-size: 10vw; line-height: .6; }
       .end { display: block; }
       .end__logo { font-size: 17.5vw; }
       .end__meta { justify-items: start; margin-top: 18px; text-align: left; }

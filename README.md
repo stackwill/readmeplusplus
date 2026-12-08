@@ -3,9 +3,9 @@
 <picture>
   <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/hero.dark.narrow.c367b53870.png">
   <source media="(max-width: 1011px)" srcset="./assets/readme/hero.light.narrow.ab2daa9124.png">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/hero.dark.723360ec82.png">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/hero.light.d7ba4adfe0.png">
-  <img alt="readme++ Your README, designed. The parts people copy stay real Markdown. LIGHT + DARK DESKTOP + PHONE" src="./assets/readme/hero.light.d7ba4adfe0.png" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/hero.dark.e6a4ac2960.png">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/hero.light.e827608d7a.png">
+  <img alt="readme++ Your README, designed. The parts people copy stay real Markdown. A README COMPILER FOR GITHUB" src="./assets/readme/hero.light.e827608d7a.png" width="100%">
 </picture>
 
 ## Install with your agent
@@ -13,18 +13,18 @@
 Paste this into Claude Code, Codex, Cursor or any coding agent:
 
 ```text
-Read https://raw.githubusercontent.com/stackwill/readmeplusplus/main/INSTALL.md and follow it.
 Give this repository a readme++ README.
+Follow https://raw.githubusercontent.com/stackwill/readmeplusplus/main/INSTALL.md
 ```
 
-<sub>It installs readme++, redesigns your README, keeps commands and links as real Markdown, and shows you the result before anything is committed. Prefer to do it yourself? See [INSTALL.md](INSTALL.md#by-hand).</sub>
+Your agent installs readme++, redesigns your README and shows you the result before anything is committed. Prefer doing it by hand? [Read INSTALL.md](INSTALL.md#by-hand).
 
 <picture>
-  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/showcase.dark.narrow.6d2354a8c9.png">
-  <source media="(max-width: 1011px)" srcset="./assets/readme/showcase.light.narrow.c59ecbf2e7.png">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/showcase.dark.bf3c3b8764.png">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/showcase.light.8c1411a79d.png">
-  <img alt="838px FITS GITHUB'S COLUMN 380px REDRAWN FOR PHONES 2themes LIGHT AND DARK, AUTOMATIC 0seams BLENDS INTO THE PAGE ANY TYPEFACE, ANY AXIS readme wdth 75 readme wdth 100 readme wdth 125 EVERY SLICE, FOUR WAYS Aa+ dark · 838 Aa + 380 Aa+ light · 838 Aa + 380 pixels + markdown" src="./assets/readme/showcase.light.8c1411a79d.png" width="100%">
+  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/showcase.dark.narrow.d26092f6ea.png">
+  <source media="(max-width: 1011px)" srcset="./assets/readme/showcase.light.narrow.c676c59ec5.png">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/showcase.dark.bcceb75f54.png">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/showcase.light.9932b87913.png">
+  <img alt="838px FITS GITHUB'S COLUMN 380px REDRAWN FOR PHONES 2themes LIGHT AND DARK, AUTOMATIC 4images PER SLICE, ALL AUTOMATIC ANY TYPEFACE, ANY AXIS readme wdth 75 readme wdth 100 readme wdth 125 EVERY SLICE, FOUR WAYS Aa+ dark · 838 Aa + 380 Aa+ light · 838 Aa + 380 pixels + markdown" src="./assets/readme/showcase.light.9932b87913.png" width="100%">
 </picture>
 
 <details>
@@ -71,9 +71,9 @@ Open the editor with a live preview using `bun run dev`. The built-in parts live
 </details>
 
 <picture>
-  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/end.dark.narrow.ad7c52bc53.png">
-  <source media="(max-width: 1011px)" srcset="./assets/readme/end.light.narrow.d67e8f1ea9.png">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/end.dark.c7e123e412.png">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/end.light.49e7599def.png">
-  <img alt="readme++ 3 SLICES · 2 LIVE BLOCKS SET IN GITHUB'S OWN TYPEFACES" src="./assets/readme/end.light.49e7599def.png" width="100%">
+  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/end.dark.narrow.38ceea1423.png">
+  <source media="(max-width: 1011px)" srcset="./assets/readme/end.light.narrow.f52383daad.png">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/end.dark.f341fc255f.png">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/end.light.43b8efe214.png">
+  <img alt="readme++ 3 SLICES · 2 LIVE BLOCKS GITHUB'S OWN TYPEFACES" src="./assets/readme/end.light.43b8efe214.png" width="100%">
 </picture>

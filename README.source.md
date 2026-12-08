@@ -1,7 +1,7 @@
 <!-- rpp:slice id="hero" -->
 <div class="hero">
 <h1 class="display">readme<span class="pp">++</span></h1>
-<div class="tag"><p>Your README, <b>designed</b>.<br>The parts people copy stay <i>real Markdown</i>.</p><span class="label">light + dark<br>desktop + phone</span></div>
+<div class="tag"><p>Your README, <b>designed</b>.<br>The parts people copy stay <i>real Markdown</i>.</p><span class="label">a README compiler<br>for GitHub</span></div>
 </div>
 
 <!-- rpp:live -->
@@ -10,11 +10,11 @@
 Paste this into Claude Code, Codex, Cursor or any coding agent:
 
 ```text
-Read https://raw.githubusercontent.com/stackwill/readmeplusplus/main/INSTALL.md and follow it.
 Give this repository a readme++ README.
+Follow https://raw.githubusercontent.com/stackwill/readmeplusplus/main/INSTALL.md
 ```
 
-<sub>It installs readme++, redesigns your README, keeps commands and links as real Markdown, and shows you the result before anything is committed. Prefer to do it yourself? See [INSTALL.md](INSTALL.md#by-hand).</sub>
+Your agent installs readme++, redesigns your README and shows you the result before anything is committed. Prefer doing it by hand? [Read INSTALL.md](INSTALL.md#by-hand).
 <!-- /rpp:live -->
 
 <!-- rpp:slice id="showcase" -->
@@ -23,7 +23,7 @@ Give this repository a readme++ README.
 <div><span class="num">{{rpp.wide}}<small>px</small></span><span class="label">fits GitHub's column</span></div>
 <div><span class="num">{{rpp.narrow}}<small>px</small></span><span class="label">redrawn for phones</span></div>
 <div><span class="num">2<small>themes</small></span><span class="label">light and dark, automatic</span></div>
-<div><span class="num">0<small>seams</small></span><span class="label">blends into the page</span></div>
+<div><span class="num">4<small>images</small></span><span class="label">per slice, all automatic</span></div>
 </div>
 <div class="tiles">
 <div class="tile"><span class="label">Any typeface, any axis</span>
@@ -93,8 +93,7 @@ Open the editor with a live preview using `bun run dev`. The built-in parts live
 <div class="end">
 <p class="end__logo">readme<span>++</span></p>
 <div class="end__meta">
-<svg class="reg" width="64" height="64" viewBox="0 0 96 96" aria-hidden="true"><g fill="none" style="stroke:var(--proof)" stroke-width="2"><circle cx="48" cy="48" r="30"/><circle cx="48" cy="48" r="16"/><path d="M48 4v88M4 48h88"/></g><circle cx="48" cy="48" r="6" style="fill:var(--proof)"/></svg>
 <span class="label">{{rpp.slices}} slices · {{rpp.lives}} live blocks</span>
-<span class="label">set in GitHub's own typefaces</span>
+<span class="label">GitHub's own typefaces</span>
 </div>
 </div>
