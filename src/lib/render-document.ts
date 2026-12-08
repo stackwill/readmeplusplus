@@ -196,7 +196,11 @@ export interface SliceMeta {
   id: string;
 }
 
+/** Crop marks and the "slice 01/04 · hero.png" label. Off for now: they break the visual continuity between slices. */
+export const SHOW_PROOF_MARKS = false;
+
 function sliceChrome(meta: SliceMeta | null): string {
+  if (!SHOW_PROOF_MARKS) return "";
   const slug = meta
     ? `<span class="slug" aria-hidden="true"><b>slice ${String(meta.index).padStart(2, "0")}/${String(meta.total).padStart(2, "0")}</b> · ${escapeHtml(meta.id)}.png</span>`
     : "";

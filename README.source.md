@@ -4,7 +4,7 @@
 <div class="trace"><span class="trace__src"><span>source</span># readme++</span><span class="note note--wide">one line of Markdown, compiled into the type above</span><span class="note note--narrow">↑ one line of Markdown</span></div>
 <p class="lede">Write your README as Markdown. The parts that need design are <em>rendered into images</em>. The parts people copy, click and search <strong>stay real Markdown</strong>. GitHub picks the right picture for its theme and the reader's screen.</p>
 <div class="legend">
-<div class="legend__item"><span class="swatch swatch--proof"></span><div><strong>Rendered</strong><p>A PNG slice, in light and dark and at desktop and phone widths. Crop marks show where each one is trimmed.</p></div></div>
+<div class="legend__item"><span class="swatch swatch--proof"></span><div><strong>Rendered</strong><p>A PNG slice, in light and dark and at desktop and phone widths.</p></div></div>
 <div class="legend__item"><span class="swatch swatch--live"></span><div><strong>Live</strong><p>Real Markdown that GitHub draws. Select it, copy it, link to it, find it with search.</p></div></div>
 </div>
 <div class="handoff"><svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="M6 1v15M1.5 11.5 6 16l4.5-4.5" fill="none" stroke-width="1.4" style="stroke:var(--live)"/></svg><span class="note note--live">live from here: the links below are real</span></div>
@@ -41,7 +41,7 @@ bun run export README.source.md .
 <li><strong>Cut</strong><p>The compiler reads <code>README.source.md</code> and cuts it at every live block. Each run of content between them becomes a slice.</p></li>
 <li><strong>Render</strong><p>Chromium draws each slice at {{rpp.wide}} px, the exact width of GitHub's README column, and again at {{rpp.narrow}} px for phones. Both widths come in light and dark.</p><div class="out"><span class="chip chip--proof">dark · {{rpp.wide}}</span><span class="chip chip--proof">light · {{rpp.wide}}</span><span class="chip chip--proof">dark · {{rpp.narrow}}</span><span class="chip chip--proof">light · {{rpp.narrow}}</span></div></li>
 <li><strong>Stitch</strong><p>It writes <code>README.md</code>: one <code>&lt;picture&gt;</code> per slice, and the live Markdown copied across untouched.</p><div class="out"><span class="chip chip--proof">&lt;picture&gt;</span><span class="chip chip--live">## Install</span><span class="chip chip--proof">&lt;picture&gt;</span><span class="chip chip--live">```bash</span></div></li>
-<li><strong>Let GitHub choose</strong><p>Media queries in each <code>&lt;picture&gt;</code> pick dark or light and wide or narrow. Every slice is painted on GitHub's own page colour, so the seams only show where the crop marks say they are.</p></li>
+<li><strong>Let GitHub choose</strong><p>Media queries in each <code>&lt;picture&gt;</code> pick dark or light and wide or narrow. Every slice is painted on GitHub's own page colour, so there is no visible seam between image and Markdown.</p></li>
 </ol>
 </div>
 
