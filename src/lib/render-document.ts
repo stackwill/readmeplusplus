@@ -45,12 +45,14 @@ function styles(theme: RenderTheme): string {
     .crop--tr { top: 0; right: 0; border-top-width: 1.5px; border-right-width: 1.5px; }
     .crop--bl { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; }
     .crop--br { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; }
-    .slug { position: absolute; top: 1px; right: 22px; color: var(--proof); font: 500 10.5px/12px ${MONO}; letter-spacing: .04em; white-space: nowrap; }
+    .slug { position: absolute; top: 1px; right: 22px; color: var(--proof); font: 500 12px/12px ${MONO}; letter-spacing: .03em; white-space: nowrap; }
     .slug b { font-weight: 700; }
 
     /* ---------- Shared bits ---------- */
     .note { color: var(--proof); font: 400 13px/1.4 ${NOTE}; letter-spacing: -.01em; }
     .note--live { color: var(--live); }
+    .note--narrow { display: none; }
+    @media (max-width: 500px) { .note--narrow { display: inline; } }
     .mono { font-family: ${MONO}; }
     .label { color: var(--muted); font: 500 11px/1.3 ${MONO}; letter-spacing: .06em; text-transform: uppercase; }
     code { padding: .15em .38em; border-radius: 6px; background: var(--code); color: var(--ink); font: .84em/1 ${MONO}; }
@@ -107,13 +109,13 @@ function styles(theme: RenderTheme): string {
     .chip--live { border-color: transparent; border-left: 3px solid var(--live); background: var(--live-soft); color: var(--live); }
 
     /* ---------- What a slice can hold ---------- */
-    .spec { display: grid; grid-template-columns: 7fr 5fr; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .spec { display: grid; grid-template-columns: 7fr 5fr; border-bottom: 1px solid var(--line); }
     .spec__type { padding: 22px 28px 24px 0; border-right: 1px solid var(--line); }
     .ramp { margin: 10px 0 0; }
     .ramp div { display: grid; grid-template-columns: 1fr 84px; align-items: baseline; border-bottom: 1px solid var(--line); }
     .ramp div:last-child { border-bottom: 0; }
     .ramp span:first-child { color: var(--ink); font: 800 50px/1.06 ${DISPLAY}; letter-spacing: -.035em; white-space: nowrap; }
-    .ramp span:last-child { color: var(--proof); font: 500 10.5px/1 ${MONO}; text-align: right; }
+    .ramp span:last-child { color: var(--proof); font: 500 12px/1 ${MONO}; text-align: right; }
     .slice .spec__list { margin: 0; padding: 0; list-style: none; }
     .spec__list li { padding: 18px 0 16px 26px; border-bottom: 1px solid var(--line); }
     .spec__list li:last-child { border-bottom: 0; }
@@ -130,7 +132,7 @@ function styles(theme: RenderTheme): string {
     .compare p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
 
     /* ---------- Colophon ---------- */
-    .end { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; padding-top: 22px; border-top: 1px solid var(--line); }
+    .end { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; padding-top: 30px; }
     .end__title { margin: 0 0 14px; color: var(--ink); font: 900 64px/.9 ${DISPLAY}; font-stretch: 125%; letter-spacing: -.045em; }
     .end__title span { color: var(--proof); }
     .end dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0; font-size: 14px; }
@@ -169,7 +171,8 @@ function styles(theme: RenderTheme): string {
       .legend__item p, .steps p, .spec__list p, .compare p, .anatomy__caption { font-size: 16px; }
       .note { font-size: 14px; }
       .how { grid-template-columns: 1fr; gap: 30px; }
-      .anatomy { width: 62%; }
+      .anatomy { width: 100%; }
+      .note--wide { display: none; }
       .steps li { grid-template-columns: 34px 1fr; }
       .steps li::before { font-size: 28px; }
       .steps strong { font-size: 18px; }

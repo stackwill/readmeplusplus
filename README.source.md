@@ -1,7 +1,7 @@
 <!-- rpp:slice id="hero" -->
 <div class="hero">
 <h1 class="display">readme<span class="pp">++</span></h1>
-<div class="trace"><span class="trace__src"><span>source</span># readme++</span><span class="note">one line of Markdown, compiled into the type above</span></div>
+<div class="trace"><span class="trace__src"><span>source</span># readme++</span><span class="note note--wide">one line of Markdown, compiled into the type above</span><span class="note note--narrow">↑ one line of Markdown</span></div>
 <p class="lede">Write your README as Markdown. The parts that need design are <em>rendered into images</em>. The parts people copy, click and search <strong>stay real Markdown</strong>. GitHub picks the right picture for its theme and the reader's screen.</p>
 <div class="legend">
 <div class="legend__item"><span class="swatch swatch--proof"></span><div><strong>Rendered</strong><p>A PNG slice, in light and dark and at desktop and phone widths. Crop marks show where each one is trimmed.</p></div></div>
@@ -18,7 +18,8 @@
 You need [Bun](https://bun.sh). Playwright downloads its own Chromium.
 
 ```bash
-git clone https://github.com/stackwill/readmeplusplus
+git clone \
+  https://github.com/stackwill/readmeplusplus
 cd readmeplusplus
 bun install
 bunx playwright install chromium
@@ -39,7 +40,7 @@ bun run export README.source.md .
 <ol class="steps">
 <li><strong>Cut</strong><p>The compiler reads <code>README.source.md</code> and cuts it at every live block. Each run of content between them becomes a slice.</p></li>
 <li><strong>Render</strong><p>Chromium draws each slice at {{rpp.wide}} px, the exact width of GitHub's README column, and again at {{rpp.narrow}} px for phones. Both widths come in light and dark.</p><div class="out"><span class="chip chip--proof">dark · {{rpp.wide}}</span><span class="chip chip--proof">light · {{rpp.wide}}</span><span class="chip chip--proof">dark · {{rpp.narrow}}</span><span class="chip chip--proof">light · {{rpp.narrow}}</span></div></li>
-<li><strong>Stitch</strong><p>It writes <code>README.md</code>: one <code>&lt;picture&gt;</code> per slice, and the live Markdown copied across untouched.</p><div class="out"><span class="chip chip--proof">&lt;picture&gt;</span><span class="chip chip--live">## Install</span><span class="chip chip--proof">&lt;picture&gt;</span><span class="chip chip--live">| table |</span></div></li>
+<li><strong>Stitch</strong><p>It writes <code>README.md</code>: one <code>&lt;picture&gt;</code> per slice, and the live Markdown copied across untouched.</p><div class="out"><span class="chip chip--proof">&lt;picture&gt;</span><span class="chip chip--live">## Install</span><span class="chip chip--proof">&lt;picture&gt;</span><span class="chip chip--live">```bash</span></div></li>
 <li><strong>Let GitHub choose</strong><p>Media queries in each <code>&lt;picture&gt;</code> pick dark or light and wide or narrow. Every slice is painted on GitHub's own page colour, so the seams only show where the crop marks say they are.</p></li>
 </ol>
 </div>
@@ -95,13 +96,18 @@ Each run between live blocks becomes one slice, named by the `rpp:slice` marker 
 <!-- rpp:live -->
 ## Commands
 
-| Command | What it does |
-| --- | --- |
-| `bun run dev` | Opens the editor with a live preview of every slice and live block |
-| `bun run export <source> <out>` | Renders all slices and writes `<out>/README.md` and `<out>/assets/readme/` |
-| `bun run check` | Type-checks the project |
-| `bun run build` | Builds the editor for production |
-| `bun run verify:export` | Runs the export against a fixture and checks that a missing image fails it |
+```bash
+# Editor with a live preview of every slice and live block
+bun run dev
+
+# Render all slices, write <out>/README.md and <out>/assets/readme/
+bun run export <source> <out>
+
+# Type-check, build the editor, and test the export (including a missing-image failure)
+bun run check
+bun run build
+bun run verify:export
+```
 
 ## Limits
 

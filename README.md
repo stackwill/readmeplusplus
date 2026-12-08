@@ -15,7 +15,8 @@
 You need [Bun](https://bun.sh). Playwright downloads its own Chromium.
 
 ```bash
-git clone https://github.com/stackwill/readmeplusplus
+git clone \
+  https://github.com/stackwill/readmeplusplus
 cd readmeplusplus
 bun install
 bunx playwright install chromium
@@ -34,7 +35,7 @@ bun run export README.source.md .
   <source media="(max-width: 1011px)" srcset="./assets/readme/how.light.narrow.png">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/how.dark.png">
   <source media="(prefers-color-scheme: light)" srcset="./assets/readme/how.light.png">
-  <img alt="README.MD TO SCALE 01 · hero 838×597 live 20 lines 02 · how 838×733 ← you are reading this slice live 21 lines 03 · spec 838×595 live 16 lines 04 · end 838×312 The real stack of this file. Pink blocks are images, green ones are Markdown GitHub draws itself. Slice heights are measured, live heights estimated. Cut The compiler reads README.source.md and cuts it at every live block. Each run of content between them becomes a slice. Render Chromium draws each slice at 838 px, the exact width of GitHub's README column, and again at 380 px for phones. Both widths come in light and dark. dark · 838 light · 838 dark · 380 light · 380 Stitch It writes README.md: one &lt;picture&gt; per slice, and the live Markdown copied across untouched. &lt;picture&gt; ## Install &lt;picture&gt; | table | Let GitHub choose Media queries in each &lt;picture&gt; pick dark or light and wide or narrow. Every slice is painted on GitHub's own page colour, so the seams only show where the crop marks say they are." src="./assets/readme/how.light.png" width="100%">
+  <img alt="README.MD TO SCALE 01 · hero 838×597 live 21 lines 02 · how 838×734 ← you are here live 21 lines 03 · spec 838×594 live 21 lines 04 · end 838×319 The real stack of this file. Pink blocks are images, green ones are Markdown GitHub draws itself. Slice heights are measured, live heights estimated. Cut The compiler reads README.source.md and cuts it at every live block. Each run of content between them becomes a slice. Render Chromium draws each slice at 838 px, the exact width of GitHub's README column, and again at 380 px for phones. Both widths come in light and dark. dark · 838 light · 838 dark · 380 light · 380 Stitch It writes README.md: one &lt;picture&gt; per slice, and the live Markdown copied across untouched. &lt;picture&gt; ## Install &lt;picture&gt; ```bash Let GitHub choose Media queries in each &lt;picture&gt; pick dark or light and wide or narrow. Every slice is painted on GitHub's own page colour, so the seams only show where the crop marks say they are." src="./assets/readme/how.light.png" width="100%">
 </picture>
 
 ## Write a source file
@@ -69,13 +70,18 @@ Each run between live blocks becomes one slice, named by the `rpp:slice` marker 
 
 ## Commands
 
-| Command | What it does |
-| --- | --- |
-| `bun run dev` | Opens the editor with a live preview of every slice and live block |
-| `bun run export <source> <out>` | Renders all slices and writes `<out>/README.md` and `<out>/assets/readme/` |
-| `bun run check` | Type-checks the project |
-| `bun run build` | Builds the editor for production |
-| `bun run verify:export` | Runs the export against a fixture and checks that a missing image fails it |
+```bash
+# Editor with a live preview of every slice and live block
+bun run dev
+
+# Render all slices, write <out>/README.md and <out>/assets/readme/
+bun run export <source> <out>
+
+# Type-check, build the editor, and test the export (including a missing-image failure)
+bun run check
+bun run build
+bun run verify:export
+```
 
 ## Limits
 

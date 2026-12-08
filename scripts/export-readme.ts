@@ -52,7 +52,7 @@ function buildMap(heights: Record<string, number>, currentId: string): string {
     const isHere = row.segment.kind === "slice" && row.segment.id === currentId;
     const kind = row.segment.kind === "slice" ? "seg--slice" : "seg--live";
     const showMeta = height >= 30;
-    const here = isHere ? `<span class="note seg__here">← you are reading this slice</span>` : "";
+    const here = isHere ? `<span class="note seg__here">← you are here</span>` : "";
     return `<div class="seg ${kind}${isHere ? " seg--here" : ""}" style="height:${height}px"><span>${row.label}</span>${showMeta ? `<span>${row.meta}</span>` : ""}${here}</div>`;
   });
 
