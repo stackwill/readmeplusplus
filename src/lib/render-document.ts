@@ -73,8 +73,8 @@ function styles(theme: RenderTheme): string {
     .tag .label { text-align: right; }
 
     /* The exploded stack: this README's real layers, lying flat, pulled apart. */
-    .stackfig { position: relative; height: 430px; margin: 0 0 30px; }
-    .stackfig__iso { position: absolute; top: 210px; left: 50%; width: 330px; transform-style: preserve-3d; transform: translateX(-50%) rotateX(58deg) rotateZ(-38deg); }
+    .stackfig { position: relative; height: 470px; margin: 0 0 30px; }
+    .stackfig__iso { position: absolute; top: 268px; left: 50%; width: 330px; transform-style: preserve-3d; transform: translateX(-50%) rotateX(58deg) rotateZ(-38deg); }
     .sheet { position: absolute; left: 0; width: 330px; transform-style: preserve-3d; }
     .sheet__face { position: absolute; inset: 0; padding: 12px 14px; overflow: hidden; }
     .sheet--slice .sheet__face { border: 1.5px solid var(--proof); background: var(--ground); background-image: repeating-linear-gradient(135deg, var(--proof-soft) 0 5px, transparent 5px 10px); }
@@ -137,7 +137,7 @@ function styles(theme: RenderTheme): string {
     .end { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-top: 8px; }
     .end__logo { margin: 0 0 0 -.05em; color: var(--line-strong); font: 900 112px/.84 ${DISPLAY}; font-stretch: 125%; letter-spacing: -.05em; white-space: nowrap; }
     .end__logo span { color: var(--proof); letter-spacing: -.12em; }
-    .end__meta { display: grid; justify-items: end; gap: 10px; padding-bottom: 6px; text-align: right; }
+    .end__meta { display: grid; justify-items: end; gap: 10px; padding-bottom: 6px; text-align: right; white-space: nowrap; }
     .reg { display: block; }
 
     /* ---------- Plain Markdown inside a slice, kept close to GitHub ---------- */
@@ -162,8 +162,8 @@ function styles(theme: RenderTheme): string {
       .tag { display: block; margin-top: 18px; }
       .tag p { font-size: 21px; }
       .tag .label { display: none; }
-      .stackfig { height: 330px; margin: 0 0 20px; }
-      .stackfig__iso { top: 150px; transform: translateX(-50%) scale(.66) rotateX(58deg) rotateZ(-38deg); }
+      .stackfig { height: 370px; margin: 0 0 20px; }
+      .stackfig__iso { top: 218px; transform: translateX(-50%) scale(.66) rotateX(58deg) rotateZ(-38deg); }
       .stackfig__key--r { display: none; }
       .stackfig__key--l { bottom: 6px; }
       .stackfig .note { display: none; }
