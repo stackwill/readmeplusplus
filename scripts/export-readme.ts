@@ -1,4 +1,4 @@
-import { mkdir, readdir, rm, stat } from "node:fs/promises";
+import { mkdir, readdir, rename, rm, stat } from "node:fs/promises";
 import { dirname, extname, relative, resolve } from "node:path";
 import { chromium, type Browser, type Page } from "playwright";
 import { buildWrapperReadme, README_ASSET_DIR, sliceAssetPath } from "../src/lib/readme-export";
@@ -193,7 +193,25 @@ if (Bun.which("optipng")) {
   await Promise.all(files.map((file) => Bun.spawn(["optipng", "-quiet", "-o2", "-strip", "all", file]).exited));
 }
 
-await Bun.write(wrapperPath, buildWrapperReadme(segments, altText));
+// Content-hashed file names, so GitHub and browsers never serve a stale slice after a re-export.
+const hashedPaths = new Map<string, string>();
+for (const name of await readdir(assetsDir)) {
+  if (!name.endsWith(".png")) continue;
+  const file = resolve(assetsDir, name);
+  const hash = new Bun.CryptoHasher("sha256").update(await Bun.file(file).arrayBuffer()).digest("hex").slice(0, 10);
+  const hashedName = name.replace(/\.png$/, `.${hash}.png`);
+  await rename(file, resolve(assetsDir, hashedName));
+  hashedPaths.set(`${README_ASSET_DIR}/${name}`, `${README_ASSET_DIR}/${hashedName}`);
+}
+
+await Bun.write(
+  wrapperPath,
+  buildWrapperReadme(segments, altText, (path) => {
+    const hashed = hashedPaths.get(path);
+    if (!hashed) throw new Error(`No rendered asset for ${path}`);
+    return hashed;
+  }),
+);
 
 let bytes = 0;
 for (const name of await readdir(assetsDir)) bytes += (await stat(resolve(assetsDir, name))).size;
