@@ -16,14 +16,12 @@ if (!input) {
 const rootDir = process.cwd();
 const sourcePath = resolve(input);
 const sourceDir = dirname(sourcePath);
-const fontsDir = resolve(rootDir, "public/fonts");
+const fontsDir = resolve(import.meta.dir, "../public/fonts");
 const exportRoot = resolve(rootDir, outputDir);
 const assetsDir = resolve(exportRoot, README_ASSET_DIR);
 const wrapperPath = resolve(exportRoot, "README.md");
 
 const ASSET_EXTENSIONS = new Set([".apng", ".avif", ".gif", ".jpeg", ".jpg", ".png", ".svg", ".webp", ".woff2"]);
-const MAP_HEIGHT = 520;
-const MAP_GAP = 3;
 
 const source = await Bun.file(sourcePath).text();
 const segments = splitSource(source);
@@ -34,35 +32,37 @@ if (slices.length === 0) throw new Error("Nothing to render: the source has no s
 
 /* ---------- Tokens: facts about this README, filled in at render time ---------- */
 
-function buildMap(heights: Record<string, number>, currentId: string): string {
-  const rows = segments.map((segment) => {
-    if (segment.kind === "slice") {
-      const height = heights[segment.id] ?? 400;
-      return { segment, height, label: `${String(segment.index).padStart(2, "0")} · ${segment.id}`, meta: `${SLICE_WIDTHS.wide.width}×${height}` };
-    }
-    const lines = segment.source.split("\n").length;
-    return { segment, height: estimateLiveHeight(segment.source), label: "live", meta: `${lines} line${lines === 1 ? "" : "s"}` };
-  });
-  const available = MAP_HEIGHT - MAP_GAP * (rows.length - 1);
-  const total = rows.reduce((sum, row) => sum + row.height, 0);
-  const scale = available / total;
+function escapeText(value: string): string {
+  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+}
 
-  const blocks = rows.map((row) => {
-    const height = Math.max(14, Math.round(row.height * scale));
-    const isHere = row.segment.kind === "slice" && row.segment.id === currentId;
-    const kind = row.segment.kind === "slice" ? "seg--slice" : "seg--live";
-    const showMeta = height >= 30;
-    const here = isHere ? `<span class="note seg__here">← you are here</span>` : "";
-    return `<div class="seg ${kind}${isHere ? " seg--here" : ""}" style="height:${height}px"><span>${row.label}</span>${showMeta ? `<span>${row.meta}</span>` : ""}${here}</div>`;
+/** This README's real layers as flat sheets, pulled apart in an isometric stack. Heights follow the real render. */
+function buildStack(heights: Record<string, number>): string {
+  const layers = segments.map((segment) => {
+    const height = segment.kind === "slice" ? heights[segment.id] ?? 500 : estimateLiveHeight(segment.source);
+    const firstLine = segment.kind === "live" ? segment.source.split("\n").find((line) => line.trim()) ?? "" : "";
+    const name = segment.kind === "slice" ? `${segment.id}.png` : firstLine.replace(/\*\*/g, "").slice(0, 24);
+    return { kind: segment.kind, height, name };
   });
-
-  return `<div class="anatomy"><div class="anatomy__frame"><div class="anatomy__head"><span class="label">README.md</span><span class="label">to scale</span></div><div class="anatomy__stack">${blocks.join("")}</div></div><p class="anatomy__caption">The real stack of this file. Pink blocks are images, green ones are Markdown GitHub draws itself. Slice heights are measured, live heights estimated.</p></div>`;
+  const gap = Math.min(80, 330 / Math.max(1, layers.length - 1));
+  const sheets = layers.map((layer, index) => {
+    const h = Math.round(Math.max(60, Math.min(170, layer.height * 0.15)));
+    const z = Math.round((layers.length - 1 - index) * gap);
+    const lines = Math.max(1, Math.floor((h - 40) / 11));
+    const bars = Array.from({ length: lines }, (_, i) => {
+      const big = layer.kind === "slice" && index === 0 && i === 0;
+      const width = big ? 78 : 30 + ((i * 37 + index * 23) % 62);
+      return `<i class="${big ? "big" : ""}" style="width:${width}%"></i>`;
+    }).join("");
+    return `<div class="sheet sheet--${layer.kind}" style="top:${-h / 2}px;height:${h}px;transform:translateZ(${z}px)"><div class="sheet__face"><span class="sheet__name">${escapeText(layer.name)}</span><div class="sheet__lines">${bars}</div></div></div>`;
+  });
+  return `<div class="stackfig" aria-hidden="true"><div class="stackfig__iso">${sheets.join("")}</div><span class="note" style="left:0;top:8px">this README, taken apart ↘</span><div class="stackfig__key stackfig__key--l"><span class="key key--slice">rendered image</span><span class="key key--live">real Markdown</span></div><div class="stackfig__key stackfig__key--r"><span class="label">${layers.length} layers</span><span class="label">heights to scale</span></div></div>`;
 }
 
 function fillTokens(markdown: string, id: string, heights: Record<string, number>): string {
   const pngs = slices.length * 4;
   return markdown
-    .replaceAll("{{rpp.map}}", buildMap(heights, id))
+    .replaceAll("{{rpp.stack}}", buildStack(heights))
     .replaceAll("{{rpp.slices}}", String(slices.length))
     .replaceAll("{{rpp.lives}}", String(lives.length))
     .replaceAll("{{rpp.pngs}}", String(pngs))

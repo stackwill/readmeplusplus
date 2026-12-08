@@ -2,11 +2,11 @@ import { useState } from "react";
 import { ExportBar } from "./components/export-bar";
 import { PreviewPane } from "./components/preview-pane";
 import { EditorPane } from "./components/editor-pane";
-import { SAMPLE_README } from "./lib/sample-readme";
+import SOURCE_README from "../README.source.md?raw";
 import type { RenderTheme } from "./lib/theme";
 
 export default function App() {
-  const [source, setSource] = useState(SAMPLE_README);
+  const [source, setSource] = useState(SOURCE_README);
   const [theme, setTheme] = useState<RenderTheme>("light");
   const lineCount = source.split("\n").length;
 

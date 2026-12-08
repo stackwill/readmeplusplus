@@ -9,7 +9,6 @@
     "preview": "bunx vite preview",
     "check": "bunx tsc --noEmit",
     "export": "bun run scripts/export-readme.ts",
-    "render:static": "bun run scripts/render-static.ts",
     "verify:export": "bun run scripts/verify-export.ts"
   },
   "dependencies": {
