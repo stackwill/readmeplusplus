@@ -401,7 +401,7 @@ Slices take any HTML, CSS and inline SVG. Each README brings its own layouts; th
 <div class="k"><code>mark</code></div><div class="v">A highlighter swash behind words</div><div class="p"><span style="font-size:20px;font-weight:600">a <mark>swash</mark></span></div>
 <div class="k"><code>chip</code></div><div class="v">An inline tag; set <code>--c</code> for its colour</div><div class="p"><span class="chip" style="--c:var(--w3)">chip</span></div>
 <div class="k"><code>gh</code></div><div class="v">GitHub's own <code>h2</code>, with a wax rule</div><div class="p"><h2 class="gh" style="margin:0;font-size:20px;width:150px">Heading</h2></div>
-<div class="k"><code>rpp:style</code></div><div class="v">Your own CSS, shared by every slice; <code>[data-theme="dark"]</code> for theme tweaks</div><div class="p"><code style="font-size:12px">&lt;!-- rpp:style --&gt;</code></div>
+<div class="k"><code>rpp:style</code></div><div class="v">Your own CSS, shared by every slice</div><div class="p"><code style="font-size:12px">&lt;!-- rpp:style --&gt;</code></div>
 </div>
 
 <!-- rpp:slice id="limits" anchor="limits" -->
