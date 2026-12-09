@@ -1,3 +1,230 @@
+<!-- rpp:style -->
+<style>
+/* This README's own layouts. readme++ supplies wax, mark, chip, display, gh, label and note. */
+/* ---------- Hero ---------- */
+.hero { position: relative; height: 300px; }
+.hero__text { position: relative; z-index: 2; padding-top: 58px; }
+.hero__sub { margin: 22px 0 0; color: var(--ink); font: 500 24px/1.3 var(--font-text); letter-spacing: -.012em; }
+.hero__sub mark { --c: var(--w1); }
+.hero .wax { left: 52%; top: 14px; right: 18px; bottom: 16px; }
+.card { position: absolute; z-index: 2; right: 38px; top: 64px; width: 232px; padding: 16px 16px 14px; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in oklab, var(--ground) 86%, transparent); backdrop-filter: blur(6px); rotate: 3deg; box-shadow: 0 18px 40px -18px rgba(0,0,0,.45); }
+.card__title { color: var(--ink); font: 850 30px/1 var(--font-display); font-stretch: 112%; letter-spacing: -.04em; }
+.card__title span { color: var(--proof); }
+.card__bar { height: 7px; margin-top: 9px; border-radius: 4px; background: var(--line); }
+.card__bar--a { width: 86%; margin-top: 14px; } .card__bar--b { width: 64%; } .card__bar--c { width: 74%; }
+.card__code { margin-top: 12px; padding: 7px 9px; border-radius: 6px; background: var(--subtle); color: var(--muted); font: 500 10.5px/1.2 var(--font-mono); }
+.card__code b { color: var(--live); font-weight: 600; }
+
+
+
+/* ---------- After the prompt: what your agent does ---------- */
+.slice .steps4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.slice .steps4 li { position: relative; margin: 0; padding: 14px 14px 14px 52px; border-radius: 10px; background: var(--subtle); color: var(--text); font: 500 14.5px/1.35 var(--font-text); counter-increment: s; }
+.steps4 li::before { content: counter(s); position: absolute; left: 13px; top: 13px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--c); color: #1f2328; font: 800 14px/1 var(--font-text); }
+.steps4 li:nth-child(1) { --c: var(--w1); } .steps4 li:nth-child(2) { --c: var(--w2); } .steps4 li:nth-child(3) { --c: var(--w3); } .steps4 li:nth-child(4) { --c: var(--w4); }
+
+/* ---------- What your README can do: six live specimens ---------- */
+.can { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.can figure { position: relative; height: 196px; margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; }
+.can figcaption { position: absolute; z-index: 3; left: 16px; bottom: 13px; color: var(--ink); font: 600 15px/1.2 var(--font-text); }
+.can .stage { position: absolute; inset: 0 0 40px; display: grid; place-items: center; }
+.sp-colour p { margin: 0; color: var(--ink); font: 600 27px/1.25 var(--font-text); letter-spacing: -.02em; text-align: center; }
+.sp-colour .ink { --c: var(--proof); }
+.sp-behind h3 { position: relative; z-index: 2; margin: 0; color: #1f2328; font: 800 30px/1 var(--font-display); font-stretch: 110%; letter-spacing: -.035em; text-align: center; }
+.sp-type .big { color: var(--ink); font: 900 76px/1 var(--font-display); font-stretch: 125%; letter-spacing: -.05em; }
+.sp-type .big span { color: var(--proof); }
+.sp-type .note { position: absolute; right: 26px; top: 22px; color: var(--live); font-size: 15px; rotate: -6deg; }
+.sp-side .stage { grid-template-columns: 84px 1fr; gap: 14px; padding: 0 20px; place-items: center stretch; }
+.sp-side .pic { position: relative; height: 84px; border-radius: 10px; overflow: hidden; background: var(--subtle); }
+.sp-side .lines i { display: block; height: 8px; margin: 8px 0; border-radius: 4px; background: var(--line); }
+.sp-side .lines i:first-child { width: 70%; height: 12px; background: var(--ink); }
+.sp-side .lines i:nth-child(3) { width: 82%; } .sp-side .lines i:nth-child(4) { width: 58%; }
+.sp-theme .half { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 34px; white-space: nowrap; font: 900 44px/1 var(--font-display); font-stretch: 125%; letter-spacing: -.05em; }
+.sp-theme .half--l { background: #ffffff; color: #1f2328; clip-path: polygon(0 0, 58% 0, 42% 100%, 0 100%); }
+.sp-theme .half--d { background: #0d1117; color: #f0f6fc; clip-path: polygon(58% 0, 100% 0, 100% 100%, 42% 100%); }
+.sp-theme .half b { font-weight: inherit; }
+.sp-theme .half em { color: #ff7a3d; font-style: normal; }
+.sp-theme figcaption { padding: 3px 8px; border-radius: 6px; background: var(--ground); }
+.sp-phone .stage { grid-auto-flow: column; justify-content: center; gap: 22px; align-items: end; }
+.dev { position: relative; border: 2px solid var(--line-strong); border-radius: 8px; padding: 6px; display: grid; gap: 5px; align-content: start; }
+.dev--desk { width: 128px; height: 88px; grid-template-columns: 1fr 1fr; }
+.dev--phone { width: 52px; height: 100px; border-radius: 10px; }
+.dev i { display: block; height: 10px; border-radius: 3px; background: var(--line); }
+.dev i.hot { height: 26px; background: linear-gradient(120deg, var(--w2), var(--w1)); }
+.dev--desk i.hot { grid-column: span 2; }
+
+
+
+/* ---------- How it works: one source, one engine, one README ---------- */
+.flow { display: grid; grid-template-columns: 1fr 34px 1fr 34px 1fr; align-items: start; }
+.node { display: grid; justify-items: center; text-align: center; }
+.node__art { position: relative; display: grid; place-items: center; width: 100%; height: 190px; }
+.node__name { margin-top: 12px; color: var(--ink); font: 600 13.5px/1.2 var(--font-mono); }
+.node__name--brand { font: 850 20px/1 var(--font-display); letter-spacing: -.04em; }
+.node__name--brand span { color: var(--proof); }
+.node p { margin: 6px 0 0; max-width: 220px; color: var(--text); font: 400 14.5px/1.4 var(--font-text); }
+.arrow { display: grid; place-items: center; height: 190px; color: var(--muted); font: 600 28px/1 var(--font-text); }
+.doc { position: relative; width: 172px; height: 176px; padding: 16px 14px; border: 1.5px solid var(--line-strong); border-radius: 9px; background: var(--ground); display: grid; gap: 7px; align-content: start; }
+.doc i { display: block; height: 9px; border-radius: 3px; background: var(--line); }
+.doc i.img { height: 40px; background: linear-gradient(120deg, var(--w2), var(--w1) 60%, var(--w3)); }
+.doc i.md { height: 9px; background: var(--live); opacity: .85; }
+.doc i.short { width: 62%; }
+.doc b { display: block; text-align: left; overflow: hidden; color: var(--muted); font: 600 12.5px/1.5 var(--font-mono); white-space: nowrap; }
+.doc b.s { color: var(--proof); } .doc b.l { color: var(--live); }
+.doc__tab { position: absolute; top: -10px; left: 10px; padding: 1px 6px; border-radius: 4px; background: var(--subtle); color: var(--muted); font: 600 10px/1.4 var(--font-mono); }
+.engine { position: relative; display: grid; place-items: center; width: 170px; height: 170px; }
+.engine .wax { inset: -8px; }
+.engine b { position: relative; z-index: 2; color: #1f2328; font: 900 64px/1 var(--font-display); font-stretch: 125%; letter-spacing: -.08em; }
+.legend { display: flex; justify-content: center; gap: 28px; margin: 22px 0 28px; color: var(--text); font: 500 14px/1.3 var(--font-text); }
+.legend span::before { content: ""; display: inline-block; width: 14px; height: 10px; margin-right: 8px; border-radius: 3px; background: var(--c); vertical-align: 0; }
+.legend .l-img { --c: linear-gradient(120deg, var(--w2), var(--w1)); }
+.legend .l-md { --c: var(--live); }
+
+/* ---------- Building blocks: each class beside what it draws ---------- */
+.blocks { display: grid; grid-template-columns: 150px 1fr 230px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.blocks > * { display: flex; align-items: center; min-height: 66px; padding: 10px 16px; border-top: 1px solid var(--line); }
+.blocks > :nth-child(-n + 3) { border-top: 0; }
+.blocks .k code { font-size: 13px; }
+.blocks .v { color: var(--text); font: 400 15px/1.4 var(--font-text); }
+.blocks .p { position: relative; overflow: hidden; justify-content: center; background: var(--subtle); }
+.blocks .p .display { font-size: 40px; }
+.blocks .p .wax { inset: 0; }
+
+/* ---------- Limits: GitHub's list, wax bullets ---------- */
+.slice ul.dots { padding-left: 0; list-style: none; }
+.slice ul.dots li { position: relative; padding-left: 26px; }
+.slice ul.dots li::before { content: ""; position: absolute; left: 4px; top: .42em; width: 11px; height: 11px; border-radius: 50%; background: var(--c, var(--w1)); }
+.slice ul.dots li:nth-child(2) { --c: var(--w2); } .slice ul.dots li:nth-child(3) { --c: var(--w3); } .slice ul.dots li:nth-child(4) { --c: var(--w4); }
+
+/* ---------- End ---------- */
+.end { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 150px; }
+.end .wax { left: auto; right: 18px; top: 16px; bottom: 16px; width: 300px; --wax-o: .85; }
+.end__logo { position: relative; z-index: 1; margin: 0 0 0 -.04em; color: var(--ink); font: 850 64px/.9 var(--font-display); letter-spacing: -.055em; white-space: nowrap; }
+.end__logo span { color: var(--proof); letter-spacing: -.08em; }
+.end__meta { position: relative; z-index: 1; display: grid; justify-items: end; gap: 6px; padding-right: 4px; color: var(--muted); font: 500 14px/1.3 var(--font-text); text-align: right; }
+
+/* ---------- Example headers: four made-up projects, four different looks ---------- */
+.exlabel { display: block; margin-bottom: 14px; color: var(--muted); font: 500 12.5px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.exlabel b { color: var(--ink); font-weight: 600; }
+.ex { position: relative; height: 250px; }
+
+/* storm: a CLI tool. Monospace, a bolt and weather on the page itself. */
+.storm { --volt: #f5c400; }
+[data-theme="light"] .storm { --volt: #d4a100; }
+.storm .rain { position: absolute; inset: 0 0 0 34%; background: repeating-linear-gradient(104deg, transparent 0 13px, var(--line) 13px 14px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%, #000 80%, transparent); }
+.storm .bolt { position: absolute; right: 84px; top: 6px; height: 238px; filter: drop-shadow(0 0 18px color-mix(in oklab, var(--volt) 55%, transparent)); }
+.storm .copy { position: relative; z-index: 1; padding-top: 34px; }
+.storm h1 { margin: 0; color: var(--ink); font: 800 120px/.82 var(--font-mono); font-stretch: 125%; letter-spacing: -.07em; }
+.storm h1::after { content: ""; display: inline-block; width: .42em; height: .7em; margin-left: .06em; background: var(--volt); vertical-align: -.02em; }
+.storm p { margin: 20px 0 0; color: var(--ink); font: 500 21px/1.3 var(--font-text); }
+.storm .term { margin-top: 14px; color: var(--muted); font: 500 14px/1.6 var(--font-mono); }
+.storm .term b { color: var(--volt); font-weight: 600; } .storm .term i { color: var(--live); font-style: normal; }
+
+/* palette: a design-token library. The wordmark is a row of paint chips. */
+.palette { height: auto; display: flex; flex-direction: column; gap: 22px; padding: 4px 0 2px; }
+.chips7 { display: flex; gap: 9px; }
+.chips7 span { display: flex; flex-direction: column; justify-content: space-between; width: 103px; height: 138px; padding: 9px 10px 8px; border-radius: 9px; background: var(--c); color: var(--t, #1b1033); rotate: var(--r, 0deg); box-shadow: 0 14px 26px -16px rgba(0,0,0,.55), inset 0 0 0 1px rgba(0,0,0,.06); }
+.chips7 b { font: 900 96px/.78 var(--font-display); font-stretch: 75%; letter-spacing: -.03em; }
+.chips7 small { font: 600 10.5px/1 var(--font-mono); letter-spacing: .02em; opacity: .8; }
+.palette p { margin: 0; color: var(--ink); font: 500 21px/1.3 var(--font-text); }
+.palette p span { color: var(--muted); }
+
+/* orbit: a space sim. A night-sky banner with a ringed planet. */
+.orbit { overflow: hidden; border-radius: 16px; background: radial-gradient(120% 140% at 78% 30%, #24307a 0, #0b1640 45%, #050a1f 100%); }
+.orbit .sky { position: absolute; inset: 0; fill: #dfe6ff; }
+.orbit .planet { position: absolute; right: 26px; top: -6px; width: 380px; height: 262px; }
+.orbit .copy { position: absolute; left: 34px; bottom: 30px; }
+.orbit h1 { margin: 0; color: #f3f5ff; font: 900 112px/.84 var(--font-display); font-stretch: 125%; letter-spacing: -.055em; }
+.orbit h1 span { color: #ff8fc0; }
+.orbit p { margin: 14px 0 0; color: #b9c4f5; font: 500 20px/1.3 var(--font-text); }
+
+/* tinygrid: a 2D game engine. Pixel type, a sprite, a coin and a strip of ground. */
+.tinygrid .copy { position: relative; z-index: 1; padding-top: 30px; }
+.tinygrid h1 { margin: 0; color: #3fb950; font: 900 96px/.86 var(--font-display); font-stretch: 112%; letter-spacing: -.04em;
+  text-shadow: 4px 4px 0 #1a7f37, 8px 8px 0 #0f5323; }
+[data-theme="light"] .tinygrid h1 { color: #2da44e; }
+.tinygrid p { margin: 26px 0 0; color: var(--ink); font: 500 21px/1.3 var(--font-text); }
+.tinygrid .tag { display: inline-block; margin-top: 12px; padding: 3px 8px; border: 2px solid var(--ink); color: var(--ink); font: 700 12px/1 var(--font-mono); letter-spacing: .04em; box-shadow: 3px 3px 0 var(--ink); }
+.tinygrid .scene { position: absolute; right: 0; bottom: 0; width: 300px; height: 210px; }
+.tinygrid .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 32px;
+  background: linear-gradient(#3fb950 0 8px, #8a5a2b 8px), repeating-linear-gradient(90deg, transparent 0 15px, rgba(0,0,0,.18) 15px 16px); background-blend-mode: multiply; }
+.tinygrid .block { position: absolute; bottom: 32px; width: 32px; height: 32px; background: #e3a008; box-shadow: inset -4px -4px 0 #9a6700, inset 4px 4px 0 #ffd33d; }
+.tinygrid .sprite { position: absolute; left: 70px; bottom: 112px; width: 8px; height: 8px; }
+.tinygrid .coin { position: absolute; width: 6px; height: 6px; }
+
+@media (max-width: 500px) {
+  .ex { height: auto; }
+  .storm { padding-bottom: 6px; }
+  .storm .rain { inset: 0 0 0 30%; }
+  .storm .bolt { right: 4px; top: 2px; height: 96px; }
+  .storm .copy { padding-top: 8px; }
+  .storm h1 { font-size: 74px; }
+  .storm p { margin-top: 16px; font-size: 20px; }
+  .storm .term { font-size: 13.5px; }
+  .chips7 { gap: 4px; }
+  .chips7 span { width: 46px; height: 74px; padding: 5px 4px; border-radius: 6px; }
+  .chips7 b { font-size: 50px; }
+  .chips7 small { font-size: 7px; letter-spacing: 0; }
+  .palette p { font-size: 20px; }
+  .orbit { height: 300px; }
+  .orbit .planet { right: -70px; top: -20px; width: 300px; height: 206px; }
+  .orbit .copy { left: 20px; bottom: 22px; }
+  .orbit h1 { font-size: 80px; }
+  .orbit p { font-size: 18.5px; }
+  .tinygrid { padding-bottom: 190px; }
+  .tinygrid .copy { padding-top: 6px; }
+  .tinygrid h1 { font-size: 64px; text-shadow: 3px 3px 0 #1a7f37, 6px 6px 0 #0f5323; }
+  .tinygrid p { margin-top: 20px; font-size: 20px; }
+  .tinygrid .scene { left: 0; width: auto; height: 180px; }
+  .tinygrid .sprite { left: 40px; bottom: 82px; }
+  .hero { height: auto; padding-bottom: 236px; }
+  .hero__text { padding-top: 26px; }
+  .hero__sub { margin-top: 16px; font-size: 22px; }
+  .hero .wax { left: 0; top: auto; bottom: 0; height: 230px; }
+  .card { top: auto; bottom: 30px; right: 50%; translate: 50% 0; width: 214px; }
+  .slice .steps4 { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .slice .steps4 li { padding: 52px 12px 12px; font-size: 16.5px; }
+  .can { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .can figure { height: 172px; }
+  .can figcaption { left: 12px; bottom: 11px; font-size: 15px; }
+  .sp-colour p { font-size: 22px; }
+  .sp-behind h3 { font-size: 24px; }
+  .sp-type .big { font-size: 58px; }
+  .sp-type .note { right: 10px; top: 14px; }
+  .sp-side .stage { grid-template-columns: 56px 1fr; gap: 10px; padding: 0 12px; }
+  .sp-side .pic { height: 56px; }
+  .sp-theme .half { font-size: 44px; }
+  .dev--desk { width: 88px; height: 64px; }
+  .dev--phone { width: 40px; height: 76px; }
+  .flow { grid-template-columns: 1fr; }
+  .flow .arrow { height: 34px; rotate: 90deg; }
+  .node { grid-template-columns: 132px 1fr; justify-items: start; column-gap: 16px; text-align: left; }
+  .node__art { grid-row: span 2; height: 150px; }
+  .doc { width: 124px; height: auto; padding: 12px 10px; }
+  .doc b { font-size: 11px; line-height: 1.55; }
+  .node__art { justify-items: center; }
+  .engine .wax { inset: 4px; }
+  .doc i.img { height: 28px; }
+  .engine { width: 128px; height: 128px; }
+  .engine b { font-size: 50px; }
+  .node__name { align-self: end; margin: 0; }
+  .node p { align-self: start; font-size: 16px; }
+  .legend { flex-direction: column; align-items: flex-start; gap: 8px; font-size: 16px; }
+  .blocks { grid-template-columns: 1fr 120px; }
+  .blocks .v { display: none; }
+  .blocks > :nth-child(-n + 3) { border-top: 1px solid var(--line); }
+  .blocks > :nth-child(-n + 2) { border-top: 0; }
+  .blocks .p .display { font-size: 30px; }
+  .end { display: block; min-height: 0; }
+  .end { padding-bottom: 104px; }
+  .end .wax { left: auto; right: 8px; top: auto; bottom: 6px; width: 170px; height: 68px; }
+  .sp-side .pic .wax i { width: 64% !important; }
+  .end__logo { font-size: 15vw; }
+  .end__meta { justify-items: start; margin-top: 18px; padding: 0; color: var(--muted); text-align: left; font-size: 16px; }
+}
+</style>
+<!-- /rpp:style -->
+
 <!-- rpp:slice id="hero" -->
 <div class="hero">
 <div class="wax"><i class="w2" style="--x:30%;--y:44%;--r:180px"></i><i class="w1" style="--x:60%;--y:28%;--r:136px"></i><i class="w3" style="--x:80%;--y:70%;--r:128px"></i><i class="w4" style="--x:42%;--y:78%;--r:100px"></i><i class="w1" style="--x:86%;--y:26%;--r:60px"></i></div>
@@ -49,13 +276,62 @@ Rather do it by hand? See [Write your own](#write-your-own) and [INSTALL.md](INS
 
 <!-- rpp:slice id="examples" anchor="examples" -->
 <h2 class="gh">Examples</h2>
-<p>Four headers for made-up projects, each one a single slice of HTML and CSS.</p>
-<div class="demos">
-<figure class="demo demo--storm"><div><div class="t">storm</div><pre><b>$</b> storm deploy --region all
-<b>✓</b> 14 regions in 9.2s</pre></div><figcaption><span>example · CLI tool</span><span>Monaspace Neon</span></figcaption></figure>
-<figure class="demo demo--palette"><div class="stripes"><i style="background:#ff5d8f"></i><i style="background:#ffb547"></i><i style="background:#ffe066"></i><i style="background:#5ad19a"></i><i style="background:#4cc9f0"></i><i style="background:#7b61ff"></i></div><div class="t">palette<small>Colour tokens<br>for every theme.</small></div><figcaption><span>example · design system</span></figcaption></figure>
-<figure class="demo demo--orbit"><svg width="300" height="300" viewBox="0 0 300 300" aria-hidden="true"><g fill="none" stroke-width="1.5"><circle cx="150" cy="150" r="60" stroke="#ff7ab6"/><circle cx="150" cy="150" r="100" stroke="#3b5bdb" stroke-dasharray="4 6"/><circle cx="150" cy="150" r="140" stroke="#25306b"/></g><circle cx="150" cy="150" r="22" fill="#ff7ab6"/><circle cx="80" cy="80" r="9" fill="#e6edff"/><circle cx="52" cy="190" r="6" fill="#7aa2ff"/></svg><div class="t">orb<span>it</span></div><figcaption><span>example · space sim</span><span>Hubot Sans 125</span></figcaption></figure>
-<figure class="demo demo--grid"><div class="px"><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="hot"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="hot"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i></div><div class="t">tinygrid</div><figcaption><span>example · game</span><span>Monaspace Radon</span></figcaption></figure>
+<p>Headers for four made-up projects. Same engine, each with its own look.</p>
+
+<!-- rpp:slice id="ex-storm" -->
+<span class="exlabel"><b>storm</b> · a CLI tool · made up</span>
+<div class="ex storm">
+<div class="rain"></div>
+<svg class="bolt" viewBox="0 0 110 238" aria-hidden="true"><path fill="var(--volt)" d="M62 0 10 132h40L24 238 104 96H64L96 0z"/></svg>
+<div class="copy"><h1>storm</h1><p>Deploy to every region at once.</p><div class="term"><b>$</b> storm deploy --all &nbsp; <i>✓</i> 14 regions · 9.2s</div></div>
+</div>
+
+<!-- rpp:slice id="ex-palette" -->
+<span class="exlabel"><b>palette</b> · a design-token library · made up</span>
+<div class="ex palette">
+<div class="chips7">
+<span style="--c:#ff5d8f;--r:-2deg"><b>p</b><small>#FF5D8F</small></span>
+<span style="--c:#ffb547;--r:1.5deg"><b>a</b><small>#FFB547</small></span>
+<span style="--c:#ffe066;--r:-1deg"><b>l</b><small>#FFE066</small></span>
+<span style="--c:#5ad19a;--r:2deg"><b>e</b><small>#5AD19A</small></span>
+<span style="--c:#4cc9f0;--r:-1.5deg"><b>t</b><small>#4CC9F0</small></span>
+<span style="--c:#7b61ff;--t:#ffffff;--r:1deg"><b>t</b><small>#7B61FF</small></span>
+<span style="--c:#1b1033;--t:#ffffff;--r:-2deg"><b>e</b><small>#1B1033</small></span>
+</div>
+<p>Colour tokens for every theme. <span>Light, dark and everything between.</span></p>
+</div>
+
+<!-- rpp:slice id="ex-orbit" -->
+<span class="exlabel"><b>orbit</b> · a space sim · made up</span>
+<div class="ex orbit">
+<svg class="sky" viewBox="0 0 838 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="331" cy="77" r="1.3" opacity="0.35"/><circle cx="74" cy="48" r="1" opacity="0.35"/><circle cx="519" cy="109" r="0.8" opacity="0.35"/><circle cx="444" cy="214" r="0.8" opacity="0.5"/><circle cx="92" cy="217" r="0.8" opacity="0.35"/><circle cx="228" cy="31" r="1.8" opacity="0.9"/><circle cx="50" cy="113" r="0.8" opacity="0.5"/><circle cx="296" cy="214" r="1" opacity="0.35"/><circle cx="584" cy="157" r="1.8" opacity="0.5"/><circle cx="105" cy="96" r="1" opacity="0.35"/><circle cx="560" cy="32" r="1.8" opacity="0.35"/><circle cx="633" cy="105" r="1.3" opacity="0.9"/><circle cx="795" cy="160" r="1.3" opacity="0.9"/><circle cx="370" cy="153" r="1" opacity="0.5"/><circle cx="715" cy="124" r="0.8" opacity="0.7"/><circle cx="537" cy="253" r="1" opacity="0.9"/><circle cx="294" cy="37" r="0.8" opacity="0.9"/><circle cx="168" cy="175" r="1" opacity="0.9"/><circle cx="431" cy="20" r="0.8" opacity="0.7"/><circle cx="348" cy="179" r="1.8" opacity="0.9"/><circle cx="593" cy="233" r="0.8" opacity="0.35"/><circle cx="276" cy="242" r="0.8" opacity="0.35"/><circle cx="748" cy="158" r="1.8" opacity="0.9"/><circle cx="291" cy="197" r="1" opacity="0.35"/><circle cx="472" cy="181" r="1" opacity="0.35"/><circle cx="505" cy="30" r="1" opacity="0.7"/><circle cx="132" cy="126" r="1.3" opacity="0.9"/><circle cx="508" cy="41" r="1" opacity="0.9"/><circle cx="411" cy="142" r="1" opacity="0.9"/><circle cx="563" cy="142" r="1.3" opacity="0.7"/><circle cx="699" cy="194" r="1" opacity="0.5"/><circle cx="84" cy="90" r="1" opacity="0.5"/><circle cx="674" cy="119" r="0.8" opacity="0.9"/><circle cx="603" cy="93" r="1" opacity="0.7"/><circle cx="4" cy="74" r="1.3" opacity="0.7"/><circle cx="624" cy="163" r="1" opacity="0.35"/><circle cx="467" cy="200" r="1.3" opacity="0.9"/><circle cx="403" cy="53" r="1.3" opacity="0.9"/><circle cx="63" cy="97" r="0.8" opacity="0.5"/><circle cx="451" cy="83" r="0.8" opacity="0.7"/><circle cx="615" cy="26" r="0.8" opacity="0.35"/><circle cx="580" cy="77" r="1.8" opacity="0.35"/><circle cx="372" cy="13" r="0.8" opacity="0.5"/><circle cx="628" cy="192" r="1" opacity="0.7"/><circle cx="355" cy="186" r="1.3" opacity="0.35"/><circle cx="118" cy="249" r="1.3" opacity="0.9"/><circle cx="495" cy="159" r="0.8" opacity="0.5"/><circle cx="104" cy="175" r="1" opacity="0.9"/><circle cx="708" cy="82" r="1.8" opacity="0.35"/><circle cx="210" cy="185" r="1" opacity="0.35"/><circle cx="776" cy="152" r="0.8" opacity="0.7"/><circle cx="530" cy="187" r="1" opacity="0.7"/><circle cx="790" cy="114" r="1.8" opacity="0.7"/><circle cx="651" cy="114" r="1.8" opacity="0.5"/><circle cx="825" cy="122" r="1.3" opacity="0.5"/><circle cx="204" cy="252" r="1" opacity="0.35"/><circle cx="28" cy="143" r="1.3" opacity="0.7"/><circle cx="198" cy="176" r="1.3" opacity="0.7"/><circle cx="373" cy="41" r="1" opacity="0.35"/><circle cx="232" cy="240" r="1" opacity="0.7"/><circle cx="209" cy="247" r="1.8" opacity="0.35"/><circle cx="490" cy="176" r="0.8" opacity="0.35"/><circle cx="397" cy="102" r="1.3" opacity="0.5"/><circle cx="444" cy="170" r="0.8" opacity="0.9"/><circle cx="474" cy="205" r="0.8" opacity="0.5"/><circle cx="174" cy="65" r="0.8" opacity="0.5"/><circle cx="604" cy="238" r="1" opacity="0.9"/><circle cx="673" cy="179" r="1" opacity="0.5"/><circle cx="21" cy="7" r="0.8" opacity="0.5"/><circle cx="444" cy="99" r="1" opacity="0.35"/></svg>
+<svg class="planet" viewBox="0 0 380 262" aria-hidden="true">
+<defs>
+<radialGradient id="pl" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#ffc2dc"/><stop offset=".45" stop-color="#ff6fae"/><stop offset="1" stop-color="#7a1f63"/></radialGradient>
+<clipPath id="back"><rect x="0" y="0" width="380" height="131"/></clipPath>
+<clipPath id="front"><rect x="0" y="131" width="380" height="131"/></clipPath>
+</defs>
+<g transform="rotate(-16 190 131)"><ellipse cx="190" cy="131" rx="168" ry="38" fill="none" stroke="#ffd1e8" stroke-opacity=".55" stroke-width="3" clip-path="url(#back)"/><ellipse cx="190" cy="131" rx="140" ry="30" fill="none" stroke="#8fa2ff" stroke-opacity=".45" stroke-width="2" clip-path="url(#back)"/></g>
+<circle cx="190" cy="131" r="78" fill="url(#pl)"/>
+<g transform="rotate(-16 190 131)"><ellipse cx="190" cy="131" rx="168" ry="38" fill="none" stroke="#ffd1e8" stroke-width="3" clip-path="url(#front)"/><ellipse cx="190" cy="131" rx="140" ry="30" fill="none" stroke="#8fa2ff" stroke-width="2" clip-path="url(#front)"/></g>
+<circle cx="338" cy="58" r="11" fill="#e6ebff"/><circle cx="334" cy="54" r="11" fill="#9fb0ff" opacity=".35"/>
+<circle cx="42" cy="214" r="6" fill="#7aa2ff"/>
+</svg>
+<div class="copy"><h1>orb<span>it</span></h1><p>A pocket solar system.</p></div>
+</div>
+
+<!-- rpp:slice id="ex-tinygrid" -->
+<span class="exlabel"><b>tinygrid</b> · a 2D game engine · made up</span>
+<div class="ex tinygrid">
+<div class="copy"><h1>tinygrid</h1><p>A tiny engine for pixel games.</p><span class="tag">PRESS START</span></div>
+<div class="scene" aria-hidden="true">
+<div class="block" style="right:72px"></div><div class="block" style="right:40px"></div><div class="block" style="right:40px;bottom:64px"></div>
+<div class="sprite" style="box-shadow:32px 0px 0 #0b2e13, 40px 0px 0 #0b2e13, 48px 0px 0 #0b2e13, 56px 0px 0 #0b2e13, 16px 8px 0 #0b2e13, 24px 8px 0 #0b2e13, 32px 8px 0 #3fb950, 40px 8px 0 #3fb950, 48px 8px 0 #3fb950, 56px 8px 0 #3fb950, 64px 8px 0 #0b2e13, 72px 8px 0 #0b2e13, 8px 16px 0 #0b2e13, 16px 16px 0 #3fb950, 24px 16px 0 #3fb950, 32px 16px 0 #aff5b4, 40px 16px 0 #aff5b4, 48px 16px 0 #3fb950, 56px 16px 0 #3fb950, 64px 16px 0 #3fb950, 72px 16px 0 #3fb950, 80px 16px 0 #0b2e13, 8px 24px 0 #0b2e13, 16px 24px 0 #3fb950, 24px 24px 0 #aff5b4, 32px 24px 0 #3fb950, 40px 24px 0 #3fb950, 48px 24px 0 #3fb950, 56px 24px 0 #3fb950, 64px 24px 0 #3fb950, 72px 24px 0 #3fb950, 80px 24px 0 #0b2e13, 0px 32px 0 #0b2e13, 8px 32px 0 #3fb950, 16px 32px 0 #3fb950, 24px 32px 0 #ffffff, 32px 32px 0 #0b2e13, 40px 32px 0 #3fb950, 48px 32px 0 #3fb950, 56px 32px 0 #ffffff, 64px 32px 0 #0b2e13, 72px 32px 0 #3fb950, 80px 32px 0 #3fb950, 88px 32px 0 #0b2e13, 0px 40px 0 #0b2e13, 8px 40px 0 #3fb950, 16px 40px 0 #3fb950, 24px 40px 0 #ffffff, 32px 40px 0 #0b2e13, 40px 40px 0 #3fb950, 48px 40px 0 #3fb950, 56px 40px 0 #ffffff, 64px 40px 0 #0b2e13, 72px 40px 0 #3fb950, 80px 40px 0 #3fb950, 88px 40px 0 #0b2e13, 0px 48px 0 #0b2e13, 8px 48px 0 #3fb950, 16px 48px 0 #ff8fb6, 24px 48px 0 #3fb950, 32px 48px 0 #3fb950, 40px 48px 0 #3fb950, 48px 48px 0 #3fb950, 56px 48px 0 #3fb950, 64px 48px 0 #3fb950, 72px 48px 0 #ff8fb6, 80px 48px 0 #3fb950, 88px 48px 0 #0b2e13, 0px 56px 0 #0b2e13, 8px 56px 0 #3fb950, 16px 56px 0 #3fb950, 24px 56px 0 #3fb950, 32px 56px 0 #3fb950, 40px 56px 0 #0b2e13, 48px 56px 0 #0b2e13, 56px 56px 0 #3fb950, 64px 56px 0 #3fb950, 72px 56px 0 #3fb950, 80px 56px 0 #3fb950, 88px 56px 0 #0b2e13, 8px 64px 0 #0b2e13, 16px 64px 0 #3fb950, 24px 64px 0 #3fb950, 32px 64px 0 #3fb950, 40px 64px 0 #3fb950, 48px 64px 0 #3fb950, 56px 64px 0 #3fb950, 64px 64px 0 #3fb950, 72px 64px 0 #3fb950, 80px 64px 0 #0b2e13, 16px 72px 0 #0b2e13, 24px 72px 0 #0b2e13, 32px 72px 0 #0b2e13, 40px 72px 0 #0b2e13, 48px 72px 0 #0b2e13, 56px 72px 0 #0b2e13, 64px 72px 0 #0b2e13, 72px 72px 0 #0b2e13"></div>
+<div class="coin" style="left:176px;bottom:150px;box-shadow:6px 0px 0 #ffd33d, 12px 0px 0 #ffd33d, 0px 6px 0 #ffd33d, 6px 6px 0 #e3a008, 12px 6px 0 #e3a008, 18px 6px 0 #ffd33d, 0px 12px 0 #ffd33d, 6px 12px 0 #e3a008, 12px 12px 0 #e3a008, 18px 12px 0 #ffd33d, 6px 18px 0 #ffd33d, 12px 18px 0 #ffd33d"></div>
+<div class="coin" style="left:212px;bottom:166px;box-shadow:6px 0px 0 #ffd33d, 12px 0px 0 #ffd33d, 0px 6px 0 #ffd33d, 6px 6px 0 #e3a008, 12px 6px 0 #e3a008, 18px 6px 0 #ffd33d, 0px 12px 0 #ffd33d, 6px 12px 0 #e3a008, 12px 12px 0 #e3a008, 18px 12px 0 #ffd33d, 6px 18px 0 #ffd33d, 12px 18px 0 #ffd33d"></div>
+<div class="coin" style="left:248px;bottom:150px;box-shadow:6px 0px 0 #ffd33d, 12px 0px 0 #ffd33d, 0px 6px 0 #ffd33d, 6px 6px 0 #e3a008, 12px 6px 0 #e3a008, 18px 6px 0 #ffd33d, 0px 12px 0 #ffd33d, 6px 12px 0 #e3a008, 12px 12px 0 #e3a008, 18px 12px 0 #ffd33d, 6px 18px 0 #ffd33d, 12px 18px 0 #ffd33d"></div>
+<div class="ground"></div>
+</div>
 </div>
 
 <!-- rpp:slice id="how" anchor="how-it-works" -->
@@ -117,7 +393,7 @@ Commit `README.source.md`, `README.md` and `assets/readme/` together.
 <!-- rpp:slice id="blocks" anchor="building-blocks" -->
 <h2 class="gh">Building blocks</h2>
 
-Slices take any HTML and CSS, including `<style>` blocks and inline SVG. These come built in:
+Slices take any HTML, CSS and inline SVG. Each README brings its own layouts; these come built in:
 
 <div class="blocks">
 <div class="k"><code>display</code></div><div class="v">A big title in Hubot Sans; <code>pp</code> colours part of it</div><div class="p"><span class="display">ab<span class="pp">++</span></span></div>
@@ -125,7 +401,7 @@ Slices take any HTML and CSS, including `<style>` blocks and inline SVG. These c
 <div class="k"><code>mark</code></div><div class="v">A highlighter swash behind words</div><div class="p"><span style="font-size:20px;font-weight:600">a <mark>swash</mark></span></div>
 <div class="k"><code>chip</code></div><div class="v">An inline tag; set <code>--c</code> for its colour</div><div class="p"><span class="chip" style="--c:var(--w3)">chip</span></div>
 <div class="k"><code>gh</code></div><div class="v">GitHub's own <code>h2</code>, with a wax rule</div><div class="p"><h2 class="gh" style="margin:0;font-size:20px;width:150px">Heading</h2></div>
-<div class="k"><code>demos</code></div><div class="v">A two-column gallery of cards</div><div class="p"><span class="mini-demos"><i style="--c:#0b0d10;border:1px solid var(--line)"></i><i style="--c:#f6f1ff"></i><i style="--c:#071330"></i><i style="--c:#0f5323"></i></span></div>
+<div class="k"><code>rpp:style</code></div><div class="v">Your own CSS, shared by every slice; <code>[data-theme="dark"]</code> for theme tweaks</div><div class="p"><code style="font-size:12px">&lt;!-- rpp:style --&gt;</code></div>
 </div>
 
 <!-- rpp:slice id="limits" anchor="limits" -->

@@ -49,16 +49,28 @@ Rules for a good result:
 
 Built-in classes you can use inside slices (see `~/.readmeplusplus/src/lib/render-document.ts`, and this repository's own `README.source.md` for a full example):
 
-| Class | What it is |
+| Built in | What it is |
 | --- | --- |
 | `display` + `pp` | Big display title in Hubot Sans; `<span class="pp">` colours part of it |
 | `wax` | Soft blobs that merge, for colour behind anything: `<div class="wax"><i class="w1" style="--x:40%;--y:50%;--r:120px"></i>…</div>` (`w1` to `w4` are wax colours, `w5` the accent) |
 | `mark` | A highlighter swash behind words |
-| `chip` | Inline tag; set `--c` for its colour |
-| `h2.gh` | GitHub's own `h2`, with a wax rule; plain Markdown inside a slice matches GitHub's README text exactly |
-| `demos` + `demo` | A two-column gallery of cards |
+| `chip`, `chip--brand` | Inline tag (set `--c`); a brand chip takes an inline SVG logo, `--c` and text colour `--f` |
+| `h2.gh` | GitHub's own `h2`, with a wax rule. Plain Markdown in a slice matches GitHub's README text |
 | `label`, `note` | Small mono label; handwritten-style margin note |
-| `end` + `end__logo` | Closing logo |
+
+Everything else is yours to design, so each README gets its own look. Put CSS shared by every slice in one block, anywhere in the source:
+
+```html
+<!-- rpp:style -->
+<style>
+.hero { height: 280px; }
+[data-theme="dark"] .hero { /* dark-only tweaks */ }
+@media (max-width: 500px) { /* the 380 px phone slices */ }
+</style>
+<!-- /rpp:style -->
+```
+
+Theme colours are CSS variables (`--ink`, `--text`, `--muted`, `--line`, `--ground`, `--subtle`, `--proof`, `--live`, `--w1` to `--w4`), and so are the fonts (`--font-text`, `--font-display`, `--font-mono`, `--font-note`). Don't copy readme++'s own README layouts: design one that fits the project.
 
 Below the visual top, write a normal, complete README in live blocks: install, usage, configuration, limits and credits. Keep the images for the hero and for moments that explain or show something.
 

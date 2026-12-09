@@ -5,6 +5,8 @@
  *   into README.md untouched, so GitHub renders them as real, selectable Markdown.
  * - everything else becomes `slice` segments, rendered to images. A slice can start with
  *   `<!-- rpp:slice id="hero" -->` to name it (the name is used for the asset files).
+ * - `<!-- rpp:style -->` ... `<!-- /rpp:style -->` holds CSS shared by every slice. It is
+ *   never a segment and never reaches README.md: see `extractStyles`.
  */
 export type Segment =
   | { kind: "slice"; id: string; index: number; source: string; anchor?: string }
@@ -13,6 +15,8 @@ export type Segment =
 const LIVE_OPEN = /^<!--\s*rpp:live\s*-->$/;
 const LIVE_CLOSE = /^<!--\s*\/rpp:live\s*-->$/;
 const SLICE_MARKER = /^<!--\s*rpp:slice(?:\s+id="([a-z0-9-]+)")?(?:\s+anchor="([a-z0-9-]+)")?\s*-->$/;
+const STYLE_OPEN = /^<!--\s*rpp:style\s*-->$/;
+const STYLE_CLOSE = /^<!--\s*\/rpp:style\s*-->$/;
 const FENCE = /^ {0,3}(`{3,}|~{3,})/;
 
 /**
@@ -23,7 +27,7 @@ export function splitSource(source: string): Segment[] {
   const segments: Segment[] = [];
   let sliceCount = 0;
   let liveCount = 0;
-  let mode: "slice" | "live" = "slice";
+  let mode: "slice" | "live" | "style" = "slice";
   let buffer: string[] = [];
   let pendingId: string | undefined;
   let pendingAnchor: string | undefined;
@@ -58,7 +62,14 @@ export function splitSource(source: string): Segment[] {
     }
 
     const trimmed = line.trim();
-    if (mode === "slice" && LIVE_OPEN.test(trimmed)) {
+    if (mode === "style") {
+      if (STYLE_CLOSE.test(trimmed)) mode = "slice";
+      continue;
+    }
+    if (mode === "slice" && STYLE_OPEN.test(trimmed)) {
+      flush();
+      mode = "style";
+    } else if (mode === "slice" && LIVE_OPEN.test(trimmed)) {
       flush();
       mode = "live";
     } else if (mode === "live" && LIVE_CLOSE.test(trimmed)) {
@@ -85,4 +96,37 @@ export function splitSource(source: string): Segment[] {
   }
 
   return segments;
+}
+
+/**
+ * CSS from every `<!-- rpp:style -->` block, joined, with any `<style>` tags removed. Markers
+ * inside fenced code blocks are ignored, like every other marker.
+ */
+export function extractStyles(source: string): string {
+  const css: string[] = [];
+  let inStyle = false;
+  let fence: string | null = null;
+  for (const line of source.replace(/\r\n/g, "\n").split("\n")) {
+    const trimmed = line.trim();
+    if (!inStyle) {
+      const fenceMatch = line.match(FENCE);
+      if (fence) {
+        if (fenceMatch && fenceMatch[1][0] === fence[0] && fenceMatch[1].length >= fence.length) fence = null;
+        continue;
+      }
+      if (fenceMatch) {
+        fence = fenceMatch[1];
+        continue;
+      }
+      if (STYLE_OPEN.test(trimmed)) inStyle = true;
+      continue;
+    }
+    if (STYLE_CLOSE.test(trimmed)) {
+      inStyle = false;
+      continue;
+    }
+    css.push(line);
+  }
+  if (inStyle) throw new Error("Unclosed <!-- rpp:style --> block: add <!-- /rpp:style -->.");
+  return css.join("\n").replace(/<\/?style[^>]*>/gi, "").trim();
 }

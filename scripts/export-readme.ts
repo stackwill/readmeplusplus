@@ -3,7 +3,7 @@ import { dirname, extname, relative, resolve } from "node:path";
 import { chromium, type Browser, type Page } from "playwright";
 import { buildWrapperReadme, README_ASSET_DIR, sliceAssetPath } from "../src/lib/readme-export";
 import { getSliceDocument } from "../src/lib/render-document";
-import { splitSource, type Segment } from "../src/lib/segments";
+import { extractStyles, splitSource, type Segment } from "../src/lib/segments";
 import { SLICE_WIDTHS, type RenderTheme, type SliceSize } from "../src/lib/theme";
 
 const input = process.argv[2];
@@ -25,6 +25,7 @@ const ASSET_EXTENSIONS = new Set([".apng", ".avif", ".gif", ".jpeg", ".jpg", ".p
 
 const source = await Bun.file(sourcePath).text();
 const segments = splitSource(source);
+const sharedCss = extractStyles(source);
 const slices = segments.filter((segment): segment is Extract<Segment, { kind: "slice" }> => segment.kind === "slice");
 const lives = segments.filter((segment) => segment.kind === "live");
 
@@ -65,7 +66,7 @@ const server = Bun.serve({
         id: slice.id,
         index: slice.index,
         total: slices.length,
-      });
+      }, sharedCss);
       return new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } });
     }
 
