@@ -24,7 +24,11 @@ A readme++ README reads like a normal GitHub README that someone took care over:
 
 Bad signs: a slice that looks like a web page or a slide pasted in; the same card grid three
 times; decoration with no meaning (random gradients, emoji, sparkles); text in images that
-people will want to copy; anything invented (users, stars, benchmarks, quotes).
+people will want to copy; anything invented (users, stars, benchmarks, quotes); and above
+all, **fake UI**: mock terminals, editor windows, browser frames, app screens or code panes
+built out of boxes. They always look cheap next to the real thing. If the project has a UI,
+use its real screenshot (RECIPES: "The project's own screenshot, framed"); otherwise use
+type, drawn shapes and diagrams.
 
 ## Step 1. Read the project
 
@@ -66,10 +70,17 @@ Hero art: a bolt and diagonal rain behind the wordmark; a real command line unde
 
 | Project | Weak (fails the swap test) | Strong (from its world) |
 | --- | --- | --- |
-| A nano-style terminal editor | Big wordmark, a `$ name` label, three feature columns | The hero *is* an editor screen: a title bar, a few lines of text, and the shortcut bar along the bottom (`^X Exit  ^O Save  ^W Where Is`). Features are drawn as more shortcut keys |
+| A nano-style terminal editor | Big wordmark, a `$ name` label, three feature columns; or a fake terminal window beside the name | Its shortcut keys as the motif, typographically: a row of keycaps (`^X` `^O` `^W`) set under the wordmark like nano's bottom bar, in the accent colour. Features labelled by the key that triggers them |
 | A Markdown-to-PDF converter | A gradient blob behind the name | A page of Markdown turning into a typeset page, side by side, with the name set in the output's own font |
 | A rate limiter | Three cards: Fast, Simple, Reliable | A row of requests as dots, the over-limit ones turned away in the accent colour; the diagram explains the project at a glance |
 | A plant-watering bot | A generic robot icon | Soil moisture as a gauge, the name on a seed packet |
+
+**The flourish.** Add exactly one controlled flourish that plain Markdown could never draw, so a
+visitor can tell at a glance this README is more than Markdown. Examples: one word of the
+pitch in a hand-drawn highlighter `mark`; the heading rule bending into the motif (a lightning
+tick, a keycap, a wave); the wordmark's last letter in the accent with a small drawn detail;
+a single motif drawing that crosses from one section into the next. Controlled means: one
+place, small, from the motif, not repeated everywhere, and never covering text.
 
 A big wordmark alone is not a design. Every hero needs one picture that could only belong to
 this project. Existing media (a demo GIF, a video, a screenshot) is great content, but it
@@ -164,6 +175,13 @@ Everything you position with `position: absolute` needs its own phone position.
 
 See INSTALL.md steps 6 to 8: export, read the checks, run the review, get a critic's score,
 fix the top problems, repeat. Each pass, write what changed and why in `design.md`.
+
+## Credit
+
+If the old README already has a credits, acknowledgements or thanks section, add one line to
+its live block: `README designed with [readme++](https://github.com/stackwill/readmeplusplus).`
+Don't add a section, badge or banner for it if there isn't one, and tell the user you added
+the line so they can remove it.
 
 ## Writing
 

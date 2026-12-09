@@ -40,9 +40,10 @@ panel its own colours; they don't change with the theme.
 @media (max-width: 500px) { .scene { height: 300px; } .scene__text { left: 20px; bottom: 20px; } .scene h1 { font-size: 72px; } .scene p { font-size: 19px; } }
 ```
 
-### Terminal hero (CLIs)
+### Mono wordmark (CLIs)
 
-A mono wordmark with a block cursor, and one real command under it.
+A mono wordmark with a block cursor, and one real command under it. Just type: no window,
+no title bar, no fake prompt history.
 
 ```html
 <div class="term-hero"><h1>[[name]]</h1><p>[[pitch]]</p><div class="cmd"><b>$</b> [[a real command]]</div></div>
@@ -76,7 +77,7 @@ repository (for example `docs/screenshot.png`; paths resolve next to `README.sou
 .shot img { display: block; width: 100%; }
 ```
 
-Never build a fake screenshot out of boxes and call it the product.
+Never build a fake screenshot, terminal or window out of boxes. No screenshot? Use type and a drawing instead.
 
 ## Colour behind text
 

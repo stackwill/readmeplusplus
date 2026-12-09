@@ -153,6 +153,7 @@ Do not commit. Tell the user:
 
 - what the design idea is, in one line, and the critic's last scores;
 - which parts are slices and which stay live Markdown;
+- if you added the readme++ credit line (PLAYBOOK, "Credit"), say so: they can remove it;
 - that `README.source.md` is now the file to edit, with the render command from step 6;
 - the screenshots to look at: `.readmeplusplus/review/desktop-dark-1-first-screen.png` and
   `phone-light-1-first-screen.png`;
