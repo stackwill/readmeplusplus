@@ -275,7 +275,6 @@
 <h1 class="display">readme<span class="pp">++</span></h1>
 <p class="hero__sub">Custom GitHub README engine<br><mark>for your agent.</mark></p>
 </div>
-<div class="card" aria-hidden="true"><div class="card__title">your-repo<span>.</span></div><div class="card__bar card__bar--a"></div><div class="card__bar card__bar--b"></div><div class="card__bar card__bar--c"></div><div class="card__code"><b>$</b> bun add your-repo</div></div>
 </div>
 
 <!-- rpp:live -->
