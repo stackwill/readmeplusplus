@@ -2,7 +2,8 @@ import { renderMarkdown } from "./markdown";
 import { splitSource } from "./segments";
 import { GITHUB_RENDER_THEMES, SLICE_WIDTHS, type RenderTheme } from "./theme";
 
-const SANS = '"Mona Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif';
+/** GitHub draws README text in the visitor's system font (SF Pro, Segoe UI, Noto Sans). Inter is the open stand-in closest to SF Pro. */
+const SANS = '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif';
 const DISPLAY = '"Hubot Sans", "Mona Sans", -apple-system, BlinkMacSystemFont, sans-serif';
 const MONO = '"Monaspace Neon", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 const NOTE = '"Monaspace Radon", "Monaspace Neon", ui-monospace, monospace';
@@ -14,6 +15,7 @@ function escapeHtml(value: string): string {
 function fontFaces(): string {
   return `
     @font-face { font-family: "Mona Sans"; src: url("/fonts/mona-sans-200_900-normal.woff2") format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: block; }
+    @font-face { font-family: "Inter"; src: url("/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
     @font-face { font-family: "Hubot Sans"; src: url("/fonts/hubot-sans-200_900-normal.woff2") format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: block; }
     @font-face { font-family: "Monaspace Neon"; src: url("/fonts/monaspace-neon-var.woff2") format("woff2"); font-weight: 200 800; font-stretch: 100% 125%; font-display: block; }
     @font-face { font-family: "Monaspace Radon"; src: url("/fonts/monaspace-radon-var.woff2") format("woff2"); font-weight: 200 800; font-stretch: 100% 125%; font-display: block; }`;
@@ -81,7 +83,7 @@ function styles(theme: RenderTheme): string {
     .display .pp { margin-left: .02em; color: var(--proof); letter-spacing: -.08em; }
     .hero__sub { margin: 22px 0 0; color: var(--ink); font: 500 24px/1.3 ${SANS}; letter-spacing: -.012em; }
     .hero__sub mark { --c: var(--w1); }
-    .hero .wax { left: 52%; }
+    .hero .wax { left: 52%; top: 14px; right: 18px; bottom: 16px; }
     .card { position: absolute; z-index: 2; right: 38px; top: 64px; width: 232px; padding: 16px 16px 14px; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in oklab, var(--ground) 86%, transparent); backdrop-filter: blur(6px); rotate: 3deg; box-shadow: 0 18px 40px -18px rgba(0,0,0,.45); }
     .card__title { color: var(--ink); font: 850 30px/1 ${DISPLAY}; font-stretch: 112%; letter-spacing: -.04em; }
     .card__title span { color: var(--proof); }
@@ -122,16 +124,17 @@ function styles(theme: RenderTheme): string {
     .sp-behind h3 { position: relative; z-index: 2; margin: 0; color: #1f2328; font: 800 30px/1 ${DISPLAY}; font-stretch: 110%; letter-spacing: -.035em; text-align: center; }
     .sp-type .big { color: var(--ink); font: 900 76px/1 ${DISPLAY}; font-stretch: 125%; letter-spacing: -.05em; }
     .sp-type .big span { color: var(--proof); }
-    .sp-type .note { position: absolute; right: 20px; top: 26px; color: var(--live); font-size: 15px; rotate: -6deg; }
+    .sp-type .note { position: absolute; right: 26px; top: 22px; color: var(--live); font-size: 15px; rotate: -6deg; }
     .sp-side .stage { grid-template-columns: 84px 1fr; gap: 14px; padding: 0 20px; place-items: center stretch; }
     .sp-side .pic { position: relative; height: 84px; border-radius: 10px; overflow: hidden; background: var(--subtle); }
     .sp-side .lines i { display: block; height: 8px; margin: 8px 0; border-radius: 4px; background: var(--line); }
     .sp-side .lines i:first-child { width: 70%; height: 12px; background: var(--ink); }
     .sp-side .lines i:nth-child(3) { width: 82%; } .sp-side .lines i:nth-child(4) { width: 58%; }
-    .sp-theme .half { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 40px; white-space: nowrap; font: 900 48px/1 ${DISPLAY}; font-stretch: 125%; letter-spacing: -.05em; }
+    .sp-theme .half { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 34px; white-space: nowrap; font: 900 44px/1 ${DISPLAY}; font-stretch: 125%; letter-spacing: -.05em; }
     .sp-theme .half--l { background: #ffffff; color: #1f2328; clip-path: polygon(0 0, 58% 0, 42% 100%, 0 100%); }
     .sp-theme .half--d { background: #0d1117; color: #f0f6fc; clip-path: polygon(58% 0, 100% 0, 100% 100%, 42% 100%); }
-    .sp-theme .half span { color: #ff7a3d; }
+    .sp-theme .half b { font-weight: inherit; }
+    .sp-theme .half em { color: #ff7a3d; font-style: normal; }
     .sp-theme figcaption { padding: 3px 8px; border-radius: 6px; background: var(--ground); }
     .sp-phone .stage { grid-auto-flow: column; justify-content: center; gap: 22px; align-items: end; }
     .dev { position: relative; border: 2px solid var(--line-strong); border-radius: 8px; padding: 6px; display: grid; gap: 5px; align-content: start; }
@@ -142,8 +145,8 @@ function styles(theme: RenderTheme): string {
     .dev--desk i.hot { grid-column: span 2; }
 
     /* ---------- Demonstrations ---------- */
-    .demos { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; }
-    .demo { position: relative; margin: 0; display: flex; flex-direction: column; justify-content: space-between; min-height: 230px; padding: 20px 22px; overflow: hidden; }
+    .demos { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; }
+    .demo { position: relative; margin: 0; border-radius: 12px; display: flex; flex-direction: column; justify-content: space-between; min-height: 230px; padding: 20px 22px; overflow: hidden; }
     .demo figcaption { position: relative; z-index: 2; display: flex; justify-content: space-between; margin-top: 14px; font: 500 11.5px/1.2 ${MONO}; letter-spacing: .04em; opacity: .85; }
     .demo--storm { background: #0b0d10; color: #f0b72f; border: 1px solid #2a2f36; }
     .demo--storm .t { font: 800 64px/.9 ${MONO}; font-stretch: 125%; letter-spacing: -.04em; }
@@ -171,27 +174,27 @@ function styles(theme: RenderTheme): string {
 
 
     /* ---------- How it works: one source, one engine, one README ---------- */
-    .flow { display: grid; grid-template-columns: 1fr 40px 1fr 40px 1fr; align-items: start; }
+    .flow { display: grid; grid-template-columns: 1fr 34px 1fr 34px 1fr; align-items: start; }
     .node { display: grid; justify-items: center; text-align: center; }
-    .node__art { position: relative; display: grid; place-items: center; width: 100%; height: 150px; }
+    .node__art { position: relative; display: grid; place-items: center; width: 100%; height: 190px; }
     .node__name { margin-top: 12px; color: var(--ink); font: 600 13.5px/1.2 ${MONO}; }
     .node__name--brand { font: 850 20px/1 ${DISPLAY}; letter-spacing: -.04em; }
     .node__name--brand span { color: var(--proof); }
     .node p { margin: 6px 0 0; max-width: 220px; color: var(--muted); font: 400 14.5px/1.4 ${SANS}; }
-    .arrow { display: grid; place-items: center; height: 150px; color: var(--line-strong); font: 600 22px/1 ${SANS}; }
-    .doc { position: relative; width: 120px; height: 132px; padding: 12px 11px; border: 1.5px solid var(--line-strong); border-radius: 9px; background: var(--ground); display: grid; gap: 7px; align-content: start; }
+    .arrow { display: grid; place-items: center; height: 190px; color: var(--muted); font: 600 28px/1 ${SANS}; }
+    .doc { position: relative; width: 172px; height: 176px; padding: 16px 14px; border: 1.5px solid var(--line-strong); border-radius: 9px; background: var(--ground); display: grid; gap: 7px; align-content: start; }
     .doc i { display: block; height: 9px; border-radius: 3px; background: var(--line); }
-    .doc i.img { height: 30px; background: linear-gradient(120deg, var(--w2), var(--w1) 60%, var(--w3)); }
+    .doc i.img { height: 40px; background: linear-gradient(120deg, var(--w2), var(--w1) 60%, var(--w3)); }
     .doc i.md { height: 9px; background: var(--live); opacity: .85; }
     .doc i.short { width: 62%; }
-    .doc b { display: block; text-align: left; overflow: hidden; color: var(--muted); font: 600 9.5px/1.25 ${MONO}; white-space: nowrap; }
+    .doc b { display: block; text-align: left; overflow: hidden; color: var(--muted); font: 600 12.5px/1.3 ${MONO}; white-space: nowrap; }
     .doc b.s { color: var(--proof); } .doc b.l { color: var(--live); }
     .mini-demos { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; width: 92px; }
     .mini-demos i { height: 22px; border-radius: 4px; background: var(--c); }
     .doc__tab { position: absolute; top: -10px; left: 10px; padding: 1px 6px; border-radius: 4px; background: var(--subtle); color: var(--muted); font: 600 10px/1.4 ${MONO}; }
-    .engine { position: relative; display: grid; place-items: center; width: 132px; height: 132px; }
+    .engine { position: relative; display: grid; place-items: center; width: 170px; height: 170px; }
     .engine .wax { inset: -8px; }
-    .engine b { position: relative; z-index: 2; color: #1f2328; font: 900 52px/1 ${DISPLAY}; font-stretch: 125%; letter-spacing: -.08em; }
+    .engine b { position: relative; z-index: 2; color: #1f2328; font: 900 64px/1 ${DISPLAY}; font-stretch: 125%; letter-spacing: -.08em; }
     .legend { display: flex; justify-content: center; gap: 28px; margin: 22px 0 28px; color: var(--muted); font: 500 14px/1.3 ${SANS}; }
     .legend span::before { content: ""; display: inline-block; width: 14px; height: 10px; margin-right: 8px; border-radius: 3px; background: var(--c); vertical-align: 0; }
     .legend .l-img { --c: linear-gradient(120deg, var(--w2), var(--w1)); }
@@ -215,10 +218,10 @@ function styles(theme: RenderTheme): string {
 
     /* ---------- End ---------- */
     .end { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 150px; }
-    .end .wax { left: auto; right: 0; width: 300px; --wax-o: .8; }
+    .end .wax { left: 47%; right: auto; top: 18px; bottom: 18px; width: 210px; --wax-o: .85; }
     .end__logo { position: relative; z-index: 1; margin: 0 0 0 -.04em; color: var(--ink); font: 850 64px/.9 ${DISPLAY}; letter-spacing: -.055em; white-space: nowrap; }
     .end__logo span { color: var(--proof); letter-spacing: -.08em; }
-    .end__meta { position: relative; z-index: 1; display: grid; justify-items: end; gap: 6px; padding-right: 22px; color: #1f2328; font: 600 14px/1.3 ${SANS}; text-align: right; }
+    .end__meta { position: relative; z-index: 1; display: grid; justify-items: end; gap: 6px; padding-right: 4px; color: var(--muted); font: 500 14px/1.3 ${SANS}; text-align: right; }
 
     /* ---------- Plain Markdown inside a slice: GitHub's exact README text ---------- */
     .slice h2 { margin: 24px 0 16px; padding-bottom: .3em; border-bottom: 1px solid var(--rule); color: var(--ink); font-size: 1.5em; font-weight: 600; line-height: 1.25; }
@@ -248,8 +251,8 @@ function styles(theme: RenderTheme): string {
       .hero__sub { margin-top: 16px; font-size: 22px; }
       .hero .wax { left: 0; top: auto; bottom: 0; height: 230px; }
       .card { top: auto; bottom: 30px; right: 50%; translate: 50% 0; width: 214px; }
-      .steps4 { grid-template-columns: 1fr 1fr; gap: 10px; }
-      .steps4 li { padding: 52px 12px 12px; font-size: 16px; }
+      .slice .steps4 { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .slice .steps4 li { padding: 52px 12px 12px; font-size: 16.5px; }
       .can { grid-template-columns: 1fr 1fr; gap: 10px; }
       .can figure { height: 172px; }
       .can figcaption { left: 12px; bottom: 11px; font-size: 15px; }
@@ -265,7 +268,12 @@ function styles(theme: RenderTheme): string {
       .flow { grid-template-columns: 1fr; }
       .flow .arrow { height: 34px; rotate: 90deg; }
       .node { grid-template-columns: 132px 1fr; justify-items: start; column-gap: 16px; text-align: left; }
-      .node__art { grid-row: span 2; height: 140px; }
+      .node__art { grid-row: span 2; height: 150px; }
+      .doc { width: 124px; height: 140px; padding: 12px 10px; }
+      .doc b { font-size: 10px; }
+      .doc i.img { height: 28px; }
+      .engine { width: 128px; height: 128px; }
+      .engine b { font-size: 50px; }
       .node__name { align-self: end; margin: 0; }
       .node p { align-self: start; font-size: 16px; }
       .legend { flex-direction: column; align-items: flex-start; gap: 8px; font-size: 16px; }
@@ -278,7 +286,7 @@ function styles(theme: RenderTheme): string {
       .demo { min-height: 200px; }
       .demos__note .label:last-child { display: none; }
       .end { display: block; min-height: 0; }
-      .end .wax { left: auto; right: 0; top: 0; width: 150px; height: 120px; }
+      .end .wax { display: none; }
       .end__logo { font-size: 15vw; }
       .end__meta { justify-items: start; margin-top: 18px; padding: 0; color: var(--muted); text-align: left; font-size: 16px; }
     }`;

@@ -1,6 +1,6 @@
 <!-- rpp:slice id="hero" -->
 <div class="hero">
-<div class="wax"><i class="w2" style="--x:30%;--y:44%;--r:180px"></i><i class="w1" style="--x:60%;--y:28%;--r:136px"></i><i class="w3" style="--x:80%;--y:70%;--r:128px"></i><i class="w4" style="--x:42%;--y:84%;--r:104px"></i><i class="w1" style="--x:94%;--y:20%;--r:64px"></i></div>
+<div class="wax"><i class="w2" style="--x:30%;--y:44%;--r:180px"></i><i class="w1" style="--x:60%;--y:28%;--r:136px"></i><i class="w3" style="--x:80%;--y:70%;--r:128px"></i><i class="w4" style="--x:42%;--y:78%;--r:100px"></i><i class="w1" style="--x:86%;--y:26%;--r:60px"></i></div>
 <div class="hero__text">
 <h1 class="display">readme<span class="pp">++</span></h1>
 <p class="hero__sub">Custom GitHub README engine,<br><mark>for your agent.</mark></p>
@@ -44,7 +44,7 @@ Rather do it by hand? See [Write your own](#write-your-own) and [INSTALL.md](INS
 <figure class="sp-behind"><div class="wax"><i class="w2" style="--x:36%;--y:34%;--r:112px"></i><i class="w1" style="--x:64%;--y:30%;--r:96px"></i><i class="w4" style="--x:54%;--y:56%;--r:72px"></i></div><div class="stage"><h3>Art behind<br>your text</h3></div><figcaption>Images behind text</figcaption></figure>
 <figure class="sp-type"><div class="stage"><span class="big">Aa<span>+</span></span></div><span class="note">any font</span><figcaption>Real typography</figcaption></figure>
 <figure class="sp-side"><div class="stage"><div class="pic"><div class="wax"><i class="w3" style="--x:40%;--y:50%;--r:60px"></i><i class="w1" style="--x:70%;--y:40%;--r:44px"></i></div></div><div class="lines"><i></i><i></i><i></i><i></i></div></div><figcaption>Side-by-side layout</figcaption></figure>
-<figure class="sp-theme"><div class="half half--l">Aa<span>+</span></div><div class="half half--d">Aa<span>+</span></div><figcaption>Light and dark</figcaption></figure>
+<figure class="sp-theme"><div class="half half--l"><b>Aa<em>+</em></b></div><div class="half half--d"><b>Aa<em>+</em></b></div><figcaption>Light and dark</figcaption></figure>
 <figure class="sp-phone"><div class="stage"><div class="dev dev--desk"><i class="hot"></i><i></i><i></i></div><div class="dev dev--phone"><i class="hot"></i><i></i><i></i></div></div><figcaption>Redrawn for phones</figcaption></figure>
 </div>
 
@@ -112,7 +112,7 @@ Slices take any HTML and CSS, including `<style>` blocks and inline SVG. These c
 <div class="blocks">
 <div class="k"><code>display</code></div><div class="v">A big title in Hubot Sans; <code>pp</code> colours part of it</div><div class="p"><span class="display">ab<span class="pp">++</span></span></div>
 <div class="k"><code>wax</code></div><div class="v">Soft blobs that merge, for colour behind anything</div><div class="p"><div class="wax"><i class="w2" style="--x:38%;--y:52%;--r:64px"></i><i class="w1" style="--x:58%;--y:44%;--r:52px"></i><i class="w4" style="--x:72%;--y:62%;--r:40px"></i></div></div>
-<div class="k"><code>mark</code></div><div class="v">A highlighter swash behind words</div><div class="p"><span style="font:600 20px/1 'Mona Sans'">a <mark>swash</mark></span></div>
+<div class="k"><code>mark</code></div><div class="v">A highlighter swash behind words</div><div class="p"><span style="font-size:20px;font-weight:600">a <mark>swash</mark></span></div>
 <div class="k"><code>chip</code></div><div class="v">An inline tag; set <code>--c</code> for its colour</div><div class="p"><span class="chip" style="--c:var(--w3)">chip</span></div>
 <div class="k"><code>gh</code></div><div class="v">GitHub's own <code>h2</code>, with a wax rule</div><div class="p"><h2 class="gh" style="margin:0;font-size:20px;width:150px">Heading</h2></div>
 <div class="k"><code>demos</code></div><div class="v">A two-column gallery of cards</div><div class="p"><span class="mini-demos"><i style="--c:#0b0d10;border:1px solid var(--line)"></i><i style="--c:#f6f1ff"></i><i style="--c:#071330"></i><i style="--c:#0f5323"></i></span></div>
@@ -128,8 +128,10 @@ Slices take any HTML and CSS, including `<style>` blocks and inline SVG. These c
 <li>Every change means a new export and new images in the commit.</li>
 </ul>
 
+<!-- rpp:slice id="credits" anchor="credits" -->
+<h2 class="gh">Credits</h2>
+
 <!-- rpp:live -->
-## Credits
 
 Set in [Hubot Sans, Mona Sans](https://github.com/github/mona-sans) and [Monaspace](https://github.com/githubnext/monaspace), GitHub's own typefaces, under the SIL Open Font License. Built with [Bun](https://bun.sh), [Playwright](https://playwright.dev) and [markdown-it](https://github.com/markdown-it/markdown-it).
 <!-- /rpp:live -->
@@ -137,6 +139,6 @@ Set in [Hubot Sans, Mona Sans](https://github.com/github/mona-sans) and [Monaspa
 <!-- rpp:slice id="end" -->
 <div class="end">
 <p class="end__logo">readme<span>++</span></p>
-<div class="wax"><i class="w1" style="--x:30%;--y:50%;--r:120px"></i><i class="w2" style="--x:56%;--y:40%;--r:100px"></i><i class="w3" style="--x:76%;--y:62%;--r:90px"></i><i class="w4" style="--x:92%;--y:36%;--r:60px"></i></div>
+<div class="wax"><i class="w1" style="--x:30%;--y:50%;--r:120px"></i><i class="w2" style="--x:56%;--y:40%;--r:100px"></i><i class="w3" style="--x:76%;--y:62%;--r:90px"></i><i class="w4" style="--x:82%;--y:40%;--r:56px"></i></div>
 <div class="end__meta"><span>{{rpp.slices}} slices · {{rpp.lives}} live blocks</span><span>made with readme++</span></div>
 </div>
