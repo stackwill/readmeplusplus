@@ -4,6 +4,9 @@ You are an AI coding agent. The user wants this repository's README redesigned w
 designed image slices for the parts that need design, and real Markdown for everything people
 copy, click or search. The result should look like the project's own custom GitHub README.
 
+If there is a `README.md` and no `README.backup.md` yet, copy it to `README.backup.md` before
+anything else.
+
 Follow the steps in order. Don't skip the checks in steps 6 to 8: they are how you see what a
 visitor will see. Ask the user nothing unless a step says to.
 
@@ -154,7 +157,8 @@ Do not commit. Tell the user:
 - the screenshots to look at: `.readmeplusplus/review/desktop-dark-1-first-screen.png` and
   `phone-light-1-first-screen.png`;
 - that they should commit `README.source.md`, `README.md` and `assets/readme/` together once
-  they're happy.
+  they're happy, and that `README.backup.md` (if you made one) is the old README, safe to
+  delete then.
 
 ---
 

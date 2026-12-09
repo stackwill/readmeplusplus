@@ -259,8 +259,8 @@
 
 <!-- rpp:live -->
 ```text
-Give this repo a readme++ README.
-Follow the instructions at
+First, if this repo has a README.md, back it up
+to README.backup.md. Then follow the instructions at
 https://raw.githubusercontent.com/stackwill/readmeplusplus/main/INSTALL.md
 ```
 <!-- /rpp:live -->
