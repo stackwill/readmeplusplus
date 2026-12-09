@@ -17,7 +17,7 @@ again.
 > `<REVIEW_DIR>`: screenshots of the README in a GitHub-like page (desktop 1280 px and phone
 > 390 px, dark and light; `*-1-first-screen.png` is what a visitor sees before scrolling,
 > `*-2-whole-page.png` the whole README, `phone-*-3-part-*.png` the phone page in parts at full
-> size) and `report.md` (automatic checks). Don't read any other file.
+> size, and `before-*` the old README's first screen, for comparison) and `report.md` (automatic checks). Don't read any other file.
 >
 > Look at every screenshot. Then score the README on the rubric in `<RUBRIC_PATH>`, starting
 > each category at 6 and moving up or down only for something you can point at in a named
@@ -46,7 +46,7 @@ Score each category from 1 to 10. Weights give the overall.
 
 | Category | Weight | A 9 looks like | A 5 looks like |
 | --- | --- | --- | --- |
-| **First screen** | 25% | Name, what it does and a strong visual all land before scrolling; one controlled flourish shows this is more than Markdown; you'd remember it | A plain title that Markdown could have drawn, a fake terminal or app window, or a busy banner where the point gets lost |
+| **First screen** | 25% | Compared with `before-*`, the change is unmistakable at a glance; name, what it does and a bold visual (colour across a real area, a drawing, type as a picture) land before scrolling; you'd remember it | Next to `before-*` you'd barely notice a difference: a wordmark plus things Markdown could draw (grey mono boxes, plain text); or a fake terminal or app window; or a busy banner where the point gets lost |
 | **Fits the project** | 20% | The look could only belong to this project: its motif, colours and art come from what it does | Generic: blobs, gradients, cards or mock UI that would fit any repo |
 | **GitHub-native** | 15% | Slices and Markdown blend; same text sizes, colours and rhythm; designed all the way down (headings carry a coloured rule, every section has a touch of design) | Images look pasted in (frames, mismatched fonts, seams), or only the hero is designed and the rest is plain Markdown |
 | **Clarity and use** | 20% | Install is obvious and near the top; you can tell how to use it; sections are easy to find | You'd have to hunt for how to install or use it; walls of text or missing pieces |

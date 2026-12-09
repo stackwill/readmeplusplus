@@ -8,6 +8,11 @@ agents read your notes, not your memory.
 
 A readme++ README reads like a normal GitHub README that someone took care over:
 
+- **It's unmistakable.** The first screen must look obviously different from a plain
+  Markdown README at a glance, even shrunk to a thumbnail. If someone scrolling past
+  wouldn't notice anything special, it has failed, however tidy it is. Being GitHub-native
+  is about the seams (text sizes and colours where slices meet Markdown), not about holding
+  back the design.
 - **It looks like GitHub.** Slices sit on GitHub's own page colour, with no frame or
   background box. Headings use `h2.gh` and text uses GitHub's sizes, so where a slice meets
   live Markdown there's no visible seam. The design shows in what GitHub can't do: colour,
@@ -81,6 +86,18 @@ pitch in a hand-drawn highlighter `mark`; the heading rule bending into the moti
 tick, a keycap, a wave); the wordmark's last letter in the accent with a small drawn detail;
 a single motif drawing that crosses from one section into the next. Controlled means: one
 place, small, from the motif, not repeated everywhere, and never covering text.
+
+**The hero must be bold.** At least one of these, done big:
+- colour that fills a real area: a coloured field, a band or a large shape behind or beside
+  the wordmark (around a third of the hero, not a thin line);
+- a drawing from the motif, large enough to read across the room;
+- type composed as a picture: the wordmark huge and cropped, overlapped by art, set on a
+  colour, or built from the motif.
+
+**The Markdown look-alike test.** Anything in a slice that Markdown could have drawn doesn't
+count as design: a grey box of monospaced text (it reads as a code block), plain text in a
+panel, a list, a table, a horizontal rule, coloured text alone. Use it as content if you need
+it, but it can't be the hero's visual.
 
 A big wordmark alone is not a design. Every hero needs one picture that could only belong to
 this project. Existing media (a demo GIF, a video, a screenshot) is great content, but it

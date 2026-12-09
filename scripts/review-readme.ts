@@ -114,9 +114,10 @@ if (assetBytes > 12 * 1024 * 1024) warn(`The slice images add up to ${(assetByte
 /* ---------- A GitHub-like page ---------- */
 
 const md = new MarkdownIt({ html: true, linkify: true });
-const body = md.render(readme);
+const bodies = { after: md.render(readme), before: before ? md.render(before) : "" };
 
-const page = (theme: "light" | "dark") => {
+const page = (theme: "light" | "dark", which: "after" | "before" = "after") => {
+  const body = bodies[which];
   const c =
     theme === "dark"
       ? { bg: "#0d1117", fg: "#f0f6fc", muted: "#9198a1", line: "#3d444d", code: "#151b23", link: "#4493f8", header: "#010409", rule: "rgba(61,68,77,.7)" }
@@ -163,7 +164,8 @@ const server = Bun.serve({
   async fetch(request) {
     const url = new URL(request.url);
     if (url.pathname === "/" ) {
-      return new Response(page((url.searchParams.get("theme") ?? "light") as "light" | "dark"), { headers: { "content-type": "text/html; charset=utf-8" } });
+      const which = url.searchParams.get("which") === "before" ? "before" : "after";
+      return new Response(page((url.searchParams.get("theme") ?? "light") as "light" | "dark", which), { headers: { "content-type": "text/html; charset=utf-8" } });
     }
     const target = resolve(repoDir, `.${decodeURIComponent(url.pathname)}`);
     if (relative(repoDir, target).startsWith("..") || ![".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"].includes(extname(target).toLowerCase())) return new Response("Not found", { status: 404 });
@@ -211,6 +213,20 @@ try {
       await tab.close();
     }
   }
+  // The old README's first screen, so a reviewer can judge whether anyone would notice the change.
+  if (before) {
+    for (const device of [
+      { name: "desktop", viewport: { width: 1280, height: 900 }, scale: 1 },
+      { name: "phone", viewport: { width: 390, height: 844 }, scale: 2 },
+    ] as const) {
+      const tab = await browser.newPage({ viewport: device.viewport, deviceScaleFactor: device.scale, colorScheme: "dark" });
+      await tab.goto(`http://127.0.0.1:${server.port}/?theme=dark&which=before`, { waitUntil: "networkidle" });
+      const name = `before-${device.name}-dark-first-screen.png`;
+      await tab.screenshot({ path: resolve(outDir, name) });
+      shots.push(name);
+      await tab.close();
+    }
+  }
 } finally {
   await browser.close();
   server.stop(true);
@@ -222,6 +238,7 @@ const report = `# readme++ review: ${repoName}
 
 Screenshots of README.md drawn in a GitHub-like page (an approximation: GitHub's own fonts and chrome differ slightly).
 Desktop is 1280 px wide (README column 838 px); the phone is 390 px (column about 324 px).
+\`before-*\` screenshots show the old README, for comparison: the new first screen should look unmistakably different.
 
 ## Checks
 
