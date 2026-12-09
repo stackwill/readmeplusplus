@@ -1,32 +1,71 @@
 # Installing readme++ (for coding agents)
 
-You are an AI coding agent. The user wants this repository's README turned into a readme++ README: designed image slices for the parts that need design, and real Markdown for everything people copy, click or link to. Follow these steps in order. Ask the user nothing unless a step says to.
+You are an AI coding agent. The user wants this repository's README redesigned with readme++:
+designed image slices for the parts that need design, and real Markdown for everything people
+copy, click or search. The result should look like the project's own custom GitHub README.
+
+Follow the steps in order. Don't skip the checks in steps 6 to 8: they are how you see what a
+visitor will see. Ask the user nothing unless a step says to.
+
+**Files you will use** (all in `~/.readmeplusplus/` after step 2):
+
+| File | Read it |
+| --- | --- |
+| `agent/PLAYBOOK.md` | before you design (step 4) |
+| `agent/RECIPES.md` | while you build: tested patterns |
+| `agent/starter.source.md` | a working source file to start from |
+| `agent/CRITIC.md` | when you judge your work (step 8) |
+| `README.source.md` | a full example (readme++'s own README). Learn from it; don't copy its look |
 
 ## 1. Check the tools
 
-- `git` and [Bun](https://bun.sh) 1.1 or newer must be on the PATH. If Bun is missing, ask the user before installing it (`curl -fsSL https://bun.sh/install | bash`).
+`git` and [Bun](https://bun.sh) 1.1 or newer must be on the PATH. If Bun is missing, ask the
+user before installing it (`curl -fsSL https://bun.sh/install | bash`).
 
 ## 2. Install readme++
 
-Keep one copy in the user's home folder, and reuse it if it already exists:
+Keep one copy in the user's home folder, and reuse it if it's already there:
 
 ```bash
 if [ -d ~/.readmeplusplus/.git ]; then git -C ~/.readmeplusplus pull --ff-only; else git clone --depth 1 https://github.com/stackwill/readmeplusplus ~/.readmeplusplus; fi
 cd ~/.readmeplusplus && bun install && bunx playwright install chromium
 ```
 
-## 3. Create the source file
+## 3. Set up the work folder
 
-Work in the root of the user's repository.
+In the root of the user's repository:
 
-- If `README.source.md` already exists, edit that file. It is the source of truth.
-- Otherwise, copy `README.md` to `README.source.md`. Never delete the user's content. Every link, command, badge and fact in the old README must still be reachable in the new one, either in a slice or in a live block.
+```bash
+mkdir -p .readmeplusplus
+grep -qx '.readmeplusplus/' .git/info/exclude 2>/dev/null || echo '.readmeplusplus/' >> .git/info/exclude
+[ -f README.md ] && [ ! -f .readmeplusplus/README.before.md ] && cp README.md .readmeplusplus/README.before.md
+```
 
-## 4. Design it
+`.readmeplusplus/` holds your notes and reviews; it's kept out of git. `README.before.md` is
+the original README, used in step 7 to check that nothing was lost.
 
-`README.source.md` is Markdown plus HTML. It is made of two kinds of block:
+- If `README.source.md` already exists, it's the source of truth: edit it.
+- Otherwise you'll create it in step 5. Never delete the user's content: every link, command,
+  badge and fact in the old README must still be in the new one.
+- If there's no README at all, write one from the code, and invent nothing.
+
+## 4. Design
+
+Read `agent/PLAYBOOK.md` and work through its steps 1 to 3. Write the answers to
+`.readmeplusplus/design.md`: what the project is, the motif from its world, the colours and
+type, and the section plan (which parts are slices and which are live).
+
+## 5. Build `README.source.md`
+
+The source is Markdown plus HTML in two kinds of block, plus one shared style block:
 
 ```md
+<!-- rpp:style -->
+<style>
+/* CSS shared by every slice: this README's own layouts */
+</style>
+<!-- /rpp:style -->
+
 <!-- rpp:slice id="hero" -->
 ...HTML and Markdown, rendered to an image...
 
@@ -35,48 +74,35 @@ Work in the root of the user's repository.
 <!-- /rpp:live -->
 ```
 
-**Make these live:** install and usage commands (fenced code blocks get GitHub's copy button), links, tables of options, API reference, license, and anything someone would search for or copy.
+- Slice ids are lowercase words (`hero`, `features`); they become file names. Add
+  `anchor="name"` to make a slice a link target: `<!-- rpp:slice id="features" anchor="features" -->`.
+- Each slice is drawn at GitHub's README width (838 px) and at 380 px for phones, on GitHub's
+  page colour, in light and dark. Never paint a background or frame around a whole slice.
+- In the style block, `[data-theme="dark"]` and `[data-theme="light"]` target one theme, and
+  `@media (max-width: 500px)` targets the phone images.
+- Image paths in slices resolve next to `README.source.md`.
 
-**Make these slices:** the title and hero, the one-line pitch, feature overviews, diagrams, numbers and any visual moment.
+**Built in** (everything else is yours to design, so each README gets its own look):
 
-Rules for a good result:
-
-- Little text, strong design. One hero, then the install command as a live block straight after it.
-- Each slice is drawn at GitHub's README width (838 px) and at 380 px for phones, on GitHub's exact page colours, in light and dark. Never paint a background or a frame around a slice.
-- Slice ids are lowercase words (`hero`, `features`). They become file names.
-- Long reference material can go in live `<details>` blocks.
-- Do not invent facts, numbers, users or awards.
-
-Built-in classes you can use inside slices (see `~/.readmeplusplus/src/lib/render-document.ts`, and this repository's own `README.source.md` for a full example):
-
-| Built in | What it is |
+| Class | What it is |
 | --- | --- |
 | `display` + `pp` | Big display title in Hubot Sans; `<span class="pp">` colours part of it |
-| `blob` | Soft shapes that merge, for colour behind anything: `<div class="blob"><i class="w1" style="--x:40%;--y:50%;--r:120px"></i>…</div>` (`w1` to `w4` are blob colours, `w5` the accent) |
-| `mark` | A highlighter swash behind words |
+| `blob` | Soft shapes that merge, for colour behind anything: `<div class="blob"><i class="w1" style="--x:40%;--y:50%;--r:120px"></i>…</div>` (`w1` to `w4` are blob colours, `w5` the accent; or set `--c` on an `<i>`) |
+| `mark` | A highlighter swash behind words (`--c` sets its colour) |
 | `chip`, `chip--brand` | Inline tag (set `--c`); a brand chip takes an inline SVG logo, `--c` and text colour `--f` |
 | `h2.gh` | GitHub's own `h2`, with a colour rule. Plain Markdown in a slice matches GitHub's README text |
 | `label`, `note` | Small mono label; handwritten-style margin note |
 
-Everything else is yours to design, so each README gets its own look. Put CSS shared by every slice in one block, anywhere in the source:
+Theme colours are CSS variables (`--ink`, `--text`, `--muted`, `--line`, `--line-strong`,
+`--ground`, `--subtle`, `--proof`, `--live`, `--w1` to `--w4`), and so are the fonts
+(`--font-text`, `--font-display`, `--font-mono`, `--font-note`).
 
-```html
-<!-- rpp:style -->
-<style>
-.hero { height: 280px; }
-[data-theme="dark"] .hero { /* dark-only tweaks */ }
-@media (max-width: 500px) { /* the 380 px phone slices */ }
-</style>
-<!-- /rpp:style -->
-```
+**If you're unsure, start from the starter:** copy `~/.readmeplusplus/agent/starter.source.md`
+to `README.source.md`, replace every `[[...]]` with the project's real content, move the rest
+of the old README into live blocks, then make each `TAILOR:` decision from your design notes.
+Patterns for other heroes, screenshots, features and diagrams are in `agent/RECIPES.md`.
 
-Theme colours are CSS variables (`--ink`, `--text`, `--muted`, `--line`, `--ground`, `--subtle`, `--proof`, `--live`, `--w1` to `--w4`), and so are the fonts (`--font-text`, `--font-display`, `--font-mono`, `--font-note`). Don't copy readme++'s own README layouts: design one that fits the project.
-
-Below the visual top, write a normal, complete README in live blocks: install, usage, configuration, limits and credits. Keep the images for the hero and for moments that explain or show something.
-
-A slice may also contain its own `<style>` block, inline SVG and images. Image paths are resolved next to `README.source.md`.
-
-## 5. Render
+## 6. Render
 
 From the user's repository root:
 
@@ -84,19 +110,51 @@ From the user's repository root:
 bun run --cwd ~/.readmeplusplus export "$PWD/README.source.md" "$PWD"
 ```
 
-This writes `README.md` and `assets/readme/*.png`. Old slice images in `assets/readme/` are replaced.
+This writes `README.md` and `assets/readme/*.png`, then prints **Checks**: text that runs off
+a slice, is clipped, or is too small to read on GitHub; links or code inside slices; slices
+that are too tall. Fix every check and render again until it says `Checks: none to fix`.
 
-## 6. Check your work
+## 7. Review
 
-Open the rendered PNGs in `assets/readme/` and look at them: `<id>.dark.<hash>.png`, `<id>.light.<hash>.png` and the `.narrow` versions for phones. Fix anything clipped, crowded, overflowing or hard to read, then render again. Repeat until every slice looks deliberate in both themes and at both widths.
+```bash
+bun run --cwd ~/.readmeplusplus review "$PWD"
+```
 
-## 7. Hand over
+This draws `README.md` in a GitHub-like page at desktop and phone sizes, in light and dark,
+and writes screenshots and `report.md` to `.readmeplusplus/review/`. The report checks that
+every link and command from the old README is still there and clickable or copyable. Fix
+every **FAIL**, and every **WARN** that's real.
+
+Then open the screenshots and look at them: the first screens, then the whole pages, then the
+phone parts. If you can't view images, rely on the checks, stay close to the starter and
+recipes, and tell the user in step 9 that you couldn't look.
+
+## 8. Judge, then fix
+
+Score the review with `agent/CRITIC.md`:
+
+- **If you can start a subagent**, start a fresh one for each pass. Give it only the brief from
+  CRITIC.md with the paths filled in (`<REVIEW_DIR>` is `.readmeplusplus/review`,
+  `<RUBRIC_PATH>` is `~/.readmeplusplus/agent/CRITIC.md`). Don't give it the source, your
+  notes or your opinion.
+- **If you can't**, score it yourself from the screenshots under the same rubric, and write
+  the scores down before rereading `design.md`.
+
+Append the scores and fixes to `.readmeplusplus/design.md`. Fix the top three, then repeat
+steps 6 to 8. Stop at the bar in CRITIC.md (overall 7.5 or more, no category under 7, no FAIL),
+or after four passes.
+
+## 9. Hand over
 
 Do not commit. Tell the user:
 
-- which parts are slices and which stay live Markdown,
-- that `README.source.md` is now the file to edit, and the render command from step 5,
-- that they should commit `README.source.md`, `README.md` and `assets/readme/` together once they are happy.
+- what the design idea is, in one line, and the critic's last scores;
+- which parts are slices and which stay live Markdown;
+- that `README.source.md` is now the file to edit, with the render command from step 6;
+- the screenshots to look at: `.readmeplusplus/review/desktop-dark-1-first-screen.png` and
+  `phone-light-1-first-screen.png`;
+- that they should commit `README.source.md`, `README.md` and `assets/readme/` together once
+  they're happy.
 
 ---
 
@@ -107,8 +165,10 @@ git clone https://github.com/stackwill/readmeplusplus ~/.readmeplusplus
 cd ~/.readmeplusplus && bun install && bunx playwright install chromium
 
 # in your repository
-cp README.md README.source.md        # then add rpp:slice and rpp:live blocks
+cp ~/.readmeplusplus/agent/starter.source.md README.source.md   # then fill it in
 bun run --cwd ~/.readmeplusplus export "$PWD/README.source.md" "$PWD"
+bun run --cwd ~/.readmeplusplus review "$PWD"                   # screenshots and checks
 ```
 
-To get a live preview while you design, run `bun run dev` in `~/.readmeplusplus` and paste your source into the editor.
+To get a live preview while you design, run `bun run dev` in `~/.readmeplusplus` and paste your
+source into the editor.

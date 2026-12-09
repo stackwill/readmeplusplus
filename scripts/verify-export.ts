@@ -41,6 +41,13 @@ try {
     await assertFileExists(resolve(successOutputDir, match[0]));
   }
 
+  // The agent starter must always render with no layout checks to fix.
+  const starterOutputDir = resolve(tempRoot, "starter-output");
+  const starterProcess = await runExport(resolve(rootDir, "agent/starter.source.md"), starterOutputDir);
+  const starterOut = await new Response(starterProcess.stdout).text();
+  if ((await starterProcess.exited) !== 0) throw new Error(`The agent starter failed to export.\n${await new Response(starterProcess.stderr).text()}`);
+  if (!starterOut.includes("Checks: none to fix")) throw new Error(`The agent starter has layout checks to fix:\n${starterOut.slice(starterOut.indexOf("Checks"))}`);
+
   const brokenInputDir = resolve(tempRoot, "broken-input");
   await mkdir(brokenInputDir, { recursive: true });
   await Bun.write(
@@ -63,7 +70,7 @@ try {
     );
   }
 
-  console.log("Verified export success path and missing-image failure path.");
+  console.log("Verified export success path, the agent starter, and the missing-image failure path.");
 } finally {
   await rm(tempRoot, { recursive: true, force: true });
 }

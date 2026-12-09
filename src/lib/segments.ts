@@ -41,7 +41,12 @@ export function splitSource(source: string): Segment[] {
       if (live) segments.push({ kind: "live", index: ++liveCount, source: live });
       return;
     }
-    if (!text.trim()) return;
+    // A slice of nothing but HTML comments (notes to the editor) would render as an empty image.
+    if (!text.replace(/<!--[\s\S]*?-->/g, "").trim()) {
+      pendingId = undefined;
+      pendingAnchor = undefined;
+      return;
+    }
     sliceCount += 1;
     segments.push({ kind: "slice", id: pendingId ?? `slice-${sliceCount}`, index: sliceCount, source: text.trim(), ...(pendingAnchor ? { anchor: pendingAnchor } : {}) });
     pendingId = undefined;

@@ -9,7 +9,8 @@
     "preview": "bunx vite preview",
     "check": "bunx tsc --noEmit",
     "export": "bun run scripts/export-readme.ts",
-    "verify:export": "bun run scripts/verify-export.ts"
+    "verify:export": "bun run scripts/verify-export.ts",
+    "review": "bun run scripts/review-readme.ts"
   },
   "dependencies": {
     "markdown-it": "^14.1.1",

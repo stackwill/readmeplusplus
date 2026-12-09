@@ -110,6 +110,51 @@ function assertNoFailures(label: string, failures: string[]) {
   throw new Error(`Export failed for ${label} because one or more images or fonts did not load:\n${failures.map((f) => `- ${f}`).join("\n")}`);
 }
 
+/* ---------- Layout checks: problems an agent might miss when it looks at the images ---------- */
+
+/** On GitHub a narrow slice is drawn at about 324 px, so its text shrinks by this much. */
+const NARROW_DISPLAY_SCALE = 324 / SLICE_WIDTHS.narrow.width;
+
+async function checkLayout(page: Page, id: string, size: SliceSize): Promise<string[]> {
+  const scale = size === "narrow" ? NARROW_DISPLAY_SCALE : 1;
+  const found = await page.evaluate((scale) => {
+    const slice = document.querySelector(".slice") as HTMLElement;
+    const box = slice.getBoundingClientRect();
+    const out: string[] = [];
+    const seen = new Set<string>();
+    const name = (el: Element) => {
+      const text = (el.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 40);
+      return `<${el.tagName.toLowerCase()}${el.className && typeof el.className === "string" ? ` class="${el.className}"` : ""}> "${text}"`;
+    };
+    const add = (message: string) => { if (!seen.has(message)) { seen.add(message); out.push(message); } };
+    for (const el of Array.from(slice.querySelectorAll("*"))) {
+      if (el.closest('svg, [aria-hidden="true"], .blob')) continue;
+      const hasText = Array.from(el.childNodes).some((node) => node.nodeType === 3 && (node.textContent ?? "").trim());
+      if (!hasText) continue;
+      const style = getComputedStyle(el);
+      if (style.visibility === "hidden" || style.display === "none" || Number(style.opacity) === 0) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) continue;
+      // Display type is often set a hair into the margin on purpose: allow a tenth of its size.
+      const give = Math.max(1, parseFloat(style.fontSize) * 0.1);
+      if (rect.right > box.right + give || rect.left < box.left - give) add(`text runs off the side of the slice: ${name(el)}`);
+      else if (rect.bottom > box.bottom + 1 || rect.top < box.top - 1) add(`text is cut off at the top or bottom: ${name(el)}`);
+      const html = el as HTMLElement;
+      if (/(hidden|clip)/.test(style.overflow + style.overflowX) && html.scrollWidth > html.clientWidth + 1) add(`text is clipped by its box: ${name(el)}`);
+      const shown = parseFloat(style.fontSize) * scale;
+      if (shown < 11) add(`text shows at ${shown.toFixed(1)} px on GitHub, too small to read (keep it 12 px or more; mark pure decoration aria-hidden="true"): ${name(el)}`);
+    }
+    for (const a of Array.from(slice.querySelectorAll("a[href]"))) add(`a link inside a slice can't be clicked (it's an image): ${name(a)}. Move it to a live block.`);
+    if (slice.querySelector(".code-block")) add("a code block inside a slice can't be copied. Put commands people run in a live block.");
+    if (box.height > (scale === 1 ? 900 : 1500)) add(`slice is ${Math.round(box.height)} px tall: split it, or cut content, so it fits about one screen`);
+    if ((slice.innerText ?? "").trim() === "" && slice.querySelectorAll("img, svg, i, div").length === 0) add("slice is empty");
+    return out;
+  }, scale);
+  return found.map((message) => `${id} (${size}): ${message}`);
+}
+
+const warnings: string[] = [];
+
 await rm(assetsDir, { recursive: true, force: true });
 await mkdir(assetsDir, { recursive: true });
 
@@ -148,6 +193,7 @@ try {
               return text;
             });
           }
+          if (theme === "dark") warnings.push(...(await checkLayout(page, slice.id, size)));
           await target.screenshot({ path: resolve(exportRoot, sliceAssetPath(slice.id, theme, size)), animations: "disabled" });
         } finally {
           await page.close();
@@ -192,6 +238,13 @@ for (const name of await readdir(assetsDir)) bytes += (await stat(resolve(assets
 console.log(`Exported ${slices.length} slices (${slices.length * 4} PNGs, ${Math.round(bytes / 1024)} KB) and ${lives.length} live islands.`);
 console.log(`Wrapper README: ${wrapperPath}`);
 console.log(`Slice heights at ${SLICE_WIDTHS.wide.width} px: ${slices.map((slice) => `${slice.id} ${heights[slice.id]}`).join(", ")}`);
+
+if (warnings.length) {
+  console.log(`\nChecks: ${warnings.length} to fix`);
+  for (const warning of warnings.sort()) console.log(`- ${warning}`);
+} else {
+  console.log("Checks: none to fix");
+}
 
 // Playwright can leave handles open; the work is done.
 process.exit(0);

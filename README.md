@@ -26,11 +26,11 @@ https://raw.githubusercontent.com/stackwill/readmeplusplus/main/INSTALL.md
 ```
 
 <picture>
-  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/agent-steps.dark.narrow.c34f6dd143.png">
-  <source media="(max-width: 1011px)" srcset="./assets/readme/agent-steps.light.narrow.d3214bf720.png">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/agent-steps.dark.d675792880.png">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/agent-steps.light.d5a2b734ee.png">
-  <img alt="Installs readme++ into ~/.readmeplusplus Writes your source README.source.md, from your README Renders and checks every image, light and dark Hands it over you review; nothing is committed" src="./assets/readme/agent-steps.light.d5a2b734ee.png" width="100%">
+  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/agent-steps.dark.narrow.8bd04d9a02.png">
+  <source media="(max-width: 1011px)" srcset="./assets/readme/agent-steps.light.narrow.7d5defb595.png">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/agent-steps.dark.13e61564ac.png">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/agent-steps.light.968d845789.png">
+  <img alt="Installs readme++ into ~/.readmeplusplus Writes your source README.source.md, from your README Reviews its own work screenshots, scores, fixes, repeats Hands it over you review; nothing is committed" src="./assets/readme/agent-steps.light.968d845789.png" width="100%">
 </picture>
 
 Rather do it by hand? See [Write your own](#write-your-own) and [INSTALL.md](INSTALL.md#by-hand).
@@ -50,7 +50,7 @@ Rather do it by hand? See [Write your own](#write-your-own) and [INSTALL.md](INS
   <source media="(max-width: 1011px)" srcset="./assets/readme/how.light.narrow.cf1653f056.png">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/how.dark.3a1c96b8cc.png">
   <source media="(prefers-color-scheme: light)" srcset="./assets/readme/how.light.ec7d05c62d.png">
-  <img alt="How it works source &lt;!-- slice --&gt; &lt;h1&gt;my tool… &lt;!-- live --&gt; ```bash bun add… &lt;!-- slice --&gt; &lt;div class… README.source.md You, or your agent, write one source file. → ++ readme++ Draws the designed parts as images, in light, dark, desktop and phone. → GitHub README.md GitHub shows the images, and real Markdown wherever people copy or click. designed: an image copy or click: real Markdown Under the hood, each designed part is drawn by headless Chromium at GitHub’s exact column width, in every theme and screen size. GitHub then picks the right image for each visitor, with the full text kept as alt text." src="./assets/readme/how.light.ec7d05c62d.png" width="100%">
+  <img alt="How it works README.source.md You, or your agent, write one source file. → ++ readme++ Draws the designed parts as images, in light, dark, desktop and phone. → README.md GitHub shows the images, and real Markdown wherever people copy or click. designed: an image copy or click: real Markdown Under the hood, each designed part is drawn by headless Chromium at GitHub’s exact column width, in every theme and screen size. GitHub then picks the right image for each visitor, with the full text kept as alt text." src="./assets/readme/how.light.ec7d05c62d.png" width="100%">
 </picture>
 
 <div><a name="examples"></a></div>
@@ -63,32 +63,32 @@ Rather do it by hand? See [Write your own](#write-your-own) and [INSTALL.md](INS
 </picture>
 
 <picture>
-  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/ex-storm.dark.narrow.a3e29e1423.png">
-  <source media="(max-width: 1011px)" srcset="./assets/readme/ex-storm.light.narrow.f14ef54f68.png">
+  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/ex-storm.dark.narrow.51673334b1.png">
+  <source media="(max-width: 1011px)" srcset="./assets/readme/ex-storm.light.narrow.7af464a45c.png">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/ex-storm.dark.33325c993e.png">
   <source media="(prefers-color-scheme: light)" srcset="./assets/readme/ex-storm.light.85e39140bf.png">
   <img alt="STORM · A CLI TOOL · MADE UP storm Deploy to every region at once. $ storm deploy --all ✓ 14 regions · 9.2s" src="./assets/readme/ex-storm.light.85e39140bf.png" width="100%">
 </picture>
 
 <picture>
-  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/ex-palette.dark.narrow.34d0ea1590.png">
-  <source media="(max-width: 1011px)" srcset="./assets/readme/ex-palette.light.narrow.32c79d9274.png">
+  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/ex-palette.dark.narrow.4d1142b03a.png">
+  <source media="(max-width: 1011px)" srcset="./assets/readme/ex-palette.light.narrow.0400b7f1b1.png">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/ex-palette.dark.b27c6ec118.png">
   <source media="(prefers-color-scheme: light)" srcset="./assets/readme/ex-palette.light.52d8701cec.png">
-  <img alt="PALETTE · A DESIGN-TOKEN LIBRARY · MADE UP p #FF5D8F a #FFB547 l #FFE066 e #5AD19A t #4CC9F0 t #7B61FF e #1B1033 Colour tokens for every theme. Light, dark and everything between." src="./assets/readme/ex-palette.light.52d8701cec.png" width="100%">
+  <img alt="PALETTE · A DESIGN-TOKEN LIBRARY · MADE UP Colour tokens for every theme. Light, dark and everything between." src="./assets/readme/ex-palette.light.52d8701cec.png" width="100%">
 </picture>
 
 <picture>
-  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/ex-orbit.dark.narrow.892be2351c.png">
-  <source media="(max-width: 1011px)" srcset="./assets/readme/ex-orbit.light.narrow.2b07ac0c32.png">
+  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/ex-orbit.dark.narrow.0bed5b0ba3.png">
+  <source media="(max-width: 1011px)" srcset="./assets/readme/ex-orbit.light.narrow.7c5bbf76bc.png">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/ex-orbit.dark.55beb2a608.png">
   <source media="(prefers-color-scheme: light)" srcset="./assets/readme/ex-orbit.light.ef18634fd5.png">
   <img alt="ORBIT · A SPACE SIM · MADE UP orbit A pocket solar system." src="./assets/readme/ex-orbit.light.ef18634fd5.png" width="100%">
 </picture>
 
 <picture>
-  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/ex-tinygrid.dark.narrow.110a8f4bd3.png">
-  <source media="(max-width: 1011px)" srcset="./assets/readme/ex-tinygrid.light.narrow.a72cb68735.png">
+  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/ex-tinygrid.dark.narrow.a82639f34f.png">
+  <source media="(max-width: 1011px)" srcset="./assets/readme/ex-tinygrid.light.narrow.071a804b8f.png">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/ex-tinygrid.dark.a02d0d772d.png">
   <source media="(prefers-color-scheme: light)" srcset="./assets/readme/ex-tinygrid.light.751c72da62.png">
   <img alt="TINYGRID · A 2D GAME ENGINE · MADE UP tinygrid A tiny engine for pixel games. PRESS START" src="./assets/readme/ex-tinygrid.light.751c72da62.png" width="100%">
@@ -142,13 +142,23 @@ bun run --cwd ~/.readmeplusplus dev
 
 Commit `README.source.md`, `README.md` and `assets/readme/` together.
 
+Other commands, run inside `~/.readmeplusplus`:
+
+```bash
+bun run export <source> <out>  # render slices, write <out>/README.md and <out>/assets/readme/
+bun run review <repo>          # GitHub-like screenshots and checks, in <repo>/.readmeplusplus/review
+bun run dev                    # editor with a live preview of slices and live blocks
+bun run check                  # type-check
+bun run verify:export          # export a fixture; a missing image must fail
+```
+
 <div><a name="building-blocks"></a></div>
 <picture>
-  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/blocks.dark.narrow.25254b500d.png">
-  <source media="(max-width: 1011px)" srcset="./assets/readme/blocks.light.narrow.4d6e85bdd3.png">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/blocks.dark.d207debe3d.png">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/blocks.light.4fc52e974e.png">
-  <img alt="Building blocks Slices take any HTML, CSS and inline SVG. Each README brings its own layouts; these come built in: display A big title in Hubot Sans; pp colours part of it ab++ blob Soft shapes that merge, for colour behind anything mark A highlighter swash behind words a swash chip An inline tag; set --c for its colour chip gh GitHub's own h2 , with a colour rule Heading rpp:style Your own CSS, shared by every slice &lt;!-- rpp:style --&gt;" src="./assets/readme/blocks.light.4fc52e974e.png" width="100%">
+  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/blocks.dark.narrow.cea4b86a0f.png">
+  <source media="(max-width: 1011px)" srcset="./assets/readme/blocks.light.narrow.d75a1c4fea.png">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/blocks.dark.2d71e9517e.png">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/blocks.light.1498677d33.png">
+  <img alt="Building blocks Slices take any HTML, CSS and inline SVG. Each README brings its own layouts; these come built in: display A big title in Hubot Sans; pp colours part of it ab++ blob Soft shapes that merge, for colour behind anything mark A highlighter swash behind words a swash chip An inline tag; set --c for its colour chip gh GitHub's own h2 , with a colour rule Heading rpp:style Your own CSS, shared by every slice &lt;!-- rpp:style --&gt;" src="./assets/readme/blocks.light.1498677d33.png" width="100%">
 </picture>
 
 <div><a name="limits"></a></div>

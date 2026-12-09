@@ -183,6 +183,9 @@
   .tinygrid p { margin-top: 20px; font-size: 20px; }
   .tinygrid .scene { left: 0; width: auto; height: 180px; }
   .tinygrid .sprite { left: 40px; bottom: 82px; }
+  .exlabel { font-size: 14px; }
+  .tinygrid .tag { font-size: 14px; }
+  .blocks .k code { font-size: 14px; }
   .hero { height: auto; padding-bottom: 236px; }
   .hero__text { padding-top: 26px; }
   .hero__sub { margin-top: 16px; font-size: 22px; }
@@ -266,7 +269,7 @@ https://raw.githubusercontent.com/stackwill/readmeplusplus/main/INSTALL.md
 <ol class="track">
 <li><b>Installs readme++</b><span>into ~/.readmeplusplus</span></li>
 <li><b>Writes your source</b><span>README.source.md, from your README</span></li>
-<li><b>Renders and checks</b><span>every image, light and dark</span></li>
+<li><b>Reviews its own work</b><span>screenshots, scores, fixes, repeats</span></li>
 <li><b>Hands it over</b><span>you review; nothing is committed</span></li>
 </ol>
 
@@ -288,11 +291,11 @@ Rather do it by hand? See [Write your own](#write-your-own) and [INSTALL.md](INS
 <!-- rpp:slice id="how" anchor="how-it-works" -->
 <h2 class="gh">How it works</h2>
 <div class="flow">
-<div class="node"><div class="node__art"><div class="doc"><span class="doc__tab">source</span><b class="s">&lt;!-- slice --&gt;</b><b>&lt;h1&gt;my tool…</b><b class="l">&lt;!-- live --&gt;</b><b>```bash</b><b>bun add…</b><b class="s">&lt;!-- slice --&gt;</b><b>&lt;div class…</b></div></div><div class="node__name">README.source.md</div><p>You, or your agent, write one source file.</p></div>
+<div class="node"><div class="node__art"><div class="doc" aria-hidden="true"><span class="doc__tab">source</span><b class="s">&lt;!-- slice --&gt;</b><b>&lt;h1&gt;my tool…</b><b class="l">&lt;!-- live --&gt;</b><b>```bash</b><b>bun add…</b><b class="s">&lt;!-- slice --&gt;</b><b>&lt;div class…</b></div></div><div class="node__name">README.source.md</div><p>You, or your agent, write one source file.</p></div>
 <div class="arrow">→</div>
 <div class="node"><div class="node__art"><div class="engine"><div class="blob"><i class="w2" style="--x:42%;--y:46%;--r:100px"></i><i class="w1" style="--x:62%;--y:40%;--r:84px"></i><i class="w3" style="--x:54%;--y:68%;--r:70px"></i></div><b>++</b></div></div><div class="node__name node__name--brand">readme<span>++</span></div><p>Draws the designed parts as images, in light, dark, desktop and phone.</p></div>
 <div class="arrow">→</div>
-<div class="node"><div class="node__art"><div class="doc"><span class="doc__tab">GitHub</span><i class="img"></i><i class="md"></i><i class="md short"></i><i class="img"></i><i></i></div></div><div class="node__name">README.md</div><p>GitHub shows the images, and real Markdown wherever people copy or click.</p></div>
+<div class="node"><div class="node__art"><div class="doc" aria-hidden="true"><span class="doc__tab">GitHub</span><i class="img"></i><i class="md"></i><i class="md short"></i><i class="img"></i><i></i></div></div><div class="node__name">README.md</div><p>GitHub shows the images, and real Markdown wherever people copy or click.</p></div>
 </div>
 <div class="legend"><span class="l-img">designed: an image</span><span class="l-md">copy or click: real Markdown</span></div>
 
@@ -313,7 +316,7 @@ Under the hood, each designed part is drawn by headless Chromium at GitHub's exa
 <!-- rpp:slice id="ex-palette" -->
 <span class="exlabel"><b>palette</b> · a design-token library · made up</span>
 <div class="ex palette">
-<div class="chips7">
+<div class="chips7" aria-hidden="true">
 <span style="--c:#ff5d8f;--r:-2deg"><b>p</b><small>#FF5D8F</small></span>
 <span style="--c:#ffb547;--r:1.5deg"><b>a</b><small>#FFB547</small></span>
 <span style="--c:#ffe066;--r:-1deg"><b>l</b><small>#FFE066</small></span>
@@ -399,6 +402,16 @@ bun run --cwd ~/.readmeplusplus dev
 ```
 
 Commit `README.source.md`, `README.md` and `assets/readme/` together.
+
+Other commands, run inside `~/.readmeplusplus`:
+
+```bash
+bun run export <source> <out>  # render slices, write <out>/README.md and <out>/assets/readme/
+bun run review <repo>          # GitHub-like screenshots and checks, in <repo>/.readmeplusplus/review
+bun run dev                    # editor with a live preview of slices and live blocks
+bun run check                  # type-check
+bun run verify:export          # export a fixture; a missing image must fail
+```
 <!-- /rpp:live -->
 
 <!-- rpp:slice id="blocks" anchor="building-blocks" -->
@@ -412,7 +425,7 @@ Slices take any HTML, CSS and inline SVG. Each README brings its own layouts; th
 <div class="k"><code>mark</code></div><div class="v">A highlighter swash behind words</div><div class="p"><span style="font-size:20px;font-weight:600">a <mark>swash</mark></span></div>
 <div class="k"><code>chip</code></div><div class="v">An inline tag; set <code>--c</code> for its colour</div><div class="p"><span class="chip" style="--c:var(--w3)">chip</span></div>
 <div class="k"><code>gh</code></div><div class="v">GitHub's own <code>h2</code>, with a colour rule</div><div class="p"><h2 class="gh" style="margin:0;font-size:20px;width:150px">Heading</h2></div>
-<div class="k"><code>rpp:style</code></div><div class="v">Your own CSS, shared by every slice</div><div class="p"><code style="font-size:12px">&lt;!-- rpp:style --&gt;</code></div>
+<div class="k"><code>rpp:style</code></div><div class="v">Your own CSS, shared by every slice</div><div class="p"><code style="font-size:13px">&lt;!-- rpp:style --&gt;</code></div>
 </div>
 
 <!-- rpp:slice id="limits" anchor="limits" -->
