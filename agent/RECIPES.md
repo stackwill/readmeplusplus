@@ -191,6 +191,41 @@ Keep them to three to five boxes. Label every box with a real name (a file, a co
 service) and one short line of what it does. See the starter's `.flow`. Mark the project's
 own box with the accent so it stands out.
 
+## Motion
+
+A slice marked `animate="4s"` is exported as a looping GIF of its CSS animations (and a still
+PNG of the first frame for reduced motion). readme++'s own hero uses this: its blobs drift
+like a lava lamp and drops rise and merge.
+
+Rules that keep it classy:
+
+- **One animated slice per README**, usually the hero. Motion everywhere is clutter.
+- **Seamless:** every animation's duration must divide the loop (an 8 s loop takes 8 s, 4 s
+  or 2 s animations), and each must end where it starts. Use negative `animation-delay` to
+  put things out of step, never positive delays.
+- **Slow and small:** drifting, breathing, floating, a few pixels to a few dozen. Nothing
+  flashes, blinks or spins fast. Text stays still.
+- **Frame 0 is the poster:** it's what reduced-motion visitors and the alt text get, so it
+  must be a complete, good composition.
+- **Move little of the slice:** the GIF stores only what changes, so keep motion to one
+  area. The exporter warns over 4 MB a GIF.
+- **Flat colours encode best:** GIF has 256 colours, so big soft gradients band. Soft
+  blobs are fine; full-slice gradients are not.
+
+```css
+/* Drift: breathe in place, each element out of step with the others. */
+.lava i { animation: drift 8s ease-in-out infinite; }
+.lava i:nth-child(2) { --mx: -9px; --my: 7px; --ms: .96; animation-delay: -2s; }
+@keyframes drift { 0%, 100% { transform: none; } 50% { transform: translate(var(--mx, 7px), var(--my, -9px)) scale(var(--ms, 1.05)); } }
+
+/* Float: one object bobbing on the current. */
+.float { animation: float 8s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: none; } 50% { transform: translateY(-6px) rotate(-.9deg); } }
+```
+
+Animate `transform` and `opacity` only. Elements that already use `translate` or `rotate`
+(like blob `<i>`s) keep them: `transform` adds on top.
+
 ## Footer
 
 A small wordmark and a sign-off line, above nothing. See the starter's `.end`.

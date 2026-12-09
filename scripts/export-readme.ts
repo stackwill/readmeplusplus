@@ -1,4 +1,5 @@
-import { mkdir, readdir, rename, rm, stat } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, rename, rm, stat } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { dirname, extname, relative, resolve } from "node:path";
 import { chromium, type Browser, type Page } from "playwright";
 import { buildWrapperReadme, README_ASSET_DIR, sliceAssetPath } from "../src/lib/readme-export";
@@ -81,8 +82,9 @@ const server = Bun.serve({
 
 /* ---------- Rendering ---------- */
 
-async function openSlice(browser: Browser, id: string, theme: RenderTheme, size: SliceSize): Promise<{ page: Page; failures: string[] }> {
-  const { width, scale } = SLICE_WIDTHS[size];
+async function openSlice(browser: Browser, id: string, theme: RenderTheme, size: SliceSize, scaleOverride?: number): Promise<{ page: Page; failures: string[] }> {
+  const { width } = SLICE_WIDTHS[size];
+  const scale = scaleOverride ?? SLICE_WIDTHS[size].scale;
   const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: scale, colorScheme: theme });
   const failures: string[] = [];
   page.on("response", (response) => {
@@ -102,7 +104,26 @@ async function openSlice(browser: Browser, id: string, theme: RenderTheme, size:
     return Array.from(document.images).filter((image) => image.naturalWidth === 0).map((image) => image.currentSrc || image.src);
   });
   failures.push(...broken.map((src) => `broken image ${src}`));
+  // Animated slices: stop the clock at the first frame, so the still image is exactly the loop's start.
+  await setClock(page, 0);
   return { page, failures };
+}
+
+/* ---------- Animation: a stopped clock, so every frame and every export is the same ---------- */
+
+/** Frames per second in animated slices. Frames are the first thing to cut for size: slow motion reads fine at 12. */
+const GIF_FPS = 12;
+/** GIFs render lighter than stills (2x and 3x): about 1.5x what GitHub shows, sharp on most screens. */
+const GIF_SCALE: Record<SliceSize, number> = { wide: 1.5, narrow: 2 };
+const GIF_BUDGET_KB = 4 * 1024;
+
+async function setClock(page: Page, ms: number) {
+  await page.evaluate((time) => {
+    for (const animation of document.getAnimations()) {
+      animation.pause();
+      animation.currentTime = time;
+    }
+  }, ms);
 }
 
 function assertNoFailures(label: string, failures: string[]) {
@@ -158,6 +179,9 @@ const warnings: string[] = [];
 await rm(assetsDir, { recursive: true, force: true });
 await mkdir(assetsDir, { recursive: true });
 
+// One browser for the whole export, closed only at the very end. Bun 1.3 can close a finished
+// child's pipes a second time when it is garbage-collected; if a later Chromium had reused those
+// descriptors, its DevTools pipe dies and Playwright waits forever (oven-sh/bun#34785).
 const browser = await chromium.launch();
 const altText: Record<string, string> = {};
 
@@ -194,17 +218,67 @@ try {
             });
           }
           if (theme === "dark") warnings.push(...(await checkLayout(page, slice.id, size)));
-          await target.screenshot({ path: resolve(exportRoot, sliceAssetPath(slice.id, theme, size)), animations: "disabled" });
+          await target.screenshot({ path: resolve(exportRoot, sliceAssetPath(slice.id, theme, size)), animations: slice.animate ? "allow" : "disabled" });
         } finally {
           await page.close();
         }
       }
     }),
   );
-} finally {
+} catch (error) {
   await browser.close();
-  server.stop(true);
+  throw error;
 }
+
+// Pass 3: animated slices become looping GIFs, one frame at a time on a stopped clock.
+const animated = slices.filter((slice) => slice.animate);
+const gifSizes: string[] = [];
+if (animated.length) {
+  if (!Bun.which("ffmpeg")) throw new Error(`Slice "${animated[0].id}" is animated, and animated slices need ffmpeg on the PATH.`);
+  {
+    const variants = animated.flatMap((slice) =>
+      (["dark", "light"] as const).flatMap((theme) => (["wide", "narrow"] as const).map((size) => ({ slice, theme, size }))),
+    );
+    // One at a time: each GIF is a few dozen screenshots, and their order keeps memory low.
+    for (const { slice, theme, size } of variants) {
+      const frames = await mkdtemp(resolve(tmpdir(), "rpp-frames-"));
+      try {
+        const count = Math.round(slice.animate! * GIF_FPS);
+        const { page, failures } = await openSlice(browser, slice.id, theme, size, GIF_SCALE[size]);
+        try {
+          assertNoFailures(`${slice.id} ${theme} ${size} (animation)`, failures);
+          // A clipped page screenshot skips the element checks Playwright runs on every call.
+          const box = await page.locator(".slice").evaluate((element) => {
+            const rect = element.getBoundingClientRect();
+            return { x: rect.x, y: rect.y + window.scrollY, width: rect.width, height: rect.height };
+          });
+          await page.setViewportSize({ width: SLICE_WIDTHS[size].width, height: Math.ceil(box.y + box.height) });
+          for (let frame = 0; frame < count; frame += 1) {
+            await setClock(page, (frame / count) * slice.animate! * 1000);
+            await page.screenshot({ path: resolve(frames, `${String(frame).padStart(4, "0")}.png`), clip: box, animations: "allow", caret: "initial" });
+          }
+        } finally {
+          await page.close();
+        }
+        const out = resolve(exportRoot, sliceAssetPath(slice.id, theme, size).replace(/\.png$/, ".gif"));
+        const ffmpeg = Bun.spawn([
+          "ffmpeg", "-loglevel", "error", "-y", "-framerate", String(GIF_FPS), "-i", resolve(frames, "%04d.png"),
+          "-vf", "split[a][b];[a]palettegen=max_colors=256:stats_mode=full[p];[b][p]paletteuse=dither=sierra2_4a:diff_mode=rectangle",
+          "-loop", "0", out,
+        ], { stderr: "pipe" });
+        if ((await ffmpeg.exited) !== 0) throw new Error(`ffmpeg failed for ${slice.id} ${theme} ${size}:\n${await new Response(ffmpeg.stderr).text()}`);
+        const kb = Math.round((await stat(out)).size / 1024);
+        if (kb > GIF_BUDGET_KB) warnings.push(`${slice.id} (${size}, ${theme}): the GIF is ${(kb / 1024).toFixed(1)} MB. Keep each under ${GIF_BUDGET_KB / 1024} MB: shorten the loop, move less of the slice, or use flatter colours.`);
+        gifSizes.push(`${slice.id}.${theme}${size === "narrow" ? ".narrow" : ""}.gif ${kb} KB`);
+      } finally {
+        await rm(frames, { recursive: true, force: true });
+      }
+    }
+  }
+}
+
+await browser.close();
+server.stop(true);
 
 // Lossless squeeze if optipng is around: slices are mostly flat colour.
 if (Bun.which("optipng")) {
@@ -215,10 +289,11 @@ if (Bun.which("optipng")) {
 // Content-hashed file names, so GitHub and browsers never serve a stale slice after a re-export.
 const hashedPaths = new Map<string, string>();
 for (const name of await readdir(assetsDir)) {
-  if (!name.endsWith(".png")) continue;
+  const ext = name.match(/\.(png|gif)$/)?.[1];
+  if (!ext) continue;
   const file = resolve(assetsDir, name);
   const hash = new Bun.CryptoHasher("sha256").update(await Bun.file(file).arrayBuffer()).digest("hex").slice(0, 10);
-  const hashedName = name.replace(/\.png$/, `.${hash}.png`);
+  const hashedName = name.replace(/\.(png|gif)$/, `.${hash}.${ext}`);
   await rename(file, resolve(assetsDir, hashedName));
   hashedPaths.set(`${README_ASSET_DIR}/${name}`, `${README_ASSET_DIR}/${hashedName}`);
 }
@@ -235,8 +310,9 @@ await Bun.write(
 let bytes = 0;
 for (const name of await readdir(assetsDir)) bytes += (await stat(resolve(assetsDir, name))).size;
 
-console.log(`Exported ${slices.length} slices (${slices.length * 4} PNGs, ${Math.round(bytes / 1024)} KB) and ${lives.length} live islands.`);
+console.log(`Exported ${slices.length} slices (${slices.length * 4} PNGs${animated.length ? `, ${animated.length * 4} GIFs` : ""}, ${Math.round(bytes / 1024)} KB) and ${lives.length} live islands.`);
 console.log(`Wrapper README: ${wrapperPath}`);
+if (gifSizes.length) console.log(`GIFs: ${gifSizes.sort().join(", ")}`);
 console.log(`Slice heights at ${SLICE_WIDTHS.wide.width} px: ${slices.map((slice) => `${slice.id} ${heights[slice.id]}`).join(", ")}`);
 
 if (warnings.length) {

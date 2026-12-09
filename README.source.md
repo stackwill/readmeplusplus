@@ -15,6 +15,32 @@
 .card__code { margin-top: 12px; padding: 7px 9px; border-radius: 6px; background: var(--subtle); color: var(--muted); font: 500 10.5px/1.2 var(--font-mono); }
 .card__code b { color: var(--live); font-weight: 600; }
 
+/* The hero is a lava lamp: one 4 s loop, exported as a GIF (rpp:slice animate="4s").
+   Every animation repeats exactly in 4 s, so the loop has no seam. Drops travel where the
+   card doesn't cover them; the text never moves. */
+.lava i { animation: drift 4s ease-in-out infinite; }
+.lava .b-a { --mx: 14px; --my: -12px; --ms: 1.07; }
+.lava .b-b { --mx: -16px; --my: 10px; --ms: .94; animation-delay: -1s; }
+.lava .b-c { --mx: -12px; --my: -14px; --ms: 1.06; animation-delay: -2.5s; }
+.lava .b-d { --mx: 16px; --my: -8px; --ms: 1.08; animation-delay: -1.75s; }
+.lava .b-e { animation: orbit 4s linear infinite; }
+.lava .drop { animation: rise 4s cubic-bezier(.45, 0, .35, 1) infinite; }
+.lava .drop--a { --dx: 6px; --dy: -150px; }
+.lava .drop--b { --dx: 64px; --dy: -70px; animation-delay: -2s; }
+.lava .drop--c { --dx: -10px; --dy: -120px; animation-delay: -1.3s; }
+@keyframes drift { 0%, 100% { transform: none; } 50% { transform: translate(var(--mx), var(--my)) scale(var(--ms)); } }
+@keyframes orbit { from { transform: rotate(0turn) translateX(12px) rotate(0turn); } to { transform: rotate(1turn) translateX(12px) rotate(-1turn); } }
+/* A drop swells out of a mass, stretches as it rises, and sinks into the next one. */
+@keyframes rise {
+  0% { transform: translate(0, 0) scale(0); }
+  16% { transform: translate(0, -10px) scale(.95, 1.05); }
+  48% { transform: translate(calc(var(--dx) * .5), calc(var(--dy) * .5)) scale(.82, 1.18); }
+  78% { transform: translate(var(--dx), var(--dy)) scale(.9); }
+  94%, 100% { transform: translate(var(--dx), var(--dy)) scale(0); }
+}
+.card { animation: float 4s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: none; } 50% { transform: translateY(-6px) rotate(-.9deg); } }
+
 
 
 /* ---------- After the prompt: what your agent does ---------- */
@@ -191,6 +217,9 @@
   .hero__sub { margin-top: 16px; font-size: 22px; }
   .hero .blob { left: 0; top: auto; bottom: 0; height: 230px; }
   .card { top: auto; bottom: 30px; right: 50%; translate: 50% 0; width: 214px; }
+  .lava .drop--a { --dy: -120px; }
+  .lava .drop--b { --dx: 60px; --dy: -60px; }
+  .lava .drop--c { --dy: -100px; }
   .slice .track { grid-template-columns: 1fr; }
   .track::before { left: 17px; right: auto; top: 18px; bottom: 40px; width: 3px; height: auto; background: linear-gradient(180deg, var(--w1), var(--w2), var(--w3), var(--w4)); }
   .slice .track li { min-height: 36px; padding: 4px 0 22px 54px; }
@@ -239,9 +268,9 @@
 </style>
 <!-- /rpp:style -->
 
-<!-- rpp:slice id="hero" -->
+<!-- rpp:slice id="hero" animate="4s" -->
 <div class="hero">
-<div class="blob"><i class="w2" style="--x:30%;--y:44%;--r:180px"></i><i class="w1" style="--x:60%;--y:28%;--r:136px"></i><i class="w3" style="--x:80%;--y:70%;--r:128px"></i><i class="w4" style="--x:42%;--y:78%;--r:100px"></i><i class="w1" style="--x:86%;--y:26%;--r:60px"></i></div>
+<div class="blob lava" aria-hidden="true"><i class="w4 drop drop--a" style="--x:24%;--y:96%;--r:74px"></i><i class="w1 drop drop--b" style="--x:30%;--y:30%;--r:58px"></i><i class="w3 drop drop--c" style="--x:66%;--y:96%;--r:64px"></i><i class="w2 b-a" style="--x:30%;--y:46%;--r:176px"></i><i class="w1 b-b" style="--x:60%;--y:26%;--r:136px"></i><i class="w3 b-c" style="--x:80%;--y:72%;--r:126px"></i><i class="w4 b-d" style="--x:40%;--y:84%;--r:104px"></i><i class="w1 b-e" style="--x:88%;--y:22%;--r:58px"></i></div>
 <div class="hero__text">
 <h1 class="display">readme<span class="pp">++</span></h1>
 <p class="hero__sub">Custom GitHub README engine<br><mark>for your agent.</mark></p>
@@ -425,6 +454,7 @@ Slices take any HTML, CSS and inline SVG. Each README brings its own layouts; th
 <div class="k"><code>mark</code></div><div class="v">A highlighter swash behind words</div><div class="p"><span style="font-size:20px;font-weight:600">a <mark>swash</mark></span></div>
 <div class="k"><code>chip</code></div><div class="v">An inline tag; set <code>--c</code> for its colour</div><div class="p"><span class="chip" style="--c:var(--w3)">chip</span></div>
 <div class="k"><code>gh</code></div><div class="v">GitHub's own <code>h2</code>, with a colour rule</div><div class="p"><h2 class="gh" style="margin:0;font-size:20px;width:150px">Heading</h2></div>
+<div class="k"><code>animate</code></div><div class="v">CSS animation, shipped as a looping GIF, like the header up top</div><div class="p"><code style="font-size:13px">animate="4s"</code></div>
 <div class="k"><code>rpp:style</code></div><div class="v">Your own CSS, shared by every slice</div><div class="p"><code style="font-size:13px">&lt;!-- rpp:style --&gt;</code></div>
 </div>
 

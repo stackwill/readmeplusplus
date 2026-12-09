@@ -9,12 +9,26 @@
  *   never a segment and never reaches README.md: see `extractStyles`.
  */
 export type Segment =
-  | { kind: "slice"; id: string; index: number; source: string; anchor?: string }
+  | { kind: "slice"; id: string; index: number; source: string; anchor?: string; /** Loop length in seconds: the slice ships as an animated GIF. */ animate?: number }
   | { kind: "live"; index: number; source: string };
 
 const LIVE_OPEN = /^<!--\s*rpp:live\s*-->$/;
 const LIVE_CLOSE = /^<!--\s*\/rpp:live\s*-->$/;
-const SLICE_MARKER = /^<!--\s*rpp:slice(?:\s+id="([a-z0-9-]+)")?(?:\s+anchor="([a-z0-9-]+)")?\s*-->$/;
+const SLICE_MARKER = /^<!--\s*rpp:slice((?:\s+[a-z]+="[^"]*")*)\s*-->$/;
+
+/** `id="hero" anchor="top" animate="6s"`, in any order. */
+function sliceAttributes(raw: string): { id?: string; anchor?: string; animate?: number } {
+  const attrs = Object.fromEntries(Array.from(raw.matchAll(/([a-z]+)="([^"]*)"/g), (m) => [m[1], m[2]]));
+  const name = (value?: string) => (value && /^[a-z0-9-]+$/.test(value) ? value : undefined);
+  let animate: number | undefined;
+  if (attrs.animate !== undefined) {
+    const match = attrs.animate.match(/^(\d+(?:\.\d+)?)(ms|s)?$/);
+    if (!match) throw new Error(`rpp:slice animate="${attrs.animate}" must be a length such as "6s".`);
+    animate = Number(match[1]) / (match[2] === "ms" ? 1000 : 1);
+    if (animate < 0.5 || animate > 12) throw new Error(`rpp:slice animate="${attrs.animate}": keep loops between 0.5s and 12s.`);
+  }
+  return { id: name(attrs.id), anchor: name(attrs.anchor), animate };
+}
 const STYLE_OPEN = /^<!--\s*rpp:style\s*-->$/;
 const STYLE_CLOSE = /^<!--\s*\/rpp:style\s*-->$/;
 const FENCE = /^ {0,3}(`{3,}|~{3,})/;
@@ -31,6 +45,7 @@ export function splitSource(source: string): Segment[] {
   let buffer: string[] = [];
   let pendingId: string | undefined;
   let pendingAnchor: string | undefined;
+  let pendingAnimate: number | undefined;
   let fence: string | null = null;
 
   const flush = () => {
@@ -45,11 +60,13 @@ export function splitSource(source: string): Segment[] {
     if (!text.replace(/<!--[\s\S]*?-->/g, "").trim()) {
       pendingId = undefined;
       pendingAnchor = undefined;
+      pendingAnimate = undefined;
       return;
     }
     sliceCount += 1;
-    segments.push({ kind: "slice", id: pendingId ?? `slice-${sliceCount}`, index: sliceCount, source: text.trim(), ...(pendingAnchor ? { anchor: pendingAnchor } : {}) });
+    segments.push({ kind: "slice", id: pendingId ?? `slice-${sliceCount}`, index: sliceCount, source: text.trim(), ...(pendingAnchor ? { anchor: pendingAnchor } : {}), ...(pendingAnimate ? { animate: pendingAnimate } : {}) });
     pendingId = undefined;
+    pendingAnimate = undefined;
     pendingAnchor = undefined;
   };
 
@@ -82,9 +99,10 @@ export function splitSource(source: string): Segment[] {
       mode = "slice";
     } else if (mode === "slice" && SLICE_MARKER.test(trimmed)) {
       flush();
-      const marker = trimmed.match(SLICE_MARKER);
-      pendingId = marker?.[1];
-      pendingAnchor = marker?.[2];
+      const attrs = sliceAttributes(trimmed.match(SLICE_MARKER)?.[1] ?? "");
+      pendingId = attrs.id;
+      pendingAnchor = attrs.anchor;
+      pendingAnimate = attrs.animate;
     } else {
       buffer.push(line);
     }

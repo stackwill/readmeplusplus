@@ -5,8 +5,8 @@ export const README_ASSET_DIR = "./assets/readme";
 
 export const sliceAssetPath = assetPath;
 
-function assetPath(id: string, theme: "light" | "dark", size: "wide" | "narrow"): string {
-  return `${README_ASSET_DIR}/${id}.${theme}${size === "narrow" ? ".narrow" : ""}.png`;
+function assetPath(id: string, theme: "light" | "dark", size: "wide" | "narrow", ext: "png" | "gif" = "png"): string {
+  return `${README_ASSET_DIR}/${id}.${theme}${size === "narrow" ? ".narrow" : ""}.${ext}`;
 }
 
 function escapeAttribute(value: string): string {
@@ -22,9 +22,20 @@ function escapeAttribute(value: string): string {
  * 2. Narrow, any scheme.
  * 3. Wide + dark, and 4. wide + light: plain queries that GitHub's theme switch can rewrite.
  */
-export function buildPicture(id: string, alt: string, resolveAsset: (path: string) => string = (path) => path): string {
-  const sliceAssetPath = (...args: Parameters<typeof assetPath>) => resolveAsset(assetPath(...args));
-  return `<picture>
+export function buildPicture(id: string, alt: string, resolveAsset: (path: string) => string = (path) => path, animated = false): string {
+  const sliceAssetPath = (id: string, theme: "light" | "dark", size: "wide" | "narrow") => resolveAsset(assetPath(id, theme, size, animated ? "gif" : "png"));
+  const still = (theme: "light" | "dark", size: "wide" | "narrow") => resolveAsset(assetPath(id, theme, size, "png"));
+  // Animated slices: people who ask for reduced motion get the still first frame. These queries
+  // keep "prefers-color-scheme:dark" without a space, so GitHub's theme switch never rewrites
+  // them into ones that drop the reduced-motion condition.
+  const reduced = animated
+    ? `
+  <source media="(max-width: ${NARROW_MEDIA_MAX}px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme:dark)" srcset="${still("dark", "narrow")}">
+  <source media="(max-width: ${NARROW_MEDIA_MAX}px) and (prefers-reduced-motion: reduce)" srcset="${still("light", "narrow")}">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme:dark)" srcset="${still("dark", "wide")}">
+  <source media="(prefers-reduced-motion: reduce)" srcset="${still("light", "wide")}">`
+    : "";
+  return `<picture>${reduced}
   <source media="(max-width: ${NARROW_MEDIA_MAX}px) and (prefers-color-scheme:dark)" srcset="${sliceAssetPath(id, "dark", "narrow")}">
   <source media="(max-width: ${NARROW_MEDIA_MAX}px)" srcset="${sliceAssetPath(id, "light", "narrow")}">
   <source media="(prefers-color-scheme: dark)" srcset="${sliceAssetPath(id, "dark", "wide")}">
@@ -42,7 +53,7 @@ export function buildWrapperReadme(
   const parts = segments.map((segment) =>
     segment.kind === "slice"
       ? // An empty named anchor lets live links such as [How it works](#how-it-works) jump to a slice.
-        `${segment.anchor ? `<div><a name="${segment.anchor}"></a></div>\n` : ""}${buildPicture(segment.id, altText[segment.id] ?? segment.id, resolveAsset)}`
+        `${segment.anchor ? `<div><a name="${segment.anchor}"></a></div>\n` : ""}${buildPicture(segment.id, altText[segment.id] ?? segment.id, resolveAsset, Boolean(segment.animate))}`
       : segment.source,
   );
   return `${header}\n\n${parts.join("\n\n")}\n`;

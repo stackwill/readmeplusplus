@@ -87,6 +87,9 @@ The source is Markdown plus HTML in two kinds of block, plus one shared style bl
 - In the style block, `[data-theme="dark"]` and `[data-theme="light"]` target one theme, and
   `@media (max-width: 500px)` targets the phone images.
 - Image paths in slices resolve next to `README.source.md`.
+- `animate="4s"` on a slice marker (`<!-- rpp:slice id="hero" animate="4s" -->`) turns its
+  CSS animations into a looping GIF; people who turn motion off get the still first frame. It
+  needs `ffmpeg`. Use it on one slice at most: see RECIPES.md, "Motion".
 
 **Built in** (everything else is yours to design, so each README gets its own look):
 
