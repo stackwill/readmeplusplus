@@ -12,11 +12,11 @@
 
 <div><a name="install-with-your-agent"></a></div>
 <picture>
-  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/install.dark.narrow.3c57f9082c.png">
-  <source media="(max-width: 1011px)" srcset="./assets/readme/install.light.narrow.586bf33138.png">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/install.dark.8dfe796a58.png">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/install.light.6c9b240fb6.png">
-  <img alt="Install with your agent Paste this into Claude Code Codex Cursor or any coding agent:" src="./assets/readme/install.light.6c9b240fb6.png" width="100%">
+  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/install.dark.narrow.3d77bc9613.png">
+  <source media="(max-width: 1011px)" srcset="./assets/readme/install.light.narrow.ffff188d5b.png">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/install.dark.d0a57f23e2.png">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/install.light.24a73e4ed7.png">
+  <img alt="Install with your agent Paste this into Claude Code Codex Cursor or any coding agent:" src="./assets/readme/install.light.24a73e4ed7.png" width="100%">
 </picture>
 
 ```text

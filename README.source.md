@@ -27,7 +27,7 @@
 .track b { display: block; color: var(--ink); font: 600 17px/1.3 var(--font-text); }
 .track span { display: block; margin-top: 5px; color: var(--muted); font: 500 13px/1.45 var(--font-mono); }
 /* The line people act on: bigger than body text */
-.lede--big { margin-top: 4px; color: var(--ink); font: 500 23px/1.6 var(--font-text); letter-spacing: -.01em; }
+.lede--big { margin-top: 4px; color: var(--ink); font: 500 19px/1.6 var(--font-text); letter-spacing: -.005em; }
 
 /* ---------- What your README can do: six live specimens ---------- */
 .can { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
@@ -194,7 +194,7 @@
   .slice .track li:last-child { padding-bottom: 0; }
   .track b { font-size: 18.75px; }
   .track span { font-size: 15px; }
-  .lede--big { font-size: 22px; line-height: 1.65; }
+  .lede--big { font-size: 20px; line-height: 1.65; }
   .can { grid-template-columns: 1fr 1fr; gap: 10px; }
   .can figure { height: 172px; }
   .can figcaption { left: 12px; bottom: 11px; font-size: 15px; }
