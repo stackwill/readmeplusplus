@@ -60,6 +60,19 @@ Type: wordmark in var(--font-mono): it's a CLI
 Hero art: a bolt and diagonal rain behind the wordmark; a real command line under it
 ```
 
+**Worked examples** (the method, not designs to copy):
+
+| Project | Weak (fails the swap test) | Strong (from its world) |
+| --- | --- | --- |
+| A nano-style terminal editor | Big wordmark, a `$ name` label, three feature columns | The hero *is* an editor screen: a title bar, a few lines of text, and the shortcut bar along the bottom (`^X Exit  ^O Save  ^W Where Is`). Features are drawn as more shortcut keys |
+| A Markdown-to-PDF converter | A gradient blob behind the name | A page of Markdown turning into a typeset page, side by side, with the name set in the output's own font |
+| A rate limiter | Three cards: Fast, Simple, Reliable | A row of requests as dots, the over-limit ones turned away in the accent colour; the diagram explains the project at a glance |
+| A plant-watering bot | A generic robot icon | Soil moisture as a gauge, the name on a seed packet |
+
+A big wordmark alone is not a design. Every hero needs one picture that could only belong to
+this project. Existing media (a demo GIF, a video, a screenshot) is great content, but it
+stays as it is and doesn't count as the design.
+
 **The swap test:** could this motif go on a different project's README unchanged? If yes,
 pick again. "Blobs" or "a gradient" fail; "a bolt striking a terminal prompt" passes for a
 deploy tool called storm.
