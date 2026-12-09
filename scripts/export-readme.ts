@@ -32,36 +32,9 @@ if (slices.length === 0) throw new Error("Nothing to render: the source has no s
 
 /* ---------- Tokens: facts about this README, filled in at render time ---------- */
 
-function escapeText(value: string): string {
-  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-}
-
-function summarize(source: string): string {
-  const text = source
-    .replace(/<[^>]+>/g, " ")
-    .replace(/[`*_#>|]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-  return text.length > 44 ? `${text.slice(0, 43)}…` : text;
-}
-
-/** Source blocks on the left, what GitHub shows on the right: generated from this file's real segments. */
-function buildFigure(): string {
-  const rows = segments.map((segment) => {
-    if (segment.kind === "slice") {
-      return `<div class="src row--slice"><b><span class="tag-long">&lt;!-- rpp:slice id="${segment.id}" --&gt;</span><span class="tag-short">slice "${segment.id}"</span></b><span class="sum">${escapeText(summarize(segment.source))}</span></div><div class="arrow row--slice">→</div><div class="out out--slice">${segment.id}<small>image · 4 PNGs</small></div>`;
-    }
-    const first = segment.source.split("\n").find((line) => line.trim()) ?? "";
-    const heading = segment.source.match(/^##\s+(.+)$/m)?.[1];
-    return `<div class="src row--live"><b><span class="tag-long">&lt;!-- rpp:live --&gt;</span><span class="tag-short">live</span></b><span class="sum">${escapeText(first.slice(0, 44))}</span></div><div class="arrow row--live">→</div><div class="out out--live">${escapeText(heading ?? summarize(first))}<small>real Markdown</small></div>`;
-  });
-  return `<div class="figure"><span class="label figure__head">README.source.md</span><span></span><span class="label figure__head"><span class="wide">README.md on GitHub</span><span class="narrow">on GitHub</span></span>${rows.join("")}</div>`;
-}
-
 function fillTokens(markdown: string, id: string, heights: Record<string, number>): string {
   const pngs = slices.length * 4;
   return markdown
-    .replaceAll("{{rpp.figure}}", buildFigure())
     .replaceAll("{{rpp.slices}}", String(slices.length))
     .replaceAll("{{rpp.lives}}", String(lives.length))
     .replaceAll("{{rpp.pngs}}", String(pngs))
@@ -218,3 +191,6 @@ for (const name of await readdir(assetsDir)) bytes += (await stat(resolve(assets
 console.log(`Exported ${slices.length} slices (${slices.length * 4} PNGs, ${Math.round(bytes / 1024)} KB) and ${lives.length} live islands.`);
 console.log(`Wrapper README: ${wrapperPath}`);
 console.log(`Slice heights at ${SLICE_WIDTHS.wide.width} px: ${slices.map((slice) => `${slice.id} ${heights[slice.id]}`).join(", ")}`);
+
+// Playwright can leave handles open; the work is done.
+process.exit(0);

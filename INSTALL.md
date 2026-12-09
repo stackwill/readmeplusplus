@@ -51,9 +51,11 @@ Built-in classes you can use inside slices (see `~/.readmeplusplus/src/lib/rende
 
 | Class | What it is |
 | --- | --- |
-| `display` + `pp` | Huge display title; `<span class="pp">` colours part of it in the accent |
-| `tag` | Tagline row under the title; `<b>` is accent pink, `<i>` is live green |
-| `stickers` + `sticker` | Rotated glyph stickers for colour; set `--c`, `--s`, `--r` and `left`/`top` per sticker |
+| `display` + `pp` | Big display title in Hubot Sans; `<span class="pp">` colours part of it |
+| `wax` | Soft blobs that merge, for colour behind anything: `<div class="wax"><i class="w1" style="--x:40%;--y:50%;--r:120px"></i>…</div>` (`w1` to `w4` are wax colours, `w5` the accent) |
+| `mark` | A highlighter swash behind words |
+| `chip` | Inline tag; set `--c` for its colour |
+| `h2.gh` | GitHub's own `h2`, with a wax rule; plain Markdown inside a slice matches GitHub's README text exactly |
 | `demos` + `demo` | A two-column gallery of cards |
 | `label`, `note` | Small mono label; handwritten-style margin note |
 | `end` + `end__logo` | Closing logo |

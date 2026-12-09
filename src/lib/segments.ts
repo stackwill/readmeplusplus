@@ -7,12 +7,12 @@
  *   `<!-- rpp:slice id="hero" -->` to name it (the name is used for the asset files).
  */
 export type Segment =
-  | { kind: "slice"; id: string; index: number; source: string }
+  | { kind: "slice"; id: string; index: number; source: string; anchor?: string }
   | { kind: "live"; index: number; source: string };
 
 const LIVE_OPEN = /^<!--\s*rpp:live\s*-->$/;
 const LIVE_CLOSE = /^<!--\s*\/rpp:live\s*-->$/;
-const SLICE_MARKER = /^<!--\s*rpp:slice(?:\s+id="([a-z0-9-]+)")?\s*-->$/;
+const SLICE_MARKER = /^<!--\s*rpp:slice(?:\s+id="([a-z0-9-]+)")?(?:\s+anchor="([a-z0-9-]+)")?\s*-->$/;
 const FENCE = /^ {0,3}(`{3,}|~{3,})/;
 
 /**
@@ -26,6 +26,7 @@ export function splitSource(source: string): Segment[] {
   let mode: "slice" | "live" = "slice";
   let buffer: string[] = [];
   let pendingId: string | undefined;
+  let pendingAnchor: string | undefined;
   let fence: string | null = null;
 
   const flush = () => {
@@ -38,8 +39,9 @@ export function splitSource(source: string): Segment[] {
     }
     if (!text.trim()) return;
     sliceCount += 1;
-    segments.push({ kind: "slice", id: pendingId ?? `slice-${sliceCount}`, index: sliceCount, source: text.trim() });
+    segments.push({ kind: "slice", id: pendingId ?? `slice-${sliceCount}`, index: sliceCount, source: text.trim(), ...(pendingAnchor ? { anchor: pendingAnchor } : {}) });
     pendingId = undefined;
+    pendingAnchor = undefined;
   };
 
   for (const line of source.replace(/\r\n/g, "\n").split("\n")) {
@@ -64,7 +66,9 @@ export function splitSource(source: string): Segment[] {
       mode = "slice";
     } else if (mode === "slice" && SLICE_MARKER.test(trimmed)) {
       flush();
-      pendingId = trimmed.match(SLICE_MARKER)?.[1];
+      const marker = trimmed.match(SLICE_MARKER);
+      pendingId = marker?.[1];
+      pendingAnchor = marker?.[2];
     } else {
       buffer.push(line);
     }

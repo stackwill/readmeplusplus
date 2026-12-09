@@ -28,7 +28,8 @@ function styles(theme: RenderTheme): string {
       --ground: ${p.ground}; --ink: ${p.ink}; --text: ${p.text}; --muted: ${p.muted};
       --line: ${p.line}; --line-strong: ${p.lineStrong}; --subtle: ${p.subtle};
       --proof: ${p.proof}; --proof-soft: ${p.proofSoft}; --live: ${p.live}; --live-soft: ${p.liveSoft};
-      --link: ${p.link}; --code: ${p.code};
+      --link: ${p.link}; --code: ${p.code}; --rule: ${p.rule};
+      --w1: ${p.wax[0]}; --w2: ${p.wax[1]}; --w3: ${p.wax[2]}; --w4: ${p.wax[3]};
       --mark: 14px;
     }
     * { box-sizing: border-box; }
@@ -61,21 +62,84 @@ function styles(theme: RenderTheme): string {
     p { margin: 0 0 16px; }
     a { color: var(--link); }
 
+    /* ---------- Wax: soft lava-lamp blobs that merge, for colour behind anything ---------- */
+    .wax { position: absolute; inset: 0; z-index: 0; filter: url(#rpp-goo); pointer-events: none; opacity: var(--wax-o, .92); }
+    .wax i { position: absolute; left: var(--x); top: var(--y); width: var(--r); aspect-ratio: 1; border-radius: 50%; translate: -50% -50%;
+      background: radial-gradient(circle at 36% 30%, color-mix(in oklab, var(--c) 62%, white) 0, var(--c) 46%, color-mix(in oklab, var(--c) 84%, #5a3a2a) 100%); }
+    .w1 { --c: var(--w1); } .w2 { --c: var(--w2); } .w3 { --c: var(--w3); } .w4 { --c: var(--w4); } .w5 { --c: var(--proof); }
+
+    /* A highlighter swash behind words, in wax. */
+    mark { position: relative; z-index: 0; padding: 0 .08em; background: none; color: inherit; }
+    mark { color: #1f2328; }
+    mark::before { content: ""; position: absolute; z-index: -1; inset: .12em -.04em -.02em; border-radius: .25em .45em .35em .2em; background: var(--c, var(--w1)); rotate: -1deg; }
+    .ink { color: var(--c, var(--proof)); }
+
     /* ---------- Hero ---------- */
-    .hero { position: relative; padding-top: 6px; }
-    .display { position: relative; z-index: 1; margin: 0 0 0 -.06em; color: var(--ink); font: 900 138px/.84 ${DISPLAY}; font-stretch: 125%; letter-spacing: -.05em; white-space: nowrap; }
-    .display .pp { position: relative; top: -.02em; margin-left: .01em; color: var(--proof); letter-spacing: -.12em; }
+    .hero { position: relative; height: 300px; }
+    .hero__text { position: relative; z-index: 2; padding-top: 58px; }
+    .display { position: relative; z-index: 1; margin: 0 0 0 -.05em; color: var(--ink); font: 850 104px/.9 ${DISPLAY}; letter-spacing: -.055em; white-space: nowrap; }
+    .display .pp { margin-left: .02em; color: var(--proof); letter-spacing: -.08em; }
+    .hero__sub { margin: 22px 0 0; color: var(--ink); font: 500 24px/1.3 ${SANS}; letter-spacing: -.012em; }
+    .hero__sub mark { --c: var(--w1); }
+    .hero .wax { left: 52%; }
+    .card { position: absolute; z-index: 2; right: 38px; top: 64px; width: 232px; padding: 16px 16px 14px; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in oklab, var(--ground) 86%, transparent); backdrop-filter: blur(6px); rotate: 3deg; box-shadow: 0 18px 40px -18px rgba(0,0,0,.45); }
+    .card__title { color: var(--ink); font: 850 30px/1 ${DISPLAY}; font-stretch: 112%; letter-spacing: -.04em; }
+    .card__title span { color: var(--proof); }
+    .card__bar { height: 7px; margin-top: 9px; border-radius: 4px; background: var(--line); }
+    .card__bar--a { width: 86%; margin-top: 14px; } .card__bar--b { width: 64%; } .card__bar--c { width: 74%; }
+    .card__code { margin-top: 12px; padding: 7px 9px; border-radius: 6px; background: var(--subtle); color: var(--muted); font: 500 10.5px/1.2 ${MONO}; }
+    .card__code b { color: var(--live); font-weight: 600; }
     .tag { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: end; gap: 24px; margin: 22px 0 0; }
-    .tag p { margin: 0; color: var(--ink); font: 500 22px/1.3 ${SANS}; letter-spacing: -.015em; }
+    .tag p { margin: 0; color: var(--ink); font: 500 22px/1.3 ${SANS}; }
     .tag p b { color: var(--proof); font-weight: 600; }
     .tag p i { color: var(--live); font-style: normal; font-weight: 600; }
-    .tag .label { white-space: nowrap; text-align: right; padding-right: 4px; }
 
-    /* Markdown's own glyphs as stickers: the raw syntax, set loose in colour. */
+    /* Markdown's own glyphs as stickers. */
     .stickers { position: relative; height: 150px; margin-top: 26px; }
     .sticker { position: absolute; display: grid; place-items: center; font: 800 var(--s, 40px)/1 ${MONO}; color: var(--c); border: 2px solid var(--c); background: var(--ground); padding: .18em .32em; rotate: var(--r, 0deg); white-space: nowrap; }
     .sticker--fill { color: var(--ground); background: var(--c); }
-    .sticker--ghost { border-style: dashed; }
+
+    /* ---------- GitHub's own heading, with a wax rule ---------- */
+    .slice h2.gh { position: relative; border-bottom: 0; }
+    .slice h2.gh::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, var(--w2), var(--w1) 18%, var(--w3) 34%, var(--rule) 52%); }
+    .slice h2.gh::before { content: ""; position: absolute; left: 0; bottom: -1px; width: 64px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--w2), var(--w1)); }
+    .lede { color: var(--text); }
+    .chip { display: inline-block; padding: 0 .42em; border-radius: 6px; background: var(--c); color: #1f2328; font-weight: 600; }
+
+    /* ---------- After the prompt: what your agent does ---------- */
+    .slice .steps4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
+    .slice .steps4 li { position: relative; margin: 0; padding: 14px 14px 14px 52px; border-radius: 10px; background: var(--subtle); color: var(--text); font: 500 14.5px/1.35 ${SANS}; counter-increment: s; }
+    .steps4 li::before { content: counter(s); position: absolute; left: 13px; top: 13px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--c); color: #1f2328; font: 800 14px/1 ${SANS}; }
+    .steps4 li:nth-child(1) { --c: var(--w1); } .steps4 li:nth-child(2) { --c: var(--w2); } .steps4 li:nth-child(3) { --c: var(--w3); } .steps4 li:nth-child(4) { --c: var(--w4); }
+
+    /* ---------- What your README can do: six live specimens ---------- */
+    .can { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .can figure { position: relative; height: 196px; margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; }
+    .can figcaption { position: absolute; z-index: 3; left: 16px; bottom: 13px; color: var(--ink); font: 600 15px/1.2 ${SANS}; }
+    .can .stage { position: absolute; inset: 0 0 40px; display: grid; place-items: center; }
+    .sp-colour p { margin: 0; color: var(--ink); font: 600 27px/1.25 ${SANS}; letter-spacing: -.02em; text-align: center; }
+    .sp-colour .ink { --c: var(--proof); }
+    .sp-behind h3 { position: relative; z-index: 2; margin: 0; color: #1f2328; font: 800 30px/1 ${DISPLAY}; font-stretch: 110%; letter-spacing: -.035em; text-align: center; }
+    .sp-type .big { color: var(--ink); font: 900 76px/1 ${DISPLAY}; font-stretch: 125%; letter-spacing: -.05em; }
+    .sp-type .big span { color: var(--proof); }
+    .sp-type .note { position: absolute; right: 20px; top: 26px; color: var(--live); font-size: 15px; rotate: -6deg; }
+    .sp-side .stage { grid-template-columns: 84px 1fr; gap: 14px; padding: 0 20px; place-items: center stretch; }
+    .sp-side .pic { position: relative; height: 84px; border-radius: 10px; overflow: hidden; background: var(--subtle); }
+    .sp-side .lines i { display: block; height: 8px; margin: 8px 0; border-radius: 4px; background: var(--line); }
+    .sp-side .lines i:first-child { width: 70%; height: 12px; background: var(--ink); }
+    .sp-side .lines i:nth-child(3) { width: 82%; } .sp-side .lines i:nth-child(4) { width: 58%; }
+    .sp-theme .half { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 40px; white-space: nowrap; font: 900 48px/1 ${DISPLAY}; font-stretch: 125%; letter-spacing: -.05em; }
+    .sp-theme .half--l { background: #ffffff; color: #1f2328; clip-path: polygon(0 0, 58% 0, 42% 100%, 0 100%); }
+    .sp-theme .half--d { background: #0d1117; color: #f0f6fc; clip-path: polygon(58% 0, 100% 0, 100% 100%, 42% 100%); }
+    .sp-theme .half span { color: #ff7a3d; }
+    .sp-theme figcaption { padding: 3px 8px; border-radius: 6px; background: var(--ground); }
+    .sp-phone .stage { grid-auto-flow: column; justify-content: center; gap: 22px; align-items: end; }
+    .dev { position: relative; border: 2px solid var(--line-strong); border-radius: 8px; padding: 6px; display: grid; gap: 5px; align-content: start; }
+    .dev--desk { width: 128px; height: 88px; grid-template-columns: 1fr 1fr; }
+    .dev--phone { width: 52px; height: 100px; border-radius: 10px; }
+    .dev i { display: block; height: 10px; border-radius: 3px; background: var(--line); }
+    .dev i.hot { height: 26px; background: linear-gradient(120deg, var(--w2), var(--w1)); }
+    .dev--desk i.hot { grid-column: span 2; }
 
     /* ---------- Demonstrations ---------- */
     .demos { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; }
@@ -105,30 +169,66 @@ function styles(theme: RenderTheme): string {
     .demo--grid figcaption { flex-direction: column; gap: 4px; max-width: 48%; }
     .demos__note { display: flex; justify-content: space-between; margin-top: 12px; }
 
-    /* ---------- The mechanism: source on the left, GitHub on the right ---------- */
-    .figure { display: grid; grid-template-columns: 1fr 34px 300px; gap: 6px 0; align-items: stretch; }
-    .figure__head { padding-bottom: 6px; }
-    .src { padding: 10px 14px; border-left: 3px solid var(--c); background: var(--subtle); font: 500 12.5px/1.55 ${MONO}; color: var(--muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-    .src b { display: block; color: var(--c); font-weight: 600; }
-    .arrow { display: grid; place-items: center; color: var(--c); font: 700 16px/1 ${MONO}; }
-    .out { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 10px 14px; font: 600 13px/1.35 ${SANS}; color: var(--ink); }
-    .out small { display: block; margin-top: 2px; color: var(--muted); font: 500 11px/1.3 ${MONO}; }
-    .out--slice { border: 1.5px dashed var(--proof); background: repeating-linear-gradient(135deg, var(--proof-soft) 0 5px, transparent 5px 10px); }
-    .out--live { border-left: 4px solid var(--live); background: var(--live-soft); }
-    .src .tag-short, .figure .narrow { display: none; }
-    .row--slice { --c: var(--proof); }
-    .row--live { --c: var(--live); }
+
+    /* ---------- How it works: one source, one engine, one README ---------- */
+    .flow { display: grid; grid-template-columns: 1fr 40px 1fr 40px 1fr; align-items: start; }
+    .node { display: grid; justify-items: center; text-align: center; }
+    .node__art { position: relative; display: grid; place-items: center; width: 100%; height: 150px; }
+    .node__name { margin-top: 12px; color: var(--ink); font: 600 13.5px/1.2 ${MONO}; }
+    .node__name--brand { font: 850 20px/1 ${DISPLAY}; letter-spacing: -.04em; }
+    .node__name--brand span { color: var(--proof); }
+    .node p { margin: 6px 0 0; max-width: 220px; color: var(--muted); font: 400 14.5px/1.4 ${SANS}; }
+    .arrow { display: grid; place-items: center; height: 150px; color: var(--line-strong); font: 600 22px/1 ${SANS}; }
+    .doc { position: relative; width: 120px; height: 132px; padding: 12px 11px; border: 1.5px solid var(--line-strong); border-radius: 9px; background: var(--ground); display: grid; gap: 7px; align-content: start; }
+    .doc i { display: block; height: 9px; border-radius: 3px; background: var(--line); }
+    .doc i.img { height: 30px; background: linear-gradient(120deg, var(--w2), var(--w1) 60%, var(--w3)); }
+    .doc i.md { height: 9px; background: var(--live); opacity: .85; }
+    .doc i.short { width: 62%; }
+    .doc b { display: block; text-align: left; overflow: hidden; color: var(--muted); font: 600 9.5px/1.25 ${MONO}; white-space: nowrap; }
+    .doc b.s { color: var(--proof); } .doc b.l { color: var(--live); }
+    .mini-demos { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; width: 92px; }
+    .mini-demos i { height: 22px; border-radius: 4px; background: var(--c); }
+    .doc__tab { position: absolute; top: -10px; left: 10px; padding: 1px 6px; border-radius: 4px; background: var(--subtle); color: var(--muted); font: 600 10px/1.4 ${MONO}; }
+    .engine { position: relative; display: grid; place-items: center; width: 132px; height: 132px; }
+    .engine .wax { inset: -8px; }
+    .engine b { position: relative; z-index: 2; color: #1f2328; font: 900 52px/1 ${DISPLAY}; font-stretch: 125%; letter-spacing: -.08em; }
+    .legend { display: flex; justify-content: center; gap: 28px; margin: 22px 0 28px; color: var(--muted); font: 500 14px/1.3 ${SANS}; }
+    .legend span::before { content: ""; display: inline-block; width: 14px; height: 10px; margin-right: 8px; border-radius: 3px; background: var(--c); vertical-align: 0; }
+    .legend .l-img { --c: linear-gradient(120deg, var(--w2), var(--w1)); }
+    .legend .l-md { --c: var(--live); }
+
+    /* ---------- Building blocks: each class beside what it draws ---------- */
+    .blocks { display: grid; grid-template-columns: 150px 1fr 230px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .blocks > * { display: flex; align-items: center; min-height: 66px; padding: 10px 16px; border-top: 1px solid var(--line); }
+    .blocks > :nth-child(-n + 3) { border-top: 0; }
+    .blocks .k code { font-size: 13px; }
+    .blocks .v { color: var(--text); font: 400 15px/1.4 ${SANS}; }
+    .blocks .p { position: relative; overflow: hidden; justify-content: center; background: var(--subtle); }
+    .blocks .p .display { font-size: 40px; }
+    .blocks .p .wax { inset: 0; }
+
+    /* ---------- Limits: GitHub's list, wax bullets ---------- */
+    .slice ul.dots { padding-left: 0; list-style: none; }
+    .slice ul.dots li { position: relative; padding-left: 26px; }
+    .slice ul.dots li::before { content: ""; position: absolute; left: 4px; top: .42em; width: 11px; height: 11px; border-radius: 50%; background: var(--c, var(--w1)); }
+    .slice ul.dots li:nth-child(2) { --c: var(--w2); } .slice ul.dots li:nth-child(3) { --c: var(--w3); } .slice ul.dots li:nth-child(4) { --c: var(--w4); }
 
     /* ---------- End ---------- */
-    .end { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-top: 8px; }
-    .end__logo { margin: 0 0 0 -.05em; color: var(--line-strong); font: 900 92px/.84 ${DISPLAY}; font-stretch: 125%; letter-spacing: -.05em; white-space: nowrap; }
-    .end__logo span { color: var(--proof); letter-spacing: -.12em; }
-    .end__meta { display: grid; justify-items: end; gap: 10px; padding: 0 4px 6px 0; text-align: right; white-space: nowrap; }
+    .end { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 150px; }
+    .end .wax { left: auto; right: 0; width: 300px; --wax-o: .8; }
+    .end__logo { position: relative; z-index: 1; margin: 0 0 0 -.04em; color: var(--ink); font: 850 64px/.9 ${DISPLAY}; letter-spacing: -.055em; white-space: nowrap; }
+    .end__logo span { color: var(--proof); letter-spacing: -.08em; }
+    .end__meta { position: relative; z-index: 1; display: grid; justify-items: end; gap: 6px; padding-right: 22px; color: #1f2328; font: 600 14px/1.3 ${SANS}; text-align: right; }
 
-    /* ---------- Plain Markdown inside a slice, kept close to GitHub ---------- */
-    .slice h2 { margin: 0 0 16px; padding-bottom: .3em; border-bottom: 1px solid var(--line); color: var(--ink); font-size: 1.5em; font-weight: 600; line-height: 1.25; }
-    .slice h3 { margin: 24px 0 16px; color: var(--ink); font-size: 1.25em; font-weight: 600; }
-    .slice ul, .slice ol { padding-left: 2em; }
+    /* ---------- Plain Markdown inside a slice: GitHub's exact README text ---------- */
+    .slice h2 { margin: 24px 0 16px; padding-bottom: .3em; border-bottom: 1px solid var(--rule); color: var(--ink); font-size: 1.5em; font-weight: 600; line-height: 1.25; }
+    .slice h3 { margin: 24px 0 16px; color: var(--ink); font-size: 1.25em; font-weight: 600; line-height: 1.25; }
+    .slice p { margin: 0 0 16px; }
+    .slice strong { font-weight: 600; }
+    .slice ul, .slice ol { margin: 0 0 16px; padding-left: 2em; }
+    .slice li + li { margin-top: .25em; }
+    .slice .steps4 li + li { margin-top: 0; }
+    .slice a { color: var(--link); text-decoration: underline; text-underline-offset: .2rem; }
     .code-block { margin: 0 0 16px; padding: 16px; border-radius: 6px; background: var(--code); }
     .code-block__bar { display: none; }
     .code-block pre { margin: 0; font: 13.6px/1.45 ${MONO}; }
@@ -138,33 +238,49 @@ function styles(theme: RenderTheme): string {
     .slice th, .slice td { padding: 6px 13px; border: 1px solid var(--line); }
     blockquote { margin: 0 0 16px; padding: 0 1em; border-left: .25em solid var(--line); color: var(--muted); }
 
-    /* ---------- Narrow slices (380 px, shown on phones) ---------- */
+    /* ---------- Narrow slices (380 px, shown on phones at about 324 px: 18.75 px draws as GitHub's 16) ---------- */
     @media (max-width: 500px) {
-      body { font-size: 18px; }
+      body { font-size: 18.75px; }
       .slice { padding: 22px 0 26px; }
-      .display { font-size: 22vw; line-height: .82; }
-      .display .pp { display: block; top: 0; margin-top: .02em; }
-      .tag { display: block; margin-top: 18px; }
-      .tag p { font-size: 21px; }
-      .tag .label { display: block; margin-top: 14px; text-align: left; white-space: normal; }
-      .tag .label br { display: none; }
-      .stickers { height: 130px; margin-top: 18px; }
-      .sticker { font-size: calc(var(--s, 40px) * .72); }
-      .sticker.wide-only { display: none; }
-      .sticker--end { left: auto !important; right: 6px; }
+      .hero { height: auto; padding-bottom: 236px; }
+      .hero__text { padding-top: 26px; }
+      .display { font-size: 19.5vw; }
+      .hero__sub { margin-top: 16px; font-size: 22px; }
+      .hero .wax { left: 0; top: auto; bottom: 0; height: 230px; }
+      .card { top: auto; bottom: 30px; right: 50%; translate: 50% 0; width: 214px; }
+      .steps4 { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .steps4 li { padding: 52px 12px 12px; font-size: 16px; }
+      .can { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .can figure { height: 172px; }
+      .can figcaption { left: 12px; bottom: 11px; font-size: 15px; }
+      .sp-colour p { font-size: 22px; }
+      .sp-behind h3 { font-size: 24px; }
+      .sp-type .big { font-size: 58px; }
+      .sp-type .note { right: 10px; top: 14px; }
+      .sp-side .stage { grid-template-columns: 56px 1fr; gap: 10px; padding: 0 12px; }
+      .sp-side .pic { height: 56px; }
+      .sp-theme .half { font-size: 44px; }
+      .dev--desk { width: 88px; height: 64px; }
+      .dev--phone { width: 40px; height: 76px; }
+      .flow { grid-template-columns: 1fr; }
+      .flow .arrow { height: 34px; rotate: 90deg; }
+      .node { grid-template-columns: 132px 1fr; justify-items: start; column-gap: 16px; text-align: left; }
+      .node__art { grid-row: span 2; height: 140px; }
+      .node__name { align-self: end; margin: 0; }
+      .node p { align-self: start; font-size: 16px; }
+      .legend { flex-direction: column; align-items: flex-start; gap: 8px; font-size: 16px; }
+      .blocks { grid-template-columns: 1fr 120px; }
+      .blocks .v { display: none; }
+      .blocks > :nth-child(-n + 3) { border-top: 1px solid var(--line); }
+      .blocks > :nth-child(-n + 2) { border-top: 0; }
+      .blocks .p .display { font-size: 30px; }
       .demos { grid-template-columns: 1fr; }
       .demo { min-height: 200px; }
       .demos__note .label:last-child { display: none; }
-      .figure { grid-template-columns: 132px 22px 1fr; }
-      .src { font-size: 12px; }
-      .src .sum, .figure .wide { display: none; }
-      .src .tag-long { display: none; }
-      .src .tag-short, .figure .narrow { display: inline; }
-      .out { padding: 8px 9px; font-size: 13px; }
-      .out small { font-size: 10.5px; }
-      .end { display: block; }
-      .end__logo { font-size: 17.5vw; }
-      .end__meta { justify-items: start; margin-top: 18px; text-align: left; }
+      .end { display: block; min-height: 0; }
+      .end .wax { left: auto; right: 0; top: 0; width: 150px; height: 120px; }
+      .end__logo { font-size: 15vw; }
+      .end__meta { justify-items: start; margin-top: 18px; padding: 0; color: var(--muted); text-align: left; font-size: 16px; }
     }`;
 }
 
@@ -191,7 +307,7 @@ export function getSliceDocument(html: string, theme: RenderTheme, meta: SliceMe
 <html lang="en">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>slice</title>
 <style>${styles(theme)}</style></head>
-<body><section class="slice">${sliceChrome(meta)}${renderMarkdown(html)}</section></body>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rpp-goo" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="11"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11"/><feGaussianBlur stdDeviation="0.7"/></filter></svg><section class="slice">${sliceChrome(meta)}${renderMarkdown(html)}</section></body>
 </html>`;
 }
 
@@ -221,6 +337,6 @@ export function getRenderDocument(title: string, source: string, theme: RenderTh
   .live-preview table { border-collapse: collapse; margin-bottom: 16px; }
   .live-preview th, .live-preview td { padding: 6px 13px; border: 1px solid var(--line); }
 </style></head>
-<body><main class="preview-column" aria-label="${escapeHtml(title)}">${body}</main></body>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rpp-goo" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="11"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11"/><feGaussianBlur stdDeviation="0.7"/></filter></svg><main class="preview-column" aria-label="${escapeHtml(title)}">${body}</main></body>
 </html>`;
 }

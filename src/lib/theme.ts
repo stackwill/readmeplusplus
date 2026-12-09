@@ -21,6 +21,10 @@ export interface RenderPalette {
   /** Native green: points at real, live Markdown. */
   live: string;
   liveSoft: string;
+  /** Lava-lamp wax: amber, coral, sage, sky. Soft colour for blobs and accents. */
+  wax: readonly [string, string, string, string];
+  /** GitHub's own h2 rule colour. */
+  rule: string;
   link: string;
   code: string;
   selection: string;
@@ -37,10 +41,12 @@ export const GITHUB_RENDER_THEMES: Record<RenderTheme, RenderPalette> = {
     line: "#d1d9e0",
     lineStrong: "#818b98",
     subtle: "#f6f8fa",
-    proof: "#bf3989",
-    proofSoft: "rgba(191, 57, 137, 0.1)",
-    live: "#1a7f37",
-    liveSoft: "rgba(26, 127, 55, 0.1)",
+    proof: "#d4541c",
+    proofSoft: "rgba(212, 84, 28, 0.1)",
+    live: "#0969da",
+    liveSoft: "rgba(9, 105, 218, 0.08)",
+    wax: ["#f3c56c", "#f0a27f", "#b3c9a0", "#a9c8dd"],
+    rule: "rgba(209, 217, 224, 0.7)",
     link: "#0969da",
     code: "#f6f8fa",
     selection: "rgba(9, 105, 218, 0.18)",
@@ -54,10 +60,12 @@ export const GITHUB_RENDER_THEMES: Record<RenderTheme, RenderPalette> = {
     line: "#3d444d",
     lineStrong: "#656c76",
     subtle: "#151b23",
-    proof: "#db61a2",
-    proofSoft: "rgba(219, 97, 162, 0.14)",
-    live: "#3fb950",
-    liveSoft: "rgba(63, 185, 80, 0.14)",
+    proof: "#ff7a3d",
+    proofSoft: "rgba(255, 122, 61, 0.14)",
+    live: "#4493f8",
+    liveSoft: "rgba(68, 147, 248, 0.12)",
+    wax: ["#f3c56c", "#f0a27f", "#b3c9a0", "#a9c8dd"],
+    rule: "rgba(61, 68, 77, 0.7)",
     link: "#4493f8",
     code: "#151b23",
     selection: "rgba(68, 147, 248, 0.25)",
