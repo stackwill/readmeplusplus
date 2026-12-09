@@ -90,16 +90,22 @@ bun add mytool
 <!-- /rpp:live -->
 
 <!-- rpp:slice id="write-2" -->
-<p><span class="chip" style="--c:var(--w2)">2</span> Install once (you need Bun 1.1+ and git), then render from your repo root:</p>
+<p class="cap"><span class="chip" style="--c:var(--w2)">2</span> Install once (you need Bun 1.1+ and git), then render from your repo root:</p>
 
 <!-- rpp:live -->
 ```bash
 # install once
-git clone https://github.com/stackwill/readmeplusplus ~/.readmeplusplus
-cd ~/.readmeplusplus && bun install && bunx playwright install chromium && cd -
+git clone \
+  https://github.com/stackwill/readmeplusplus \
+  ~/.readmeplusplus
+cd ~/.readmeplusplus
+bun install
+bunx playwright install chromium
+cd -
 
 # render from your repository root
-bun run --cwd ~/.readmeplusplus export "$PWD/README.source.md" "$PWD"
+bun run --cwd ~/.readmeplusplus export \
+  "$PWD/README.source.md" "$PWD"
 
 # design with a live preview
 bun run --cwd ~/.readmeplusplus dev

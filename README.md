@@ -55,11 +55,11 @@ Rather do it by hand? See [Write your own](#write-your-own) and [INSTALL.md](INS
 
 <div><a name="how-it-works"></a></div>
 <picture>
-  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/how.dark.narrow.73e3321c7c.png">
-  <source media="(max-width: 1011px)" srcset="./assets/readme/how.light.narrow.e0abc8411e.png">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/how.dark.ae620e06c1.png">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/how.light.2d3dfe6c8f.png">
-  <img alt="How it works source &lt;!-- slice --&gt; &lt;h1&gt;my tool… &lt;!-- live --&gt; ```bash bun add… &lt;!-- slice --&gt; &lt;div class… README.source.md You, or your agent, write one source file. → ++ readme++ Draws the designed parts as images, in light, dark, desktop and phone. → GitHub README.md GitHub shows the images, and real Markdown wherever people copy or click. designed: an image copy or click: real Markdown Under the hood, each designed part is drawn by headless Chromium at GitHub’s exact column width, in every theme and screen size. GitHub then picks the right image for each visitor, with the full text kept as alt text." src="./assets/readme/how.light.2d3dfe6c8f.png" width="100%">
+  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/how.dark.narrow.cca52953f8.png">
+  <source media="(max-width: 1011px)" srcset="./assets/readme/how.light.narrow.ddb1628486.png">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/how.dark.decf4082ed.png">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/how.light.876406124e.png">
+  <img alt="How it works source &lt;!-- slice --&gt; &lt;h1&gt;my tool… &lt;!-- live --&gt; ```bash bun add… &lt;!-- slice --&gt; &lt;div class… README.source.md You, or your agent, write one source file. → ++ readme++ Draws the designed parts as images, in light, dark, desktop and phone. → GitHub README.md GitHub shows the images, and real Markdown wherever people copy or click. designed: an image copy or click: real Markdown Under the hood, each designed part is drawn by headless Chromium at GitHub’s exact column width, in every theme and screen size. GitHub then picks the right image for each visitor, with the full text kept as alt text." src="./assets/readme/how.light.876406124e.png" width="100%">
 </picture>
 
 <div><a name="write-your-own"></a></div>
@@ -83,20 +83,26 @@ bun add mytool
 ````
 
 <picture>
-  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/write-2.dark.narrow.d45f8145e6.png">
-  <source media="(max-width: 1011px)" srcset="./assets/readme/write-2.light.narrow.353123c6c6.png">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/write-2.dark.7858e41b69.png">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/write-2.light.a8dbd69715.png">
-  <img alt="2 Install once (you need Bun 1.1+ and git), then render from your repo root:" src="./assets/readme/write-2.light.a8dbd69715.png" width="100%">
+  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/write-2.dark.narrow.2866968280.png">
+  <source media="(max-width: 1011px)" srcset="./assets/readme/write-2.light.narrow.aee5ad26d9.png">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/write-2.dark.5873da03ac.png">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/write-2.light.b1d3f18a14.png">
+  <img alt="2 Install once (you need Bun 1.1+ and git), then render from your repo root:" src="./assets/readme/write-2.light.b1d3f18a14.png" width="100%">
 </picture>
 
 ```bash
 # install once
-git clone https://github.com/stackwill/readmeplusplus ~/.readmeplusplus
-cd ~/.readmeplusplus && bun install && bunx playwright install chromium && cd -
+git clone \
+  https://github.com/stackwill/readmeplusplus \
+  ~/.readmeplusplus
+cd ~/.readmeplusplus
+bun install
+bunx playwright install chromium
+cd -
 
 # render from your repository root
-bun run --cwd ~/.readmeplusplus export "$PWD/README.source.md" "$PWD"
+bun run --cwd ~/.readmeplusplus export \
+  "$PWD/README.source.md" "$PWD"
 
 # design with a live preview
 bun run --cwd ~/.readmeplusplus dev
@@ -106,11 +112,11 @@ Commit `README.source.md`, `README.md` and `assets/readme/` together.
 
 <div><a name="building-blocks"></a></div>
 <picture>
-  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/blocks.dark.narrow.2fb315175a.png">
-  <source media="(max-width: 1011px)" srcset="./assets/readme/blocks.light.narrow.ecabfc7408.png">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/blocks.dark.2346a1ecb0.png">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/blocks.light.40d47cc80e.png">
-  <img alt="Building blocks Slices take any HTML and CSS, including &lt;style&gt; blocks and inline SVG. These come built in: display A big title in Hubot Sans; pp colours part of it ab++ wax Soft blobs that merge, for colour behind anything mark A highlighter swash behind words a swash chip An inline tag; set --c for its colour chip gh GitHub's own h2 , with a wax rule Heading demos A two-column gallery of cards" src="./assets/readme/blocks.light.40d47cc80e.png" width="100%">
+  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/blocks.dark.narrow.ea553fb352.png">
+  <source media="(max-width: 1011px)" srcset="./assets/readme/blocks.light.narrow.d1c0b106db.png">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/blocks.dark.e89e87e67b.png">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/blocks.light.8f4784fe81.png">
+  <img alt="Building blocks Slices take any HTML and CSS, including &lt;style&gt; blocks and inline SVG. These come built in: display A big title in Hubot Sans; pp colours part of it ab++ wax Soft blobs that merge, for colour behind anything mark A highlighter swash behind words a swash chip An inline tag; set --c for its colour chip gh GitHub's own h2 , with a wax rule Heading demos A two-column gallery of cards" src="./assets/readme/blocks.light.8f4784fe81.png" width="100%">
 </picture>
 
 <div><a name="limits"></a></div>
@@ -134,8 +140,8 @@ Commit `README.source.md`, `README.md` and `assets/readme/` together.
 Set in [Hubot Sans, Mona Sans](https://github.com/github/mona-sans) and [Monaspace](https://github.com/githubnext/monaspace), GitHub's own typefaces, under the SIL Open Font License. Built with [Bun](https://bun.sh), [Playwright](https://playwright.dev) and [markdown-it](https://github.com/markdown-it/markdown-it).
 
 <picture>
-  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/end.dark.narrow.4efeefa409.png">
-  <source media="(max-width: 1011px)" srcset="./assets/readme/end.light.narrow.238a459475.png">
+  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/end.dark.narrow.80204ad965.png">
+  <source media="(max-width: 1011px)" srcset="./assets/readme/end.light.narrow.77384a9098.png">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/end.dark.21118b8c98.png">
   <source media="(prefers-color-scheme: light)" srcset="./assets/readme/end.light.34ccebb1b5.png">
   <img alt="readme++" src="./assets/readme/end.light.34ccebb1b5.png" width="100%">
