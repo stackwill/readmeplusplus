@@ -48,7 +48,7 @@ Score each category from 1 to 10. Weights give the overall.
 | --- | --- | --- | --- |
 | **First screen** | 25% | Name, what it does and a strong visual all land before scrolling; you'd remember it | A plain title, or a busy banner where the point gets lost |
 | **Fits the project** | 20% | The look could only belong to this project: its motif, colours and art come from what it does | Generic: blobs, gradients or cards that would fit any repo |
-| **GitHub-native** | 15% | Slices and Markdown blend; same text sizes, colours and rhythm; it reads as one page | Images look pasted in: frames, mismatched fonts or sizes, seams between parts |
+| **GitHub-native** | 15% | Slices and Markdown blend; same text sizes, colours and rhythm; designed all the way down (headings carry a coloured rule, every section has a touch of design) | Images look pasted in (frames, mismatched fonts, seams), or only the hero is designed and the rest is plain Markdown |
 | **Clarity and use** | 20% | Install is obvious and near the top; you can tell how to use it; sections are easy to find | You'd have to hunt for how to install or use it; walls of text or missing pieces |
 | **Phone and themes** | 10% | Phone layout is designed (stacked, readable without zoom); light and dark both look intended | Tiny text on phones, art that collides, one theme looks broken |
 | **Craft** | 10% | Aligned, evenly spaced, nothing clipped or crowded, consistent detail | Clipped text, uneven gaps, crowded or empty areas |

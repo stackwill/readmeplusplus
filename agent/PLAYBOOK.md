@@ -15,10 +15,12 @@ A readme++ README reads like a normal GitHub README that someone took care over:
 - **It belongs to its project.** The look comes from the project's own world. A weather CLI
   gets lightning, a database gets rows and columns, a music library gets a waveform. Swap the
   name and the README should stop making sense.
-- **It works.** Every command can be copied, every link clicked, every fact searched. On a
+- **It works.** Every command can be copied and every link clicked. On a
   phone it's readable without zooming, in light and in dark.
-- **It's calm.** One big moment (the hero), then sections that take turns: a slice, then live
-  Markdown, then a slice. Space between things. Not every section needs art.
+- **It's designed all the way down.** Nearly all text is in slices, so every section can
+  carry a touch of colour; only code and links stay live. Still calm: one big moment (the hero),
+  then sections that take turns: a slice, then live
+  code or links, then a slice. Space between things. Not every section needs art.
 
 Bad signs: a slice that looks like a web page or a slide pasted in; the same card grid three
 times; decoration with no meaning (random gradients, emoji, sparkles); text in images that
@@ -97,25 +99,35 @@ down:
 ## Plan
 | Section | Slice or live | Why |
 | hero | slice | wordmark, pitch, motif art |
-| nav + install | live | links and a command to copy |
-| features | slice | 4 short points with drawn icons |
-| usage | live | code people copy |
-| how it works | slice | diagram |
-| configuration | live | table people search |
-| license | live | link |
+| nav | live | links |
+| install heading + note | slice | h2.gh with its rule, one line of prose |
+| install command | live | code to copy |
+| features | slice | heading + 4 short points with drawn icons |
+| usage heading + prose | slice | h2.gh, GitHub-style text |
+| usage code | live | code to copy |
+| options | slice | the table, drawn in GitHub's style with accents |
+| license heading | slice | h2.gh |
+| license link | live | a link to click |
 | footer | slice | small wordmark |
 ```
 
 Rules:
 
-- **Live:** commands, code, links, tables of options, API reference, badges, the license,
-  anything people copy, click or search for.
-- **Slice:** the hero, short pitches, feature overviews, diagrams, screenshots in frames,
-  the footer. Headings and short prose may sit in slices too if they're set in GitHub's
-  style (`h2.gh`, plain Markdown), but long reference text belongs in live blocks.
-- Install comes straight after the hero, as a live code block.
+- **By default, almost everything is a slice.** Headings, prose, lists, feature overviews,
+  option tables, diagrams, notes and the footer are all drawn in slices, set in GitHub's own
+  text style so they read as one page. That's what lets every section have a touch of design.
+- **Live is only for what must work as text:** code blocks people copy, links people click
+  (the nav, the license link, docs links, badges), and anything very long that people search
+  with Ctrl+F (a full API reference, a changelog).
+- **Every section starts with `<h2 class="gh">`** in a slice: GitHub's own heading with a
+  coloured rule under it, in your project colours. Set the rule colours in your style block:
+  `.slice h2.gh::before { background: linear-gradient(90deg, var(--a), var(--b)); }` and
+  `.slice h2.gh::after { background: linear-gradient(90deg, var(--a), var(--b) 20%, var(--rule) 50%); }`.
+- A section usually goes: slice (heading, prose, design), then live (the code or links for
+  it), then the next section's slice.
+- Commands mentioned in a slice for show (in the hero, say) must also be in a live block.
 - Add a live nav line after the hero when the README has four or more sections, and give
-  each slice it points to an `anchor` (`<!-- rpp:slice id="features" anchor="features" -->`).
+  each slice it points to an `anchor` (`<!-- rpp:slice id="usage" anchor="usage" -->`).
 - Keep every fact, link and command from the old README. If something doesn't fit the new
   shape, it goes in a live block near the end; it never disappears.
 - Never invent facts, numbers, users, logos, quotes or awards.

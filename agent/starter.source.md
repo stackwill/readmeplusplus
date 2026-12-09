@@ -11,6 +11,12 @@
    GitHub's white and on its near-black, so stay away from very pale or very dark values. */
 :root { --a: #e5534b; --b: #f0b72f; --c: #3fb950; }
 
+/* GitHub's heading rule, in the project's colours. */
+.slice h2.gh::before { background: linear-gradient(90deg, var(--a), var(--b)); }
+.slice h2.gh::after { background: linear-gradient(90deg, var(--a), var(--b) 20%, var(--rule) 50%); }
+.lead { color: var(--text); }
+.lead mark { --c: var(--b); }
+
 /* ---------- Hero: wordmark left, the project's art right ---------- */
 .hero { position: relative; height: 290px; }
 .hero__text { position: relative; z-index: 2; max-width: 470px; padding-top: 48px; }
@@ -79,9 +85,13 @@
 
 <!-- rpp:live -->
 **[Install](#install)** · [Features](#features) · [Usage](#usage) · [How it works](#how-it-works) · [License](#license)
+<!-- /rpp:live -->
 
-## Install
+<!-- rpp:slice id="install" anchor="install" -->
+<h2 class="gh">Install</h2>
+<p class="lead">[[Where it runs and what it needs, in one sentence.]]</p>
 
+<!-- rpp:live -->
 ```bash
 [[the install command]]
 ```
@@ -96,11 +106,11 @@
 <li style="--k:var(--a)"><i class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg></i><div><b>[[Feature]]</b><span>[[One sentence: what the user gets.]]</span></div></li>
 </ul>
 
+<!-- rpp:slice id="usage" anchor="usage" -->
+<h2 class="gh">Usage</h2>
+<p class="lead">[[How to use it, in GitHub-style prose. <mark>Highlight</mark> the one thing people miss.]]</p>
+
 <!-- rpp:live -->
-## Usage
-
-[[Real usage: commands and code people copy. Keep it all here, in live blocks.]]
-
 ```bash
 [[example command]]
 ```
@@ -114,10 +124,11 @@
 <div class="box"><b>[[output]]</b><span>[[what comes out]]</span></div>
 </div>
 
-<!-- rpp:live -->
-## License
+<!-- rpp:slice id="license" anchor="license" -->
+<h2 class="gh">License</h2>
 
-[[License, with its link.]]
+<!-- rpp:live -->
+[[License name]]. See [LICENSE](LICENSE).
 <!-- /rpp:live -->
 
 <!-- rpp:slice id="end" -->

@@ -1,8 +1,8 @@
 # Installing readme++ (for coding agents)
 
 You are an AI coding agent. The user wants this repository's README redesigned with readme++:
-designed image slices for the parts that need design, and real Markdown for everything people
-copy, click or search. The result should look like the project's own custom GitHub README.
+nearly all of it drawn as designed image slices in GitHub's own text style, with real Markdown
+only for code people copy and links people click. The result should look like the project's own custom GitHub README.
 
 If there is a `README.md` and no `README.backup.md` yet, copy it to `README.backup.md` before
 anything else.
