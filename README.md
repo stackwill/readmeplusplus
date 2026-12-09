@@ -8,11 +8,13 @@
   <img alt="readme++ Designed slices. Copyable Markdown." src="./assets/readme/hero.light.27fcac9c63.png" width="100%">
 </picture>
 
-[Install](#install-with-your-agent) · [Guide](#how-it-works) · [Authoring](#write-your-own) · [Commands](#commands)
+readme++ turns artwork into images and keeps links and commands as GitHub Markdown.
+
+[Install](#install-with-your-agent) · [Example](#how-it-works) · [Authoring](#write-your-own) · [Commands](#commands)
 
 ## Install with your agent
 
-To compile your README for GitHub, open your repository in a coding agent and paste this prompt.
+Open your repository in a coding agent and paste this prompt.
 
 ```text
 Give this repo a readme++
@@ -52,7 +54,8 @@ git clone "$org/readmeplusplus" \
 (
   cd ~/.readmeplusplus || exit
   bun install &&
-    bunx playwright install chromium
+  bunx playwright install \
+      chromium
 )
 ```
 
@@ -60,7 +63,9 @@ In your repository, start `README.source.md` with a copy of your existing README
 
 ````md
 <!-- rpp:slice id="hero" -->
-<h1 class="display">readme<span class="pp">++</span></h1>
+<h1 class="display">
+  Rosette
+</h1>
 
 <!-- rpp:live -->
 ## Preview
