@@ -6,13 +6,13 @@
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme:dark)" srcset="./assets/readme/hero.dark.edd652183a.png">
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/readme/hero.light.04ebc6685e.png">
   <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/hero.dark.narrow.10c42443e4.gif">
-  <source media="(max-width: 1011px)" srcset="./assets/readme/hero.light.narrow.308413341d.gif">
+  <source media="(max-width: 1011px)" srcset="./assets/readme/hero.light.narrow.c0b3dffae8.gif">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/hero.dark.2afed81855.gif">
   <source media="(prefers-color-scheme: light)" srcset="./assets/readme/hero.light.d8d785acc0.gif">
   <img alt="readme++ Custom GitHub README engine for your agent." src="./assets/readme/hero.light.d8d785acc0.gif" width="100%">
 </picture>
 
-**[Install](#install-with-your-agent)** · [What it can do](#what-it-can-do) · [How it works](#how-it-works) · [Examples](#examples) · [Write your own](#write-your-own) · [Building blocks](#building-blocks) · [Limits](#limits) · [Credits](#credits)
+**[Install](#install-with-your-agent)** · [What it can do](#what-it-can-do) · [How it works](#how-it-works) · [Write your own](#write-your-own) · [Building blocks](#building-blocks) · [Limits](#limits) · [Credits](#credits)
 
 <div><a name="install-with-your-agent"></a></div>
 <picture>
@@ -55,47 +55,6 @@ Rather do it by hand? See [Write your own](#write-your-own) and [INSTALL.md](INS
   <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/how.dark.3a1c96b8cc.png">
   <source media="(prefers-color-scheme: light)" srcset="./assets/readme/how.light.ec7d05c62d.png">
   <img alt="How it works README.source.md You, or your agent, write one source file. → ++ readme++ Draws the designed parts as images, in light, dark, desktop and phone. → README.md GitHub shows the images, and real Markdown wherever people copy or click. designed: an image copy or click: real Markdown Under the hood, each designed part is drawn by headless Chromium at GitHub’s exact column width, in every theme and screen size. GitHub then picks the right image for each visitor, with the full text kept as alt text." src="./assets/readme/how.light.ec7d05c62d.png" width="100%">
-</picture>
-
-<div><a name="examples"></a></div>
-<picture>
-  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/examples.dark.narrow.b6d270c3b5.png">
-  <source media="(max-width: 1011px)" srcset="./assets/readme/examples.light.narrow.7361be21a2.png">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/examples.dark.4d7077deb9.png">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/examples.light.d5b5c3cc4a.png">
-  <img alt="Examples Headers for four made-up projects. Same engine, each with its own look." src="./assets/readme/examples.light.d5b5c3cc4a.png" width="100%">
-</picture>
-
-<picture>
-  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/ex-storm.dark.narrow.51673334b1.png">
-  <source media="(max-width: 1011px)" srcset="./assets/readme/ex-storm.light.narrow.7af464a45c.png">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/ex-storm.dark.33325c993e.png">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/ex-storm.light.85e39140bf.png">
-  <img alt="STORM · A CLI TOOL · MADE UP storm Deploy to every region at once. $ storm deploy --all ✓ 14 regions · 9.2s" src="./assets/readme/ex-storm.light.85e39140bf.png" width="100%">
-</picture>
-
-<picture>
-  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/ex-palette.dark.narrow.4d1142b03a.png">
-  <source media="(max-width: 1011px)" srcset="./assets/readme/ex-palette.light.narrow.0400b7f1b1.png">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/ex-palette.dark.b27c6ec118.png">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/ex-palette.light.52d8701cec.png">
-  <img alt="PALETTE · A DESIGN-TOKEN LIBRARY · MADE UP Colour tokens for every theme. Light, dark and everything between." src="./assets/readme/ex-palette.light.52d8701cec.png" width="100%">
-</picture>
-
-<picture>
-  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/ex-orbit.dark.narrow.0bed5b0ba3.png">
-  <source media="(max-width: 1011px)" srcset="./assets/readme/ex-orbit.light.narrow.7c5bbf76bc.png">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/ex-orbit.dark.55beb2a608.png">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/ex-orbit.light.ef18634fd5.png">
-  <img alt="ORBIT · A SPACE SIM · MADE UP orbit A pocket solar system." src="./assets/readme/ex-orbit.light.ef18634fd5.png" width="100%">
-</picture>
-
-<picture>
-  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/ex-tinygrid.dark.narrow.a82639f34f.png">
-  <source media="(max-width: 1011px)" srcset="./assets/readme/ex-tinygrid.light.narrow.071a804b8f.png">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/ex-tinygrid.dark.a02d0d772d.png">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/ex-tinygrid.light.751c72da62.png">
-  <img alt="TINYGRID · A 2D GAME ENGINE · MADE UP tinygrid A tiny engine for pixel games. PRESS START" src="./assets/readme/ex-tinygrid.light.751c72da62.png" width="100%">
 </picture>
 
 <div><a name="write-your-own"></a></div>

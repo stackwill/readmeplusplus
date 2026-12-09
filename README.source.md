@@ -288,82 +288,7 @@
 .end__logo span { color: var(--proof); letter-spacing: -.08em; }
 .end__meta { position: relative; z-index: 1; display: grid; justify-items: end; gap: 6px; padding-right: 4px; color: var(--muted); font: 500 14px/1.3 var(--font-text); text-align: right; }
 
-/* ---------- Example headers: four made-up projects, four different looks ---------- */
-.exlabel { display: block; margin-bottom: 14px; color: var(--muted); font: 500 12.5px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
-.exlabel b { color: var(--ink); font-weight: 600; }
-.ex { position: relative; height: 250px; }
-
-/* storm: a CLI tool. Monospace, a bolt and weather on the page itself. */
-.storm { --volt: #f5c400; }
-[data-theme="light"] .storm { --volt: #d4a100; }
-.storm .rain { position: absolute; inset: 0 0 0 34%; background: repeating-linear-gradient(104deg, transparent 0 13px, var(--line) 13px 14px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%, #000 80%, transparent); }
-.storm .bolt { position: absolute; right: 84px; top: 6px; height: 238px; filter: drop-shadow(0 0 18px color-mix(in oklab, var(--volt) 55%, transparent)); }
-.storm .copy { position: relative; z-index: 1; padding-top: 34px; }
-.storm h1 { margin: 0; color: var(--ink); font: 800 120px/.82 var(--font-mono); font-stretch: 125%; letter-spacing: -.07em; }
-.storm h1::after { content: ""; display: inline-block; width: .42em; height: .7em; margin-left: .06em; background: var(--volt); vertical-align: -.02em; }
-.storm p { margin: 20px 0 0; color: var(--ink); font: 500 21px/1.3 var(--font-text); }
-.storm .term { margin-top: 14px; color: var(--muted); font: 500 14px/1.6 var(--font-mono); }
-.storm .term b { color: var(--volt); font-weight: 600; } .storm .term i { color: var(--live); font-style: normal; }
-
-/* palette: a design-token library. The wordmark is a row of paint chips. */
-.palette { height: auto; display: flex; flex-direction: column; gap: 22px; padding: 4px 0 2px; }
-.chips7 { display: flex; gap: 9px; }
-.chips7 span { display: flex; flex-direction: column; justify-content: space-between; width: 103px; height: 138px; padding: 9px 10px 8px; border-radius: 9px; background: var(--c); color: var(--t, #1b1033); rotate: var(--r, 0deg); box-shadow: 0 14px 26px -16px rgba(0,0,0,.55), inset 0 0 0 1px rgba(0,0,0,.06); }
-.chips7 b { font: 900 96px/.78 var(--font-display); font-stretch: 75%; letter-spacing: -.03em; }
-.chips7 small { font: 600 10.5px/1 var(--font-mono); letter-spacing: .02em; opacity: .8; }
-.palette p { margin: 0; color: var(--ink); font: 500 21px/1.3 var(--font-text); }
-.palette p span { color: var(--muted); }
-
-/* orbit: a space sim. A night-sky banner with a ringed planet. */
-.orbit { overflow: hidden; border-radius: 16px; background: radial-gradient(120% 140% at 78% 30%, #24307a 0, #0b1640 45%, #050a1f 100%); }
-.orbit .sky { position: absolute; inset: 0; fill: #dfe6ff; }
-.orbit .planet { position: absolute; right: 26px; top: -6px; width: 380px; height: 262px; }
-.orbit .copy { position: absolute; left: 34px; bottom: 30px; }
-.orbit h1 { margin: 0; color: #f3f5ff; font: 900 112px/.84 var(--font-display); font-stretch: 125%; letter-spacing: -.055em; }
-.orbit h1 span { color: #ff8fc0; }
-.orbit p { margin: 14px 0 0; color: #b9c4f5; font: 500 20px/1.3 var(--font-text); }
-
-/* tinygrid: a 2D game engine. Pixel type, a sprite, a coin and a strip of ground. */
-.tinygrid .copy { position: relative; z-index: 1; padding-top: 30px; }
-.tinygrid h1 { margin: 0; color: #3fb950; font: 900 96px/.86 var(--font-display); font-stretch: 112%; letter-spacing: -.04em;
-  text-shadow: 4px 4px 0 #1a7f37, 8px 8px 0 #0f5323; }
-[data-theme="light"] .tinygrid h1 { color: #2da44e; }
-.tinygrid p { margin: 26px 0 0; color: var(--ink); font: 500 21px/1.3 var(--font-text); }
-.tinygrid .tag { display: inline-block; margin-top: 12px; padding: 3px 8px; border: 2px solid var(--ink); color: var(--ink); font: 700 12px/1 var(--font-mono); letter-spacing: .04em; box-shadow: 3px 3px 0 var(--ink); }
-.tinygrid .scene { position: absolute; right: 0; bottom: 0; width: 300px; height: 210px; }
-.tinygrid .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 32px;
-  background: linear-gradient(#3fb950 0 8px, #8a5a2b 8px), repeating-linear-gradient(90deg, transparent 0 15px, rgba(0,0,0,.18) 15px 16px); background-blend-mode: multiply; }
-.tinygrid .block { position: absolute; bottom: 32px; width: 32px; height: 32px; background: #e3a008; box-shadow: inset -4px -4px 0 #9a6700, inset 4px 4px 0 #ffd33d; }
-.tinygrid .sprite { position: absolute; left: 70px; bottom: 112px; width: 8px; height: 8px; }
-.tinygrid .coin { position: absolute; width: 6px; height: 6px; }
-
 @media (max-width: 500px) {
-  .ex { height: auto; }
-  .storm { padding-bottom: 6px; }
-  .storm .rain { inset: 0 0 0 30%; }
-  .storm .bolt { right: 4px; top: 2px; height: 96px; }
-  .storm .copy { padding-top: 8px; }
-  .storm h1 { font-size: 74px; }
-  .storm p { margin-top: 16px; font-size: 20px; }
-  .storm .term { font-size: 13.5px; }
-  .chips7 { gap: 4px; }
-  .chips7 span { width: 46px; height: 74px; padding: 5px 4px; border-radius: 6px; }
-  .chips7 b { font-size: 50px; }
-  .chips7 small { font-size: 7px; letter-spacing: 0; }
-  .palette p { font-size: 20px; }
-  .orbit { height: 300px; }
-  .orbit .planet { right: -70px; top: -20px; width: 300px; height: 206px; }
-  .orbit .copy { left: 20px; bottom: 22px; }
-  .orbit h1 { font-size: 80px; }
-  .orbit p { font-size: 18.5px; }
-  .tinygrid { padding-bottom: 190px; }
-  .tinygrid .copy { padding-top: 6px; }
-  .tinygrid h1 { font-size: 64px; text-shadow: 3px 3px 0 #1a7f37, 6px 6px 0 #0f5323; }
-  .tinygrid p { margin-top: 20px; font-size: 20px; }
-  .tinygrid .scene { left: 0; width: auto; height: 180px; }
-  .tinygrid .sprite { left: 40px; bottom: 82px; }
-  .exlabel { font-size: 14px; }
-  .tinygrid .tag { font-size: 14px; }
   .blocks .k code { font-size: 14px; }
   .rpp-hero { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 7px 0 2px; }
   .rpp-hero .rpp-hero__wordmark { font-size: 68px; }
@@ -447,7 +372,7 @@
 </div>
 
 <!-- rpp:live -->
-**[Install](#install-with-your-agent)** · [What it can do](#what-it-can-do) · [How it works](#how-it-works) · [Examples](#examples) · [Write your own](#write-your-own) · [Building blocks](#building-blocks) · [Limits](#limits) · [Credits](#credits)
+**[Install](#install-with-your-agent)** · [What it can do](#what-it-can-do) · [How it works](#how-it-works) · [Write your own](#write-your-own) · [Building blocks](#building-blocks) · [Limits](#limits) · [Credits](#credits)
 <!-- /rpp:live -->
 
 <!-- rpp:slice id="install" anchor="install-with-your-agent" -->
@@ -497,66 +422,6 @@ Rather do it by hand? See [Write your own](#write-your-own) and [INSTALL.md](INS
 <div class="legend"><span class="l-img">designed: an image</span><span class="l-md">copy or click: real Markdown</span></div>
 
 Under the hood, each designed part is drawn by headless Chromium at GitHub's exact column width, in every theme and screen size. GitHub then picks the right image for each visitor, with the full text kept as alt text.
-
-<!-- rpp:slice id="examples" anchor="examples" -->
-<h2 class="gh">Examples</h2>
-<p>Headers for four made-up projects. Same engine, each with its own look.</p>
-
-<!-- rpp:slice id="ex-storm" -->
-<span class="exlabel"><b>storm</b> · a CLI tool · made up</span>
-<div class="ex storm">
-<div class="rain"></div>
-<svg class="bolt" viewBox="0 0 110 238" aria-hidden="true"><path fill="var(--volt)" d="M62 0 10 132h40L24 238 104 96H64L96 0z"/></svg>
-<div class="copy"><h1>storm</h1><p>Deploy to every region at once.</p><div class="term"><b>$</b> storm deploy --all &nbsp; <i>✓</i> 14 regions · 9.2s</div></div>
-</div>
-
-<!-- rpp:slice id="ex-palette" -->
-<span class="exlabel"><b>palette</b> · a design-token library · made up</span>
-<div class="ex palette">
-<div class="chips7" aria-hidden="true">
-<span style="--c:#ff5d8f;--r:-2deg"><b>p</b><small>#FF5D8F</small></span>
-<span style="--c:#ffb547;--r:1.5deg"><b>a</b><small>#FFB547</small></span>
-<span style="--c:#ffe066;--r:-1deg"><b>l</b><small>#FFE066</small></span>
-<span style="--c:#5ad19a;--r:2deg"><b>e</b><small>#5AD19A</small></span>
-<span style="--c:#4cc9f0;--r:-1.5deg"><b>t</b><small>#4CC9F0</small></span>
-<span style="--c:#7b61ff;--t:#ffffff;--r:1deg"><b>t</b><small>#7B61FF</small></span>
-<span style="--c:#1b1033;--t:#ffffff;--r:-2deg"><b>e</b><small>#1B1033</small></span>
-</div>
-<p>Colour tokens for every theme. <span>Light, dark and everything between.</span></p>
-</div>
-
-<!-- rpp:slice id="ex-orbit" -->
-<span class="exlabel"><b>orbit</b> · a space sim · made up</span>
-<div class="ex orbit">
-<svg class="sky" viewBox="0 0 838 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="331" cy="77" r="1.3" opacity="0.35"/><circle cx="74" cy="48" r="1" opacity="0.35"/><circle cx="519" cy="109" r="0.8" opacity="0.35"/><circle cx="444" cy="214" r="0.8" opacity="0.5"/><circle cx="92" cy="217" r="0.8" opacity="0.35"/><circle cx="228" cy="31" r="1.8" opacity="0.9"/><circle cx="50" cy="113" r="0.8" opacity="0.5"/><circle cx="296" cy="214" r="1" opacity="0.35"/><circle cx="584" cy="157" r="1.8" opacity="0.5"/><circle cx="105" cy="96" r="1" opacity="0.35"/><circle cx="560" cy="32" r="1.8" opacity="0.35"/><circle cx="633" cy="105" r="1.3" opacity="0.9"/><circle cx="795" cy="160" r="1.3" opacity="0.9"/><circle cx="370" cy="153" r="1" opacity="0.5"/><circle cx="715" cy="124" r="0.8" opacity="0.7"/><circle cx="537" cy="253" r="1" opacity="0.9"/><circle cx="294" cy="37" r="0.8" opacity="0.9"/><circle cx="168" cy="175" r="1" opacity="0.9"/><circle cx="431" cy="20" r="0.8" opacity="0.7"/><circle cx="348" cy="179" r="1.8" opacity="0.9"/><circle cx="593" cy="233" r="0.8" opacity="0.35"/><circle cx="276" cy="242" r="0.8" opacity="0.35"/><circle cx="748" cy="158" r="1.8" opacity="0.9"/><circle cx="291" cy="197" r="1" opacity="0.35"/><circle cx="472" cy="181" r="1" opacity="0.35"/><circle cx="505" cy="30" r="1" opacity="0.7"/><circle cx="132" cy="126" r="1.3" opacity="0.9"/><circle cx="508" cy="41" r="1" opacity="0.9"/><circle cx="411" cy="142" r="1" opacity="0.9"/><circle cx="563" cy="142" r="1.3" opacity="0.7"/><circle cx="699" cy="194" r="1" opacity="0.5"/><circle cx="84" cy="90" r="1" opacity="0.5"/><circle cx="674" cy="119" r="0.8" opacity="0.9"/><circle cx="603" cy="93" r="1" opacity="0.7"/><circle cx="4" cy="74" r="1.3" opacity="0.7"/><circle cx="624" cy="163" r="1" opacity="0.35"/><circle cx="467" cy="200" r="1.3" opacity="0.9"/><circle cx="403" cy="53" r="1.3" opacity="0.9"/><circle cx="63" cy="97" r="0.8" opacity="0.5"/><circle cx="451" cy="83" r="0.8" opacity="0.7"/><circle cx="615" cy="26" r="0.8" opacity="0.35"/><circle cx="580" cy="77" r="1.8" opacity="0.35"/><circle cx="372" cy="13" r="0.8" opacity="0.5"/><circle cx="628" cy="192" r="1" opacity="0.7"/><circle cx="355" cy="186" r="1.3" opacity="0.35"/><circle cx="118" cy="249" r="1.3" opacity="0.9"/><circle cx="495" cy="159" r="0.8" opacity="0.5"/><circle cx="104" cy="175" r="1" opacity="0.9"/><circle cx="708" cy="82" r="1.8" opacity="0.35"/><circle cx="210" cy="185" r="1" opacity="0.35"/><circle cx="776" cy="152" r="0.8" opacity="0.7"/><circle cx="530" cy="187" r="1" opacity="0.7"/><circle cx="790" cy="114" r="1.8" opacity="0.7"/><circle cx="651" cy="114" r="1.8" opacity="0.5"/><circle cx="825" cy="122" r="1.3" opacity="0.5"/><circle cx="204" cy="252" r="1" opacity="0.35"/><circle cx="28" cy="143" r="1.3" opacity="0.7"/><circle cx="198" cy="176" r="1.3" opacity="0.7"/><circle cx="373" cy="41" r="1" opacity="0.35"/><circle cx="232" cy="240" r="1" opacity="0.7"/><circle cx="209" cy="247" r="1.8" opacity="0.35"/><circle cx="490" cy="176" r="0.8" opacity="0.35"/><circle cx="397" cy="102" r="1.3" opacity="0.5"/><circle cx="444" cy="170" r="0.8" opacity="0.9"/><circle cx="474" cy="205" r="0.8" opacity="0.5"/><circle cx="174" cy="65" r="0.8" opacity="0.5"/><circle cx="604" cy="238" r="1" opacity="0.9"/><circle cx="673" cy="179" r="1" opacity="0.5"/><circle cx="21" cy="7" r="0.8" opacity="0.5"/><circle cx="444" cy="99" r="1" opacity="0.35"/></svg>
-<svg class="planet" viewBox="0 0 380 262" aria-hidden="true">
-<defs>
-<radialGradient id="pl" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#ffc2dc"/><stop offset=".45" stop-color="#ff6fae"/><stop offset="1" stop-color="#7a1f63"/></radialGradient>
-<clipPath id="back"><rect x="0" y="0" width="380" height="131"/></clipPath>
-<clipPath id="front"><rect x="0" y="131" width="380" height="131"/></clipPath>
-</defs>
-<g transform="rotate(-16 190 131)"><ellipse cx="190" cy="131" rx="168" ry="38" fill="none" stroke="#ffd1e8" stroke-opacity=".55" stroke-width="3" clip-path="url(#back)"/><ellipse cx="190" cy="131" rx="140" ry="30" fill="none" stroke="#8fa2ff" stroke-opacity=".45" stroke-width="2" clip-path="url(#back)"/></g>
-<circle cx="190" cy="131" r="78" fill="url(#pl)"/>
-<g transform="rotate(-16 190 131)"><ellipse cx="190" cy="131" rx="168" ry="38" fill="none" stroke="#ffd1e8" stroke-width="3" clip-path="url(#front)"/><ellipse cx="190" cy="131" rx="140" ry="30" fill="none" stroke="#8fa2ff" stroke-width="2" clip-path="url(#front)"/></g>
-<circle cx="338" cy="58" r="11" fill="#e6ebff"/><circle cx="334" cy="54" r="11" fill="#9fb0ff" opacity=".35"/>
-<circle cx="42" cy="214" r="6" fill="#7aa2ff"/>
-</svg>
-<div class="copy"><h1>orb<span>it</span></h1><p>A pocket solar system.</p></div>
-</div>
-
-<!-- rpp:slice id="ex-tinygrid" -->
-<span class="exlabel"><b>tinygrid</b> · a 2D game engine · made up</span>
-<div class="ex tinygrid">
-<div class="copy"><h1>tinygrid</h1><p>A tiny engine for pixel games.</p><span class="tag">PRESS START</span></div>
-<div class="scene" aria-hidden="true">
-<div class="block" style="right:72px"></div><div class="block" style="right:40px"></div><div class="block" style="right:40px;bottom:64px"></div>
-<div class="sprite" style="box-shadow:32px 0px 0 #0b2e13, 40px 0px 0 #0b2e13, 48px 0px 0 #0b2e13, 56px 0px 0 #0b2e13, 16px 8px 0 #0b2e13, 24px 8px 0 #0b2e13, 32px 8px 0 #3fb950, 40px 8px 0 #3fb950, 48px 8px 0 #3fb950, 56px 8px 0 #3fb950, 64px 8px 0 #0b2e13, 72px 8px 0 #0b2e13, 8px 16px 0 #0b2e13, 16px 16px 0 #3fb950, 24px 16px 0 #3fb950, 32px 16px 0 #aff5b4, 40px 16px 0 #aff5b4, 48px 16px 0 #3fb950, 56px 16px 0 #3fb950, 64px 16px 0 #3fb950, 72px 16px 0 #3fb950, 80px 16px 0 #0b2e13, 8px 24px 0 #0b2e13, 16px 24px 0 #3fb950, 24px 24px 0 #aff5b4, 32px 24px 0 #3fb950, 40px 24px 0 #3fb950, 48px 24px 0 #3fb950, 56px 24px 0 #3fb950, 64px 24px 0 #3fb950, 72px 24px 0 #3fb950, 80px 24px 0 #0b2e13, 0px 32px 0 #0b2e13, 8px 32px 0 #3fb950, 16px 32px 0 #3fb950, 24px 32px 0 #ffffff, 32px 32px 0 #0b2e13, 40px 32px 0 #3fb950, 48px 32px 0 #3fb950, 56px 32px 0 #ffffff, 64px 32px 0 #0b2e13, 72px 32px 0 #3fb950, 80px 32px 0 #3fb950, 88px 32px 0 #0b2e13, 0px 40px 0 #0b2e13, 8px 40px 0 #3fb950, 16px 40px 0 #3fb950, 24px 40px 0 #ffffff, 32px 40px 0 #0b2e13, 40px 40px 0 #3fb950, 48px 40px 0 #3fb950, 56px 40px 0 #ffffff, 64px 40px 0 #0b2e13, 72px 40px 0 #3fb950, 80px 40px 0 #3fb950, 88px 40px 0 #0b2e13, 0px 48px 0 #0b2e13, 8px 48px 0 #3fb950, 16px 48px 0 #ff8fb6, 24px 48px 0 #3fb950, 32px 48px 0 #3fb950, 40px 48px 0 #3fb950, 48px 48px 0 #3fb950, 56px 48px 0 #3fb950, 64px 48px 0 #3fb950, 72px 48px 0 #ff8fb6, 80px 48px 0 #3fb950, 88px 48px 0 #0b2e13, 0px 56px 0 #0b2e13, 8px 56px 0 #3fb950, 16px 56px 0 #3fb950, 24px 56px 0 #3fb950, 32px 56px 0 #3fb950, 40px 56px 0 #0b2e13, 48px 56px 0 #0b2e13, 56px 56px 0 #3fb950, 64px 56px 0 #3fb950, 72px 56px 0 #3fb950, 80px 56px 0 #3fb950, 88px 56px 0 #0b2e13, 8px 64px 0 #0b2e13, 16px 64px 0 #3fb950, 24px 64px 0 #3fb950, 32px 64px 0 #3fb950, 40px 64px 0 #3fb950, 48px 64px 0 #3fb950, 56px 64px 0 #3fb950, 64px 64px 0 #3fb950, 72px 64px 0 #3fb950, 80px 64px 0 #0b2e13, 16px 72px 0 #0b2e13, 24px 72px 0 #0b2e13, 32px 72px 0 #0b2e13, 40px 72px 0 #0b2e13, 48px 72px 0 #0b2e13, 56px 72px 0 #0b2e13, 64px 72px 0 #0b2e13, 72px 72px 0 #0b2e13"></div>
-<div class="coin" style="left:176px;bottom:150px;box-shadow:6px 0px 0 #ffd33d, 12px 0px 0 #ffd33d, 0px 6px 0 #ffd33d, 6px 6px 0 #e3a008, 12px 6px 0 #e3a008, 18px 6px 0 #ffd33d, 0px 12px 0 #ffd33d, 6px 12px 0 #e3a008, 12px 12px 0 #e3a008, 18px 12px 0 #ffd33d, 6px 18px 0 #ffd33d, 12px 18px 0 #ffd33d"></div>
-<div class="coin" style="left:212px;bottom:166px;box-shadow:6px 0px 0 #ffd33d, 12px 0px 0 #ffd33d, 0px 6px 0 #ffd33d, 6px 6px 0 #e3a008, 12px 6px 0 #e3a008, 18px 6px 0 #ffd33d, 0px 12px 0 #ffd33d, 6px 12px 0 #e3a008, 12px 12px 0 #e3a008, 18px 12px 0 #ffd33d, 6px 18px 0 #ffd33d, 12px 18px 0 #ffd33d"></div>
-<div class="coin" style="left:248px;bottom:150px;box-shadow:6px 0px 0 #ffd33d, 12px 0px 0 #ffd33d, 0px 6px 0 #ffd33d, 6px 6px 0 #e3a008, 12px 6px 0 #e3a008, 18px 6px 0 #ffd33d, 0px 12px 0 #ffd33d, 6px 12px 0 #e3a008, 12px 12px 0 #e3a008, 18px 12px 0 #ffd33d, 6px 18px 0 #ffd33d, 12px 18px 0 #ffd33d"></div>
-<div class="ground"></div>
-</div>
-</div>
 
 <!-- rpp:slice id="write" anchor="write-your-own" -->
 <h2 class="gh">Write your own</h2>
