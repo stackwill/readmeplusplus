@@ -350,7 +350,6 @@
   .rpp-demo__area { height: 136px; }
   .rpp-demo__title { font-size: 41px; }
   .rpp-demo__file { font-size: 14px; }
-}
   .slice .track { grid-template-columns: 1fr; }
   .track::before { left: 17px; right: auto; top: 18px; bottom: 40px; width: 3px; height: auto; background: linear-gradient(180deg, var(--w1), var(--w2), var(--w3), var(--w4)); }
   .slice .track li { min-height: 36px; padding: 4px 0 22px 54px; }
