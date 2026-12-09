@@ -1,31 +1,179 @@
 <!-- rpp:style -->
 <style>
 /* This README's own layouts. readme++ supplies blob, mark, chip, display, gh, label and note. */
-/* ---------- Hero: "readme" writes itself, then the ++ lands ---------- */
-/* The script is Parisienne (OFL), drawn stroke by stroke by Tegaki (MIT) into
-   assets/art/readme-script.svg. One 7.6769s loop (rpp:slice animate="7.6769s"): it writes, holds,
-   fades and starts again. The delay starts the clock on the finished word, so the still
-   image for reduced motion shows readme++ complete. */
-.hero { position: relative; display: grid; justify-items: center; padding: 26px 0 10px; text-align: center; }
-.hero h1.sr { position: absolute; margin: 0; opacity: 0; font-size: 16px; }
-.hello { display: flex; align-items: flex-end; margin-left: 40px; }
-.hello svg { display: block; width: 560px; height: auto; overflow: visible; }
-.hello [class^="tk-"], .hello .pp { animation-delay: -5.4s; }
-.hello .pp { margin: 0 0 22px -12px; color: var(--proof); font: 850 92px/1 var(--font-display); letter-spacing: -.08em; animation: land 7.6769s linear infinite; animation-delay: -5.4s; }
-/* Light pages get deeper ink: amber on white is too faint. */
-[data-theme="light"] .hello stop:nth-of-type(1) { stop-color: #d08a14; }
-[data-theme="light"] .hello stop:nth-of-type(2) { stop-color: #df6a45; }
-[data-theme="light"] .hello stop:nth-of-type(3) { stop-color: #d4541c; }
-/* Timed to the script: its last stroke ends at 58.3%, it fades from 87% to 90.9%. */
-@keyframes land {
-  0%, 58.6% { opacity: 0; transform: translateY(10px) scale(.6); }
-  61.6% { opacity: 1; transform: translateY(-3px) scale(1.06); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
-  64.2% { opacity: 1; transform: none; }
-  86.97% { opacity: 1; transform: none; }
-  90.88%, 100% { opacity: 0; transform: none; }
+/* ---------- Hero: a passing print rule turns Markdown into a designed slice ---------- */
+.rpp-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 394px;
+  align-items: center;
+  gap: 30px;
+  padding: 10px 0 6px;
 }
-.hero__sub { margin: 26px 0 0; color: var(--ink); font: 500 24px/1.35 var(--font-text); letter-spacing: -.012em; }
-.hero__sub mark { --c: var(--w1); }
+.rpp-hero .rpp-hero__wordmark {
+  margin: 0;
+  color: var(--ink);
+  font: 825 85px/.96 var(--font-display);
+  letter-spacing: -.052em;
+  white-space: nowrap;
+}
+.rpp-hero__wordmark span { margin-left: .075em; color: var(--proof); font-size: .84em; letter-spacing: -.065em; }
+.rpp-hero .rpp-hero__sub { margin: 20px 0 0; color: var(--ink); font: 500 24px/1.35 var(--font-text); letter-spacing: -.012em; }
+.rpp-hero__sub mark { --c: var(--w1); }
+
+.rpp-demo {
+  --paper: #20232a;
+  --paper-ink: #fff0e5;
+  --plate: #ff7a3d;
+  --plate-side: #ad421d;
+  --plate-shadow: #73311e;
+  --plate-top: #ffa177;
+  margin: 0;
+}
+[data-theme="light"] .rpp-demo {
+  --paper: #fff2e9;
+  --paper-ink: #30231e;
+  --plate: #e66a34;
+  --plate-side: #ab411a;
+  --plate-shadow: #6d2e1c;
+  --plate-top: #f49160;
+}
+.rpp-demo__file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font: 550 13px/1.2 var(--font-mono);
+}
+.rpp-demo__file::before {
+  width: 10px;
+  height: 12px;
+  background: currentColor;
+  clip-path: polygon(0 0, 63% 0, 100% 32%, 100% 100%, 0 100%, 0 0, 1px 1px, 1px calc(100% - 1px), calc(100% - 1px) calc(100% - 1px), calc(100% - 1px) 33%, 60% 1px, 1px 1px);
+  content: "";
+}
+.rpp-demo__page { border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+.rpp-demo__area { position: relative; overflow: hidden; height: 150px; background: var(--subtle); }
+.rpp-demo__raw {
+  display: grid;
+  align-content: center;
+  gap: 10px;
+  height: 100%;
+  padding: 0 18px;
+  color: var(--text);
+  font: 500 15px/1.45 var(--font-mono);
+}
+.rpp-demo__raw b { color: var(--proof); font-weight: 650; }
+.rpp-demo__reveal {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  animation: rpp-hero-clip 6s cubic-bezier(.48, .08, .22, 1) infinite;
+}
+.rpp-demo__print {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 18px;
+  color: var(--paper-ink);
+  background: var(--paper);
+  animation: rpp-hero-art 6s cubic-bezier(.48, .08, .22, 1) infinite;
+}
+.rpp-demo__title {
+  z-index: 1;
+  font: 850 44px/.95 var(--font-display);
+  letter-spacing: -.052em;
+}
+.rpp-demo__detail {
+  z-index: 1;
+  margin-top: 11px;
+  font: 550 16px/1.25 var(--font-text);
+}
+
+/* A small relief map, drawn with layered flat colour and hard edges. */
+.rpp-demo__relief {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 184px;
+  height: 100%;
+}
+.rpp-demo__relief i {
+  --outline: polygon(0 46%, 17% 24%, 39% 21%, 52% 4%, 74% 7%, 100% 27%, 98% 62%, 83% 80%, 61% 80%, 48% 96%, 23% 91%, 1% 72%);
+  position: absolute;
+  right: calc(13px + var(--level) * 10px);
+  bottom: calc(11px + var(--level) * 16px);
+  width: calc(158px - var(--level) * 21px);
+  height: calc(80px - var(--level) * 8px);
+  background: var(--plate-side);
+  clip-path: var(--outline);
+}
+.rpp-demo__relief i::before {
+  position: absolute;
+  inset: -6px 0 6px;
+  background: var(--plate);
+  clip-path: var(--outline);
+  content: "";
+}
+.rpp-demo__relief i:nth-child(odd)::before {
+  background: color-mix(in srgb, var(--plate) 83%, var(--plate-shadow));
+}
+.rpp-demo__relief i:last-child::before {
+  background: var(--plate-top);
+}
+.rpp-demo__relief i:last-child::after {
+  position: absolute;
+  top: 24%;
+  left: 55%;
+  width: 11px;
+  height: 11px;
+  background: #673019;
+  clip-path: polygon(43% 0, 57% 0, 57% 43%, 100% 43%, 100% 57%, 57% 57%,
+    57% 100%, 43% 100%, 43% 57%, 0 57%, 0 43%, 43% 43%);
+  content: "";
+}
+.rpp-demo__rule {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 2px;
+  background: var(--proof);
+  opacity: 0;
+  animation: rpp-hero-rule 6s linear infinite;
+}
+.rpp-demo__rule::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  content: "";
+}
+
+/* Start on the finished layout. Opposite translations keep the print still
+   while its clipping window moves. When the print comes back, the relief map
+   builds itself level by level, top level last. */
+@keyframes rpp-hero-clip {
+  0%, 18%, 78%, 100% { transform: translateX(0); }
+  31%, 51% { transform: translateX(-100%); }
+}
+@keyframes rpp-hero-art {
+  0%, 18%, 78%, 100% { transform: translateX(0); }
+  31%, 51% { transform: translateX(100%); }
+}
+@keyframes rpp-hero-rule {
+  0%, 17%, 32%, 50%, 79%, 100% { opacity: 0; }
+  19%, 29%, 52%, 76% { opacity: 1; }
+}
+.rpp-demo__relief i { animation: rpp-relief 6s cubic-bezier(.3, 0, .2, 1) infinite; animation-delay: calc((var(--level) - 4) * .12s); }
+@keyframes rpp-relief {
+  0%, 50% { transform: none; opacity: 1; }
+  52%, 64% { transform: translateY(calc(var(--level) * 16px + 18px)); opacity: 0; }
+  73% { transform: translateY(-5px); opacity: 1; }
+  78%, 100% { transform: none; opacity: 1; }
+}
 
 /* ---------- After the prompt: what your agent does ---------- */
 /* What your agent does: four stops on one colour track */
@@ -196,11 +344,13 @@
   .exlabel { font-size: 14px; }
   .tinygrid .tag { font-size: 14px; }
   .blocks .k code { font-size: 14px; }
-  .hero { padding: 18px 0 6px; }
-  .hello { margin-left: 22px; }
-  .hello svg { width: 296px; }
-  .hello .pp { margin: 0 0 12px -7px; font-size: 50px; }
-  .hero__sub { margin-top: 18px; font-size: 22px; }
+  .rpp-hero { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 7px 0 2px; }
+  .rpp-hero .rpp-hero__wordmark { font-size: 68px; }
+  .rpp-hero .rpp-hero__sub { margin-top: 14px; font-size: 22px; }
+  .rpp-demo__area { height: 136px; }
+  .rpp-demo__title { font-size: 41px; }
+  .rpp-demo__file { font-size: 14px; }
+}
   .slice .track { grid-template-columns: 1fr; }
   .track::before { left: 17px; right: auto; top: 18px; bottom: 40px; width: 3px; height: auto; background: linear-gradient(180deg, var(--w1), var(--w2), var(--w3), var(--w4)); }
   .slice .track li { min-height: 36px; padding: 4px 0 22px 54px; }
@@ -249,11 +399,31 @@
 </style>
 <!-- /rpp:style -->
 
-<!-- rpp:slice id="hero" animate="7.6769s" -->
-<div class="hero">
-<h1 class="sr">readme++</h1>
-<div class="hello" aria-hidden="true"><!-- rpp:include "assets/art/readme-script.svg" --><span class="pp">++</span></div>
-<p class="hero__sub">Custom GitHub README engine<br><mark>for your agent.</mark></p>
+<!-- rpp:slice id="hero" animate="6s" -->
+<div class="rpp-hero">
+<div class="rpp-hero__intro">
+<h1 class="rpp-hero__wordmark">readme<span>++</span></h1>
+<p class="rpp-hero__sub">Custom GitHub README engine<br><mark>for your agent.</mark></p>
+</div>
+<figure class="rpp-demo" aria-hidden="true">
+<div class="rpp-demo__file">Example README.md</div>
+<div class="rpp-demo__page">
+<div class="rpp-demo__area">
+<div class="rpp-demo__raw">
+<span><b>#</b> Contour</span>
+<span>A toolkit for 3D maps.</span>
+</div>
+<div class="rpp-demo__reveal">
+<div class="rpp-demo__print">
+<strong class="rpp-demo__title">Contour</strong>
+<span class="rpp-demo__detail">A toolkit for 3D maps.</span>
+<div class="rpp-demo__relief"><i style="--level:0"></i><i style="--level:1"></i><i style="--level:2"></i><i style="--level:3"></i><i style="--level:4"></i></div>
+</div>
+<div class="rpp-demo__rule"></div>
+</div>
+</div>
+</div>
+</figure>
 </div>
 
 <!-- rpp:live -->
@@ -451,7 +621,7 @@ Slices take any HTML, CSS and inline SVG. Each README brings its own layouts; th
 
 <!-- rpp:live -->
 
-Set in [Hubot Sans, Mona Sans](https://github.com/github/mona-sans) and [Monaspace](https://github.com/githubnext/monaspace), GitHub's own typefaces, under the SIL Open Font License. The handwritten wordmark is [Parisienne](https://fonts.google.com/specimen/Parisienne) (SIL Open Font License), drawn stroke by stroke with [Tegaki](https://github.com/KurtGokhan/tegaki). Built with [Bun](https://bun.sh), [Playwright](https://playwright.dev) and [markdown-it](https://github.com/markdown-it/markdown-it).
+Set in [Hubot Sans, Mona Sans](https://github.com/github/mona-sans) and [Monaspace](https://github.com/githubnext/monaspace), GitHub's own typefaces, under the SIL Open Font License. Built with [Bun](https://bun.sh), [Playwright](https://playwright.dev) and [markdown-it](https://github.com/markdown-it/markdown-it).
 <!-- /rpp:live -->
 
 <!-- rpp:slice id="end" -->
