@@ -75,8 +75,8 @@ function styles(theme: RenderTheme): string {
 
     /* A highlighter swash behind words, in wax. */
     mark { position: relative; z-index: 0; padding: 0 .08em; background: none; color: inherit; }
-    mark { color: #1f2328; }
-    mark::before { content: ""; position: absolute; z-index: -1; inset: .12em -.04em -.02em; border-radius: .25em .45em .35em .2em; background: var(--c, var(--w1)); rotate: -1deg; }
+    mark { display: inline-block; color: #1f2328; rotate: -1deg; }
+    mark::before { content: ""; position: absolute; z-index: -1; inset: .12em -.04em -.02em; border-radius: .25em .45em .35em .2em; background: var(--c, var(--w1)); }
     .ink { color: var(--c, var(--proof)); }
 
     /* ---------- Hero ---------- */
@@ -110,6 +110,10 @@ function styles(theme: RenderTheme): string {
     .slice h2.gh::before { content: ""; position: absolute; left: 0; bottom: -1px; width: 64px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--w2), var(--w1)); }
     .lede { color: var(--text); }
     .chip { display: inline-block; padding: 0 .42em; border-radius: 6px; background: var(--c); color: #1f2328; font-weight: 600; }
+    /* Brand chips: the product's own mark and colour. Black brands flip to white on GitHub dark. */
+    .chip--brand { display: inline-flex; align-items: center; gap: .32em; padding: .08em .5em .08em .4em; color: var(--f); vertical-align: .02em; }
+    .chip--brand svg { width: 1em; height: 1em; fill: currentColor; flex: none; }
+    .chip--ink { --c: var(--ink); --f: var(--ground); }
 
     /* ---------- After the prompt: what your agent does ---------- */
     .slice .steps4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
