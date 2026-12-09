@@ -17,21 +17,25 @@
   white-space: nowrap;
 }
 .rpp-hero__wordmark span { margin-left: .075em; color: var(--proof); font-size: .84em; letter-spacing: -.065em; }
-/* As the designed README sweeps back in, each + gives one quarter turn, the second
-   a beat after the first, with a glint of lighter orange. A plus turned 90 degrees is
+/* Each time the rule finishes a pass (to Markdown, and back to the design), each +
+   gives a quarter turn, the second a beat after the first, with a glint of lighter orange. A plus turned 90 degrees is
    the same plus, so the loop has no seam. */
 .rpp-hero__wordmark i { display: inline-block; font-style: normal; transform-origin: 55.9% 51.1%; /* the ink centre, measured: tight tracking shifts the glyph in its box */ animation: rpp-plus 6s infinite; }
 .rpp-hero__wordmark i + i { animation-name: rpp-plus-2; }
 @keyframes rpp-plus {
-  0%, 76% { transform: none; color: var(--proof); animation-timing-function: cubic-bezier(.5, 0, .2, 1.35); }
-  83% { transform: rotate(90deg); color: var(--plus-glint, #ffb08a); }
-  90%, 100% { transform: rotate(90deg); color: var(--proof); }
+  0%, 29% { transform: none; color: var(--proof); animation-timing-function: cubic-bezier(.5, 0, .2, 1.35); }
+  36% { transform: rotate(90deg); color: var(--plus-glint, #ffb08a); }
+  43%, 76% { transform: rotate(90deg); color: var(--proof); animation-timing-function: cubic-bezier(.5, 0, .2, 1.35); }
+  83% { transform: rotate(180deg); color: var(--plus-glint, #ffb08a); }
+  90%, 100% { transform: rotate(180deg); color: var(--proof); }
 }
 /* The second + is its own keyframes rather than a delay, so both reset on the same frame. */
 @keyframes rpp-plus-2 {
-  0%, 79% { transform: none; color: var(--proof); animation-timing-function: cubic-bezier(.5, 0, .2, 1.35); }
-  86% { transform: rotate(90deg); color: var(--plus-glint, #ffb08a); }
-  93%, 100% { transform: rotate(90deg); color: var(--proof); }
+  0%, 32% { transform: none; color: var(--proof); animation-timing-function: cubic-bezier(.5, 0, .2, 1.35); }
+  39% { transform: rotate(90deg); color: var(--plus-glint, #ffb08a); }
+  46%, 79% { transform: rotate(90deg); color: var(--proof); animation-timing-function: cubic-bezier(.5, 0, .2, 1.35); }
+  86% { transform: rotate(180deg); color: var(--plus-glint, #ffb08a); }
+  93%, 100% { transform: rotate(180deg); color: var(--proof); }
 }
 [data-theme="light"] .rpp-hero__wordmark i { --plus-glint: #f08a55; }
 .rpp-hero .rpp-hero__sub { margin: 20px 0 0; color: var(--ink); font: 500 24px/1.35 var(--font-text); letter-spacing: -.012em; }

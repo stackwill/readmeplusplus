@@ -5,11 +5,11 @@
   <source media="(max-width: 1011px) and (prefers-reduced-motion: reduce)" srcset="./assets/readme/hero.light.narrow.fe3167f544.png">
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme:dark)" srcset="./assets/readme/hero.dark.edd652183a.png">
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/readme/hero.light.04ebc6685e.png">
-  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/hero.dark.narrow.0099e0272a.gif">
-  <source media="(max-width: 1011px)" srcset="./assets/readme/hero.light.narrow.1e320c0260.gif">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/hero.dark.6e4ac0d939.gif">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/hero.light.9b743af7f0.gif">
-  <img alt="readme++ Custom GitHub README engine for your agent." src="./assets/readme/hero.light.9b743af7f0.gif" width="100%">
+  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/hero.dark.narrow.10c42443e4.gif">
+  <source media="(max-width: 1011px)" srcset="./assets/readme/hero.light.narrow.308413341d.gif">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/hero.dark.2afed81855.gif">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/hero.light.d8d785acc0.gif">
+  <img alt="readme++ Custom GitHub README engine for your agent." src="./assets/readme/hero.light.d8d785acc0.gif" width="100%">
 </picture>
 
 **[Install](#install-with-your-agent)** · [What it can do](#what-it-can-do) · [How it works](#how-it-works) · [Examples](#examples) · [Write your own](#write-your-own) · [Building blocks](#building-blocks) · [Limits](#limits) · [Credits](#credits)
