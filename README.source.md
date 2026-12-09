@@ -1,12 +1,12 @@
 <!-- rpp:style -->
 <style>
-/* This README's own layouts. readme++ supplies wax, mark, chip, display, gh, label and note. */
+/* This README's own layouts. readme++ supplies blob, mark, chip, display, gh, label and note. */
 /* ---------- Hero ---------- */
 .hero { position: relative; height: 300px; }
 .hero__text { position: relative; z-index: 2; padding-top: 58px; }
 .hero__sub { margin: 22px 0 0; color: var(--ink); font: 500 24px/1.3 var(--font-text); letter-spacing: -.012em; }
 .hero__sub mark { --c: var(--w1); }
-.hero .wax { left: 52%; top: 14px; right: 18px; bottom: 16px; }
+.hero .blob { left: 52%; top: 14px; right: 18px; bottom: 16px; }
 .card { position: absolute; z-index: 2; right: 38px; top: 64px; width: 232px; padding: 16px 16px 14px; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in oklab, var(--ground) 86%, transparent); backdrop-filter: blur(6px); rotate: 3deg; box-shadow: 0 18px 40px -18px rgba(0,0,0,.45); }
 .card__title { color: var(--ink); font: 850 30px/1 var(--font-display); font-stretch: 112%; letter-spacing: -.04em; }
 .card__title span { color: var(--proof); }
@@ -18,7 +18,7 @@
 
 
 /* ---------- After the prompt: what your agent does ---------- */
-/* What your agent does: four stops on one wax track */
+/* What your agent does: four stops on one colour track */
 .slice .track { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; list-style: none; counter-reset: s; }
 .track::before { content: ""; position: absolute; left: 18px; right: 22%; top: 17px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--w1), var(--w2), var(--w3), var(--w4)); }
 .slice .track li { position: relative; margin: 0; padding: 52px 18px 0 0; counter-increment: s; }
@@ -79,7 +79,7 @@
 .doc b.s { color: var(--proof); } .doc b.l { color: var(--live); }
 .doc__tab { position: absolute; top: -10px; left: 10px; padding: 1px 6px; border-radius: 4px; background: var(--subtle); color: var(--muted); font: 600 10px/1.4 var(--font-mono); }
 .engine { position: relative; display: grid; place-items: center; width: 170px; height: 170px; }
-.engine .wax { inset: -8px; }
+.engine .blob { inset: -8px; }
 .engine b { position: relative; z-index: 2; color: #1f2328; font: 900 64px/1 var(--font-display); font-stretch: 125%; letter-spacing: -.08em; }
 .legend { display: flex; justify-content: center; gap: 28px; margin: 22px 0 28px; color: var(--text); font: 500 14px/1.3 var(--font-text); }
 .legend span::before { content: ""; display: inline-block; width: 14px; height: 10px; margin-right: 8px; border-radius: 3px; background: var(--c); vertical-align: 0; }
@@ -94,9 +94,9 @@
 .blocks .v { color: var(--text); font: 400 15px/1.4 var(--font-text); }
 .blocks .p { position: relative; overflow: hidden; justify-content: center; background: var(--subtle); }
 .blocks .p .display { font-size: 40px; }
-.blocks .p .wax { inset: 0; }
+.blocks .p .blob { inset: 0; }
 
-/* ---------- Limits: GitHub's list, wax bullets ---------- */
+/* ---------- Limits: GitHub's list, colour bullets ---------- */
 .slice ul.dots { padding-left: 0; list-style: none; }
 .slice ul.dots li { position: relative; padding-left: 26px; }
 .slice ul.dots li::before { content: ""; position: absolute; left: 4px; top: .42em; width: 11px; height: 11px; border-radius: 50%; background: var(--c, var(--w1)); }
@@ -104,7 +104,7 @@
 
 /* ---------- End ---------- */
 .end { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 150px; }
-.end .wax { left: auto; right: 18px; top: 16px; bottom: 16px; width: 300px; --wax-o: .85; }
+.end .blob { left: auto; right: 18px; top: 16px; bottom: 16px; width: 300px; --blob-o: .85; }
 .end__logo { position: relative; z-index: 1; margin: 0 0 0 -.04em; color: var(--ink); font: 850 64px/.9 var(--font-display); letter-spacing: -.055em; white-space: nowrap; }
 .end__logo span { color: var(--proof); letter-spacing: -.08em; }
 .end__meta { position: relative; z-index: 1; display: grid; justify-items: end; gap: 6px; padding-right: 4px; color: var(--muted); font: 500 14px/1.3 var(--font-text); text-align: right; }
@@ -186,7 +186,7 @@
   .hero { height: auto; padding-bottom: 236px; }
   .hero__text { padding-top: 26px; }
   .hero__sub { margin-top: 16px; font-size: 22px; }
-  .hero .wax { left: 0; top: auto; bottom: 0; height: 230px; }
+  .hero .blob { left: 0; top: auto; bottom: 0; height: 230px; }
   .card { top: auto; bottom: 30px; right: 50%; translate: 50% 0; width: 214px; }
   .slice .track { grid-template-columns: 1fr; }
   .track::before { left: 17px; right: auto; top: 18px; bottom: 40px; width: 3px; height: auto; background: linear-gradient(180deg, var(--w1), var(--w2), var(--w3), var(--w4)); }
@@ -214,7 +214,7 @@
   .doc { width: 124px; height: auto; padding: 12px 10px; }
   .doc b { font-size: 11px; line-height: 1.55; }
   .node__art { justify-items: center; }
-  .engine .wax { inset: 4px; }
+  .engine .blob { inset: 4px; }
   .doc i.img { height: 28px; }
   .engine { width: 128px; height: 128px; }
   .engine b { font-size: 50px; }
@@ -228,8 +228,8 @@
   .blocks .p .display { font-size: 30px; }
   .end { display: block; min-height: 0; }
   .end { padding-bottom: 104px; }
-  .end .wax { left: auto; right: 8px; top: auto; bottom: 6px; width: 170px; height: 68px; }
-  .sp-side .pic .wax i { width: 64% !important; }
+  .end .blob { left: auto; right: 8px; top: auto; bottom: 6px; width: 170px; height: 68px; }
+  .sp-side .pic .blob i { width: 64% !important; }
   .end__logo { font-size: 15vw; }
   .end__meta { justify-items: start; margin-top: 18px; padding: 0; color: var(--muted); text-align: left; font-size: 16px; }
 }
@@ -238,7 +238,7 @@
 
 <!-- rpp:slice id="hero" -->
 <div class="hero">
-<div class="wax"><i class="w2" style="--x:30%;--y:44%;--r:180px"></i><i class="w1" style="--x:60%;--y:28%;--r:136px"></i><i class="w3" style="--x:80%;--y:70%;--r:128px"></i><i class="w4" style="--x:42%;--y:78%;--r:100px"></i><i class="w1" style="--x:86%;--y:26%;--r:60px"></i></div>
+<div class="blob"><i class="w2" style="--x:30%;--y:44%;--r:180px"></i><i class="w1" style="--x:60%;--y:28%;--r:136px"></i><i class="w3" style="--x:80%;--y:70%;--r:128px"></i><i class="w4" style="--x:42%;--y:78%;--r:100px"></i><i class="w1" style="--x:86%;--y:26%;--r:60px"></i></div>
 <div class="hero__text">
 <h1 class="display">readme<span class="pp">++</span></h1>
 <p class="hero__sub">Custom GitHub README engine<br><mark>for your agent.</mark></p>
@@ -278,9 +278,9 @@ Rather do it by hand? See [Write your own](#write-your-own) and [INSTALL.md](INS
 <h2 class="gh">What your README can do</h2>
 <div class="can">
 <figure class="sp-colour"><div class="stage"><p>Small, fast<br>and <span class="ink">yours</span>.</p></div><figcaption>Colour any word</figcaption></figure>
-<figure class="sp-behind"><div class="wax"><i class="w2" style="--x:36%;--y:34%;--r:112px"></i><i class="w1" style="--x:64%;--y:30%;--r:96px"></i><i class="w4" style="--x:54%;--y:56%;--r:72px"></i></div><div class="stage"><h3>Art behind<br>your text</h3></div><figcaption>Images behind text</figcaption></figure>
+<figure class="sp-behind"><div class="blob"><i class="w2" style="--x:36%;--y:34%;--r:112px"></i><i class="w1" style="--x:64%;--y:30%;--r:96px"></i><i class="w4" style="--x:54%;--y:56%;--r:72px"></i></div><div class="stage"><h3>Art behind<br>your text</h3></div><figcaption>Images behind text</figcaption></figure>
 <figure class="sp-type"><div class="stage"><span class="big">Aa<span>+</span></span></div><span class="note">any font</span><figcaption>Real typography</figcaption></figure>
-<figure class="sp-side"><div class="stage"><div class="pic"><div class="wax"><i class="w3" style="--x:40%;--y:50%;--r:60px"></i><i class="w1" style="--x:70%;--y:40%;--r:44px"></i></div></div><div class="lines"><i></i><i></i><i></i><i></i></div></div><figcaption>Side-by-side layout</figcaption></figure>
+<figure class="sp-side"><div class="stage"><div class="pic"><div class="blob"><i class="w3" style="--x:40%;--y:50%;--r:60px"></i><i class="w1" style="--x:70%;--y:40%;--r:44px"></i></div></div><div class="lines"><i></i><i></i><i></i><i></i></div></div><figcaption>Side-by-side layout</figcaption></figure>
 <figure class="sp-theme"><div class="half half--l"><b>Aa<em>+</em></b></div><div class="half half--d"><b>Aa<em>+</em></b></div><figcaption>Light and dark</figcaption></figure>
 <figure class="sp-phone"><div class="stage"><div class="dev dev--desk"><i class="hot"></i><i></i><i></i></div><div class="dev dev--phone"><i class="hot"></i><i></i><i></i></div></div><figcaption>Redrawn for phones</figcaption></figure>
 </div>
@@ -290,7 +290,7 @@ Rather do it by hand? See [Write your own](#write-your-own) and [INSTALL.md](INS
 <div class="flow">
 <div class="node"><div class="node__art"><div class="doc"><span class="doc__tab">source</span><b class="s">&lt;!-- slice --&gt;</b><b>&lt;h1&gt;my tool…</b><b class="l">&lt;!-- live --&gt;</b><b>```bash</b><b>bun add…</b><b class="s">&lt;!-- slice --&gt;</b><b>&lt;div class…</b></div></div><div class="node__name">README.source.md</div><p>You, or your agent, write one source file.</p></div>
 <div class="arrow">→</div>
-<div class="node"><div class="node__art"><div class="engine"><div class="wax"><i class="w2" style="--x:42%;--y:46%;--r:100px"></i><i class="w1" style="--x:62%;--y:40%;--r:84px"></i><i class="w3" style="--x:54%;--y:68%;--r:70px"></i></div><b>++</b></div></div><div class="node__name node__name--brand">readme<span>++</span></div><p>Draws the designed parts as images, in light, dark, desktop and phone.</p></div>
+<div class="node"><div class="node__art"><div class="engine"><div class="blob"><i class="w2" style="--x:42%;--y:46%;--r:100px"></i><i class="w1" style="--x:62%;--y:40%;--r:84px"></i><i class="w3" style="--x:54%;--y:68%;--r:70px"></i></div><b>++</b></div></div><div class="node__name node__name--brand">readme<span>++</span></div><p>Draws the designed parts as images, in light, dark, desktop and phone.</p></div>
 <div class="arrow">→</div>
 <div class="node"><div class="node__art"><div class="doc"><span class="doc__tab">GitHub</span><i class="img"></i><i class="md"></i><i class="md short"></i><i class="img"></i><i></i></div></div><div class="node__name">README.md</div><p>GitHub shows the images, and real Markdown wherever people copy or click.</p></div>
 </div>
@@ -408,10 +408,10 @@ Slices take any HTML, CSS and inline SVG. Each README brings its own layouts; th
 
 <div class="blocks">
 <div class="k"><code>display</code></div><div class="v">A big title in Hubot Sans; <code>pp</code> colours part of it</div><div class="p"><span class="display">ab<span class="pp">++</span></span></div>
-<div class="k"><code>wax</code></div><div class="v">Soft blobs that merge, for colour behind anything</div><div class="p"><div class="wax"><i class="w2" style="--x:38%;--y:52%;--r:64px"></i><i class="w1" style="--x:58%;--y:44%;--r:52px"></i><i class="w4" style="--x:72%;--y:62%;--r:40px"></i></div></div>
+<div class="k"><code>blob</code></div><div class="v">Soft shapes that merge, for colour behind anything</div><div class="p"><div class="blob"><i class="w2" style="--x:38%;--y:52%;--r:64px"></i><i class="w1" style="--x:58%;--y:44%;--r:52px"></i><i class="w4" style="--x:72%;--y:62%;--r:40px"></i></div></div>
 <div class="k"><code>mark</code></div><div class="v">A highlighter swash behind words</div><div class="p"><span style="font-size:20px;font-weight:600">a <mark>swash</mark></span></div>
 <div class="k"><code>chip</code></div><div class="v">An inline tag; set <code>--c</code> for its colour</div><div class="p"><span class="chip" style="--c:var(--w3)">chip</span></div>
-<div class="k"><code>gh</code></div><div class="v">GitHub's own <code>h2</code>, with a wax rule</div><div class="p"><h2 class="gh" style="margin:0;font-size:20px;width:150px">Heading</h2></div>
+<div class="k"><code>gh</code></div><div class="v">GitHub's own <code>h2</code>, with a colour rule</div><div class="p"><h2 class="gh" style="margin:0;font-size:20px;width:150px">Heading</h2></div>
 <div class="k"><code>rpp:style</code></div><div class="v">Your own CSS, shared by every slice</div><div class="p"><code style="font-size:12px">&lt;!-- rpp:style --&gt;</code></div>
 </div>
 
@@ -436,5 +436,5 @@ Set in [Hubot Sans, Mona Sans](https://github.com/github/mona-sans) and [Monaspa
 <!-- rpp:slice id="end" -->
 <div class="end">
 <p class="end__logo">readme<span>++</span></p>
-<div class="wax"><i class="w1" style="--x:30%;--y:50%;--r:120px"></i><i class="w2" style="--x:56%;--y:40%;--r:100px"></i><i class="w3" style="--x:70%;--y:64%;--r:90px"></i><i class="w4" style="--x:86%;--y:32%;--r:58px"></i></div>
+<div class="blob"><i class="w1" style="--x:30%;--y:50%;--r:120px"></i><i class="w2" style="--x:56%;--y:40%;--r:100px"></i><i class="w3" style="--x:70%;--y:64%;--r:90px"></i><i class="w4" style="--x:86%;--y:32%;--r:58px"></i></div>
 </div>

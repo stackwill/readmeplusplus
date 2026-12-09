@@ -52,10 +52,10 @@ Built-in classes you can use inside slices (see `~/.readmeplusplus/src/lib/rende
 | Built in | What it is |
 | --- | --- |
 | `display` + `pp` | Big display title in Hubot Sans; `<span class="pp">` colours part of it |
-| `wax` | Soft blobs that merge, for colour behind anything: `<div class="wax"><i class="w1" style="--x:40%;--y:50%;--r:120px"></i>…</div>` (`w1` to `w4` are wax colours, `w5` the accent) |
+| `blob` | Soft shapes that merge, for colour behind anything: `<div class="blob"><i class="w1" style="--x:40%;--y:50%;--r:120px"></i>…</div>` (`w1` to `w4` are blob colours, `w5` the accent) |
 | `mark` | A highlighter swash behind words |
 | `chip`, `chip--brand` | Inline tag (set `--c`); a brand chip takes an inline SVG logo, `--c` and text colour `--f` |
-| `h2.gh` | GitHub's own `h2`, with a wax rule. Plain Markdown in a slice matches GitHub's README text |
+| `h2.gh` | GitHub's own `h2`, with a colour rule. Plain Markdown in a slice matches GitHub's README text |
 | `label`, `note` | Small mono label; handwritten-style margin note |
 
 Everything else is yours to design, so each README gets its own look. Put CSS shared by every slice in one block, anywhere in the source:

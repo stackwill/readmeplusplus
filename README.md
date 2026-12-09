@@ -144,11 +144,11 @@ Commit `README.source.md`, `README.md` and `assets/readme/` together.
 
 <div><a name="building-blocks"></a></div>
 <picture>
-  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/blocks.dark.narrow.bef6215b49.png">
-  <source media="(max-width: 1011px)" srcset="./assets/readme/blocks.light.narrow.ad8fdb71bd.png">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/blocks.dark.fe2254bdb7.png">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/blocks.light.551bda521c.png">
-  <img alt="Building blocks Slices take any HTML, CSS and inline SVG. Each README brings its own layouts; these come built in: display A big title in Hubot Sans; pp colours part of it ab++ wax Soft blobs that merge, for colour behind anything mark A highlighter swash behind words a swash chip An inline tag; set --c for its colour chip gh GitHub's own h2 , with a wax rule Heading rpp:style Your own CSS, shared by every slice &lt;!-- rpp:style --&gt;" src="./assets/readme/blocks.light.551bda521c.png" width="100%">
+  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/blocks.dark.narrow.25254b500d.png">
+  <source media="(max-width: 1011px)" srcset="./assets/readme/blocks.light.narrow.4d6e85bdd3.png">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/blocks.dark.d207debe3d.png">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/blocks.light.4fc52e974e.png">
+  <img alt="Building blocks Slices take any HTML, CSS and inline SVG. Each README brings its own layouts; these come built in: display A big title in Hubot Sans; pp colours part of it ab++ blob Soft shapes that merge, for colour behind anything mark A highlighter swash behind words a swash chip An inline tag; set --c for its colour chip gh GitHub's own h2 , with a colour rule Heading rpp:style Your own CSS, shared by every slice &lt;!-- rpp:style --&gt;" src="./assets/readme/blocks.light.4fc52e974e.png" width="100%">
 </picture>
 
 <div><a name="limits"></a></div>

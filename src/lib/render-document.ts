@@ -32,7 +32,7 @@ function styles(theme: RenderTheme): string {
       --proof: ${p.proof}; --proof-soft: ${p.proofSoft}; --live: ${p.live}; --live-soft: ${p.liveSoft};
       --link: ${p.link}; --code: ${p.code}; --rule: ${p.rule};
       --font-text: ${SANS}; --font-display: ${DISPLAY}; --font-mono: ${MONO}; --font-note: ${NOTE};
-      --w1: ${p.wax[0]}; --w2: ${p.wax[1]}; --w3: ${p.wax[2]}; --w4: ${p.wax[3]};
+      --w1: ${p.blob[0]}; --w2: ${p.blob[1]}; --w3: ${p.blob[2]}; --w4: ${p.blob[3]};
       --mark: 14px;
     }
     * { box-sizing: border-box; }
@@ -68,13 +68,13 @@ function styles(theme: RenderTheme): string {
     p { margin: 0 0 16px; }
     a { color: var(--link); }
 
-    /* ---------- Wax: soft lava-lamp blobs that merge, for colour behind anything ---------- */
-    .wax { position: absolute; inset: 0; z-index: 0; filter: url(#rpp-goo); pointer-events: none; opacity: var(--wax-o, .92); }
-    .wax i { position: absolute; left: var(--x); top: var(--y); width: var(--r); aspect-ratio: 1; border-radius: 50%; translate: -50% -50%;
+    /* ---------- Blob: soft lava-lamp shapes that merge, for colour behind anything ---------- */
+    .blob { position: absolute; inset: 0; z-index: 0; filter: url(#rpp-goo); pointer-events: none; opacity: var(--blob-o, .92); }
+    .blob i { position: absolute; left: var(--x); top: var(--y); width: var(--r); aspect-ratio: 1; border-radius: 50%; translate: -50% -50%;
       background: radial-gradient(circle at 36% 30%, color-mix(in oklab, var(--c) 62%, white) 0, var(--c) 46%, color-mix(in oklab, var(--c) 84%, #5a3a2a) 100%); }
     .w1 { --c: var(--w1); } .w2 { --c: var(--w2); } .w3 { --c: var(--w3); } .w4 { --c: var(--w4); } .w5 { --c: var(--proof); }
 
-    /* A highlighter swash behind words, in wax. */
+    /* A highlighter swash behind words, in a blob colour. */
     mark { position: relative; z-index: 0; padding: 0 .08em; background: none; color: inherit; }
     mark { display: inline-block; color: #1f2328; rotate: -1deg; }
     mark::before { content: ""; position: absolute; z-index: -1; inset: .12em -.04em -.02em; border-radius: .25em .45em .35em .2em; background: var(--c, var(--w1)); }
@@ -83,7 +83,7 @@ function styles(theme: RenderTheme): string {
     /* ---------- Display title: a big wordmark; .pp colours part of it ---------- */
     .display { position: relative; z-index: 1; margin: 0 0 0 -.05em; color: var(--ink); font: 850 104px/.9 ${DISPLAY}; letter-spacing: -.055em; white-space: nowrap; }
     .display .pp { margin-left: .02em; color: var(--proof); letter-spacing: -.08em; }
-    /* ---------- GitHub's own heading, with a wax rule ---------- */
+    /* ---------- GitHub's own heading, with a colour rule ---------- */
     .slice h2.gh { position: relative; border-bottom: 0; }
     .slice h2.gh::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, var(--w2), var(--w1) 18%, var(--w3) 34%, var(--rule) 52%); }
     .slice h2.gh::before { content: ""; position: absolute; left: 0; bottom: -1px; width: 64px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--w2), var(--w1)); }
