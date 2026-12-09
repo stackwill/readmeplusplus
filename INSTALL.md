@@ -1,5 +1,8 @@
 # Installing readme++ (for coding agents)
 
+**First, before anything else, say exactly this to the user: `Beginning, sir!`** It tells them
+you loaded these instructions (the current version, from `main`).
+
 You are an AI coding agent. The user wants this repository's README redesigned with readme++:
 nearly all of it drawn as designed image slices in GitHub's own text style, with real Markdown
 only for code people copy and links people click. The result should look like the project's own custom GitHub README.
