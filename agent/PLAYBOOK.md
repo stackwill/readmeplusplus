@@ -118,6 +118,40 @@ Use them for everything that isn't an accent.
 Radon, handwritten feel). The wordmark is where type has character; body text stays
 `--font-text` at GitHub sizes.
 
+## The craft moves
+
+These are what make readme++'s own README look the way it does. They work for any project;
+the motif and colours change, the moves don't. Use all of them.
+
+1. **One idea, from one place.** Pick the motif and let it decide everything else: the
+   colours come from it, the art draws it, the flourish echoes it. readme++'s own came from a
+   lava lamp: soft merging shapes in four warm colours, and one loud orange for the "++".
+2. **A small colour system with roles.** Three or four soft supporting colours and one loud
+   accent. The accent goes on one or two things only (part of the wordmark, the key word).
+   The supporting colours do the quiet work everywhere else.
+3. **Carry the colours through every section.** The same colours come back in the heading
+   rules, step numbers, bullets, highlights, icons and diagram boxes. This is what makes a
+   README feel designed all the way down without any section being loud.
+4. **Contrast in type.** The wordmark is huge, heavy and tightly spaced (weight 800 to 900,
+   letter-spacing around -0.05em); everything else is GitHub's own calm body text. Big against
+   small is what gives the hero its punch; two medium sizes give it none.
+5. **Layer things.** Text sits over colour; art sits behind and beside text; shapes overlap.
+   Flat side-by-side boxes look like a form. Give exactly one object a slight tilt (2 to 4
+   degrees) and a soft shadow, and the hero comes alive.
+6. **Stylised, not fake.** An object in the art (a card, a page, a phone) is drawn as a
+   shape with bars for text, like an illustration, never as a realistic fake app with made-up
+   text. Real content (commands, logos, screenshots) is always real.
+7. **Real details.** Real logos in brand colours (Simple Icons has SVGs), real commands, real
+   file names. One true detail beats any amount of decoration.
+8. **Rhythm and space.** A slice, then the code or links for it, then the next slice.
+   Generous space above each heading. One big moment (the hero), then steady sections, then a
+   small sign-off at the end that echoes the hero.
+9. **Design the phone too.** Stack text over art, enlarge the small text, and give every
+   positioned element its own phone position. A squished desktop layout always shows.
+10. **Judge it like a stranger, several times.** The first version is never the good one.
+    readme++'s README took four critic passes; most of the quality came from fixing the top
+    three problems each time.
+
 ## Step 3. Plan the sections
 
 Map every part of the old README to a section, and decide slice or live for each. Write it

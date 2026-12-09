@@ -13,6 +13,68 @@ Two rules that save most bugs:
 
 ## Heroes
 
+### Layered hero (readme++'s own pattern)
+
+A heavy wordmark with one highlighted phrase under it, and on the right a cluster: soft
+colour shapes with one tilted, stylised object on top. Swap the object for something from the
+project's world (a page, a key, a parcel, a ticket) and the colours for its palette.
+
+```html
+<div class="lay">
+<div class="lay__text"><h1>[[name]]<span>.</span></h1><p>[[what it does]]<br><mark>[[for whom, or the twist]]</mark></p></div>
+<div class="lay__art" aria-hidden="true">
+<div class="blob"><i class="w2" style="--x:34%;--y:46%;--r:170px"></i><i class="w1" style="--x:64%;--y:28%;--r:130px"></i><i class="w3" style="--x:80%;--y:72%;--r:120px"></i><i class="w4" style="--x:44%;--y:80%;--r:96px"></i></div>
+<div class="lay__card"><b>[[name]]</b><i></i><i></i><i></i></div>
+</div>
+</div>
+```
+
+```css
+.lay { position: relative; height: 300px; }
+.lay__text { position: relative; z-index: 2; padding-top: 56px; }
+.lay h1 { margin: 0 0 0 -.05em; color: var(--ink); font: 850 100px/.9 var(--font-display); letter-spacing: -.055em; white-space: nowrap; }
+.lay h1 span { color: var(--a); }
+.lay p { margin: 22px 0 0; color: var(--ink); font: 500 23px/1.3 var(--font-text); }
+.lay p mark { --c: var(--b); }
+.lay__art { position: absolute; z-index: 1; left: 52%; right: 16px; top: 12px; bottom: 14px; }
+.lay__card { position: absolute; right: 26px; top: 52px; width: 210px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in oklab, var(--ground) 86%, transparent); backdrop-filter: blur(6px); rotate: 3deg; box-shadow: 0 18px 40px -18px rgba(0,0,0,.45); }
+.lay__card b { display: block; color: var(--ink); font: 850 26px/1 var(--font-display); letter-spacing: -.04em; }
+.lay__card i { display: block; height: 7px; margin-top: 10px; border-radius: 4px; background: var(--line); }
+.lay__card i:nth-of-type(2) { width: 70%; } .lay__card i:nth-of-type(3) { width: 84%; }
+@media (max-width: 500px) {
+  .lay { height: auto; padding-bottom: 230px; }
+  .lay__text { padding-top: 20px; }
+  .lay h1 { font-size: 17vw; }
+  .lay p { font-size: 22px; }
+  .lay__art { left: 0; right: 0; top: auto; bottom: 0; height: 220px; }
+  .lay__card { right: 50%; translate: 50% 0; top: 40px; }
+}
+```
+
+### Carry the colours through
+
+Set these once in your style block and every section picks up the project's colours: the
+heading rules, numbered steps and bullets.
+
+```css
+.slice h2.gh::before { background: linear-gradient(90deg, var(--a), var(--b)); }
+.slice h2.gh::after { background: linear-gradient(90deg, var(--a), var(--b) 20%, var(--rule) 50%); }
+.slice ol.num { padding: 0; list-style: none; counter-reset: n; }
+.slice ol.num li { position: relative; padding-left: 40px; counter-increment: n; }
+.slice ol.num li + li { margin-top: 10px; }
+.slice ol.num li::before { content: counter(n); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--k, var(--a)); color: #1f2328; font: 700 14px/1 var(--font-text); }
+.slice ol.num li:nth-child(2) { --k: var(--b); } .slice ol.num li:nth-child(3) { --k: var(--c); }
+.slice ul.dots { padding-left: 0; list-style: none; }
+.slice ul.dots li { position: relative; padding-left: 26px; }
+.slice ul.dots li::before { content: ""; position: absolute; left: 4px; top: .42em; width: 11px; height: 11px; border-radius: 50%; background: var(--k, var(--a)); }
+.slice ul.dots li:nth-child(2) { --k: var(--b); } .slice ul.dots li:nth-child(3) { --k: var(--c); }
+```
+
+```html
+<ol class="num"><li>[[first step]]</li><li>[[second step]]</li><li>[[third step]]</li></ol>
+<ul class="dots"><li>[[point]]</li><li>[[point]]</li><li>[[point]]</li></ul>
+```
+
 ### Wordmark and art (the starter's hero)
 
 See `agent/starter.source.md`. The text sits left, the art right; on phones the art moves
