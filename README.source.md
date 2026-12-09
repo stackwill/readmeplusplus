@@ -1,47 +1,31 @@
 <!-- rpp:style -->
 <style>
 /* This README's own layouts. readme++ supplies blob, mark, chip, display, gh, label and note. */
-/* ---------- Hero ---------- */
-.hero { position: relative; height: 300px; }
-.hero__text { position: relative; z-index: 2; padding-top: 58px; }
-.hero__sub { margin: 22px 0 0; color: var(--ink); font: 500 24px/1.3 var(--font-text); letter-spacing: -.012em; }
-.hero__sub mark { --c: var(--w1); }
-.hero .blob { left: 52%; top: 14px; right: 18px; bottom: 16px; }
-.card { position: absolute; z-index: 2; right: 38px; top: 64px; width: 232px; padding: 16px 16px 14px; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in oklab, var(--ground) 86%, transparent); backdrop-filter: blur(6px); rotate: 3deg; box-shadow: 0 18px 40px -18px rgba(0,0,0,.45); }
-.card__title { color: var(--ink); font: 850 30px/1 var(--font-display); font-stretch: 112%; letter-spacing: -.04em; }
-.card__title span { color: var(--proof); }
-.card__bar { height: 7px; margin-top: 9px; border-radius: 4px; background: var(--line); }
-.card__bar--a { width: 86%; margin-top: 14px; } .card__bar--b { width: 64%; } .card__bar--c { width: 74%; }
-.card__code { margin-top: 12px; padding: 7px 9px; border-radius: 6px; background: var(--subtle); color: var(--muted); font: 500 10.5px/1.2 var(--font-mono); }
-.card__code b { color: var(--live); font-weight: 600; }
-
-/* The hero is a lava lamp: one 4 s loop, exported as a GIF (rpp:slice animate="4s").
-   Every animation repeats exactly in 4 s, so the loop has no seam. Drops travel where the
-   card doesn't cover them; the text never moves. */
-.lava i { animation: drift 4s ease-in-out infinite; }
-.lava .b-a { --mx: 14px; --my: -12px; --ms: 1.07; }
-.lava .b-b { --mx: -16px; --my: 10px; --ms: .94; animation-delay: -1s; }
-.lava .b-c { --mx: -12px; --my: -14px; --ms: 1.06; animation-delay: -2.5s; }
-.lava .b-d { --mx: 16px; --my: -8px; --ms: 1.08; animation-delay: -1.75s; }
-.lava .b-e { animation: orbit 4s linear infinite; }
-.lava .drop { animation: rise 4s cubic-bezier(.45, 0, .35, 1) infinite; }
-.lava .drop--a { --dx: 6px; --dy: -150px; }
-.lava .drop--b { --dx: 64px; --dy: -70px; animation-delay: -2s; }
-.lava .drop--c { --dx: -10px; --dy: -120px; animation-delay: -1.3s; }
-@keyframes drift { 0%, 100% { transform: none; } 50% { transform: translate(var(--mx), var(--my)) scale(var(--ms)); } }
-@keyframes orbit { from { transform: rotate(0turn) translateX(12px) rotate(0turn); } to { transform: rotate(1turn) translateX(12px) rotate(-1turn); } }
-/* A drop swells out of a mass, stretches as it rises, and sinks into the next one. */
-@keyframes rise {
-  0% { transform: translate(0, 0) scale(0); }
-  16% { transform: translate(0, -10px) scale(.95, 1.05); }
-  48% { transform: translate(calc(var(--dx) * .5), calc(var(--dy) * .5)) scale(.82, 1.18); }
-  78% { transform: translate(var(--dx), var(--dy)) scale(.9); }
-  94%, 100% { transform: translate(var(--dx), var(--dy)) scale(0); }
+/* ---------- Hero: "readme" writes itself, then the ++ lands ---------- */
+/* The script is Parisienne (OFL), drawn stroke by stroke by Tegaki (MIT) into
+   assets/art/readme-script.svg. One 7.6769s loop (rpp:slice animate="7.6769s"): it writes, holds,
+   fades and starts again. The delay starts the clock on the finished word, so the still
+   image for reduced motion shows readme++ complete. */
+.hero { position: relative; display: grid; justify-items: center; padding: 26px 0 10px; text-align: center; }
+.hero h1.sr { position: absolute; margin: 0; opacity: 0; font-size: 16px; }
+.hello { display: flex; align-items: flex-end; margin-left: 40px; }
+.hello svg { display: block; width: 560px; height: auto; overflow: visible; }
+.hello [class^="tk-"], .hello .pp { animation-delay: -5.4s; }
+.hello .pp { margin: 0 0 22px -12px; color: var(--proof); font: 850 92px/1 var(--font-display); letter-spacing: -.08em; animation: land 7.6769s linear infinite; animation-delay: -5.4s; }
+/* Light pages get deeper ink: amber on white is too faint. */
+[data-theme="light"] .hello stop:nth-of-type(1) { stop-color: #d08a14; }
+[data-theme="light"] .hello stop:nth-of-type(2) { stop-color: #df6a45; }
+[data-theme="light"] .hello stop:nth-of-type(3) { stop-color: #d4541c; }
+/* Timed to the script: its last stroke ends at 58.3%, it fades from 87% to 90.9%. */
+@keyframes land {
+  0%, 58.6% { opacity: 0; transform: translateY(10px) scale(.6); }
+  61.6% { opacity: 1; transform: translateY(-3px) scale(1.06); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+  64.2% { opacity: 1; transform: none; }
+  86.97% { opacity: 1; transform: none; }
+  90.88%, 100% { opacity: 0; transform: none; }
 }
-.card { animation: float 4s ease-in-out infinite; }
-@keyframes float { 0%, 100% { transform: none; } 50% { transform: translateY(-6px) rotate(-.9deg); } }
-
-
+.hero__sub { margin: 26px 0 0; color: var(--ink); font: 500 24px/1.35 var(--font-text); letter-spacing: -.012em; }
+.hero__sub mark { --c: var(--w1); }
 
 /* ---------- After the prompt: what your agent does ---------- */
 /* What your agent does: four stops on one colour track */
@@ -212,14 +196,11 @@
   .exlabel { font-size: 14px; }
   .tinygrid .tag { font-size: 14px; }
   .blocks .k code { font-size: 14px; }
-  .hero { height: auto; padding-bottom: 236px; }
-  .hero__text { padding-top: 26px; }
-  .hero__sub { margin-top: 16px; font-size: 22px; }
-  .hero .blob { left: 0; top: auto; bottom: 0; height: 230px; }
-  .card { top: auto; bottom: 30px; right: 50%; translate: 50% 0; width: 214px; }
-  .lava .drop--a { --dy: -120px; }
-  .lava .drop--b { --dx: 60px; --dy: -60px; }
-  .lava .drop--c { --dy: -100px; }
+  .hero { padding: 18px 0 6px; }
+  .hello { margin-left: 22px; }
+  .hello svg { width: 296px; }
+  .hello .pp { margin: 0 0 12px -7px; font-size: 50px; }
+  .hero__sub { margin-top: 18px; font-size: 22px; }
   .slice .track { grid-template-columns: 1fr; }
   .track::before { left: 17px; right: auto; top: 18px; bottom: 40px; width: 3px; height: auto; background: linear-gradient(180deg, var(--w1), var(--w2), var(--w3), var(--w4)); }
   .slice .track li { min-height: 36px; padding: 4px 0 22px 54px; }
@@ -268,13 +249,11 @@
 </style>
 <!-- /rpp:style -->
 
-<!-- rpp:slice id="hero" animate="4s" -->
+<!-- rpp:slice id="hero" animate="7.6769s" -->
 <div class="hero">
-<div class="blob lava" aria-hidden="true"><i class="w4 drop drop--a" style="--x:24%;--y:96%;--r:74px"></i><i class="w1 drop drop--b" style="--x:30%;--y:30%;--r:58px"></i><i class="w3 drop drop--c" style="--x:66%;--y:96%;--r:64px"></i><i class="w2 b-a" style="--x:30%;--y:46%;--r:176px"></i><i class="w1 b-b" style="--x:60%;--y:26%;--r:136px"></i><i class="w3 b-c" style="--x:80%;--y:72%;--r:126px"></i><i class="w4 b-d" style="--x:40%;--y:84%;--r:104px"></i><i class="w1 b-e" style="--x:88%;--y:22%;--r:58px"></i></div>
-<div class="hero__text">
-<h1 class="display">readme<span class="pp">++</span></h1>
+<h1 class="sr">readme++</h1>
+<div class="hello" aria-hidden="true"><!-- rpp:include "assets/art/readme-script.svg" --><span class="pp">++</span></div>
 <p class="hero__sub">Custom GitHub README engine<br><mark>for your agent.</mark></p>
-</div>
 </div>
 
 <!-- rpp:live -->
@@ -472,7 +451,7 @@ Slices take any HTML, CSS and inline SVG. Each README brings its own layouts; th
 
 <!-- rpp:live -->
 
-Set in [Hubot Sans, Mona Sans](https://github.com/github/mona-sans) and [Monaspace](https://github.com/githubnext/monaspace), GitHub's own typefaces, under the SIL Open Font License. Built with [Bun](https://bun.sh), [Playwright](https://playwright.dev) and [markdown-it](https://github.com/markdown-it/markdown-it).
+Set in [Hubot Sans, Mona Sans](https://github.com/github/mona-sans) and [Monaspace](https://github.com/githubnext/monaspace), GitHub's own typefaces, under the SIL Open Font License. The handwritten wordmark is [Parisienne](https://fonts.google.com/specimen/Parisienne) (SIL Open Font License), drawn stroke by stroke with [Tegaki](https://github.com/KurtGokhan/tegaki). Built with [Bun](https://bun.sh), [Playwright](https://playwright.dev) and [markdown-it](https://github.com/markdown-it/markdown-it).
 <!-- /rpp:live -->
 
 <!-- rpp:slice id="end" -->

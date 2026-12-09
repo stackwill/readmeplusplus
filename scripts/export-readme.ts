@@ -24,7 +24,24 @@ const wrapperPath = resolve(exportRoot, "README.md");
 
 const ASSET_EXTENSIONS = new Set([".apng", ".avif", ".gif", ".jpeg", ".jpg", ".png", ".svg", ".webp", ".woff2"]);
 
-const source = await Bun.file(sourcePath).text();
+/**
+ * `<!-- rpp:include "art/hello.svg" -->` inside a slice is replaced by that file's text, read
+ * next to README.source.md. It keeps big artwork (an inline SVG, say) out of the source file.
+ */
+async function resolveIncludes(text: string): Promise<string> {
+  const pattern = /<!--\s*rpp:include\s+"([^"]+)"\s*-->/g;
+  let out = text;
+  for (const match of text.matchAll(pattern)) {
+    const target = resolve(sourceDir, match[1]);
+    if (relative(sourceDir, target).startsWith("..")) throw new Error(`rpp:include "${match[1]}" points outside the README's folder.`);
+    const file = Bun.file(target);
+    if (!(await file.exists())) throw new Error(`rpp:include "${match[1]}": no such file next to ${sourcePath}.`);
+    out = out.replace(match[0], (await file.text()).replace(/^<\?xml[^>]*>\s*/, ""));
+  }
+  return out;
+}
+
+const source = await resolveIncludes(await Bun.file(sourcePath).text());
 const segments = splitSource(source);
 const sharedCss = extractStyles(source);
 const slices = segments.filter((segment): segment is Extract<Segment, { kind: "slice" }> => segment.kind === "slice");

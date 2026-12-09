@@ -223,6 +223,19 @@ Rules that keep it classy:
 @keyframes float { 0%, 100% { transform: none; } 50% { transform: translateY(-6px) rotate(-.9deg); } }
 ```
 
+**Handwriting** (readme++'s own hero): [Tegaki](https://github.com/KurtGokhan/tegaki) (MIT) writes
+any text in a script font as a self-drawing SVG with CSS animations, which the exporter can
+step through. Generate it, save it next to the source, include it, and set the slice's
+`animate` to the loop length Tegaki prints in the SVG (`animation: tk-a0 7.6769s`):
+
+```bash
+bunx tegaki@1.1.0 "name" --font parisienne --mode loop --size 190 --speed 1.6 --loop-hold 2.2 \
+  --plugins '["taper", ["globalGradient", {"colors": ["#f3c56c", "#ff7a3d"]}]]' -o art/name.svg
+```
+
+Give every `[class^="tk-"]` a negative `animation-delay` that lands on the finished word, so
+frame 0 (the still image) shows it complete.
+
 Animate `transform` and `opacity` only. Elements that already use `translate` or `rotate`
 (like blob `<i>`s) keep them: `transform` adds on top.
 

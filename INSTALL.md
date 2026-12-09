@@ -90,6 +90,8 @@ The source is Markdown plus HTML in two kinds of block, plus one shared style bl
 - `animate="4s"` on a slice marker (`<!-- rpp:slice id="hero" animate="4s" -->`) turns its
   CSS animations into a looping GIF; people who turn motion off get the still first frame. It
   needs `ffmpeg`. Use it on one slice at most: see RECIPES.md, "Motion".
+- `<!-- rpp:include "art/logo.svg" -->` inside a slice pastes that file in at render time,
+  so big inline SVG artwork can live in its own file.
 
 **Built in** (everything else is yours to design, so each README gets its own look):
 
