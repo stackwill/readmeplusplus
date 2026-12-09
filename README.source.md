@@ -21,7 +21,6 @@
 Give this repo a readme++
 README. Follow INSTALL.md in
 stackwill/readmeplusplus
-on GitHub.
 ```
 <!-- /rpp:live -->
 
@@ -70,12 +69,12 @@ Rather do it by hand? See [Write your own](#write-your-own) and [INSTALL.md](INS
 </div>
 <div class="legend"><span class="l-img">designed: an image</span><span class="l-md">copy or click: real Markdown</span></div>
 
-In detail: the compiler cuts `README.source.md` at every live block and copies those blocks into `README.md` untouched. Everything else becomes a **slice**, drawn by headless Chromium at 838 px (GitHub's README column) and again at 380 px for phones, in light and dark, on GitHub's own page colours so there is no visible edge. Each slice becomes one `<picture>` whose media queries pick the right image, with the slice's full text as its `alt`. File names carry a content hash, so GitHub never shows a stale image.
+Under the hood, each designed part is drawn by headless Chromium at GitHub's exact column width, in every theme and screen size. GitHub then picks the right image for each visitor, with the full text kept as alt text.
 
 <!-- rpp:slice id="write" anchor="write-your-own" -->
 <h2 class="gh">Write your own</h2>
 
-You need Bun 1.1 or newer and git. Mark the parts people copy or click as **live**; everything else is designed in HTML and CSS:
+<p><span class="chip" style="--c:var(--w1)">1</span> Mark the parts people copy or click as <strong>live</strong>. Design everything else in HTML and CSS:</p>
 
 <!-- rpp:live -->
 ````md
@@ -88,7 +87,12 @@ bun add mytool
 ```
 <!-- /rpp:live -->
 ````
+<!-- /rpp:live -->
 
+<!-- rpp:slice id="write-2" -->
+<p><span class="chip" style="--c:var(--w2)">2</span> Install once (you need Bun 1.1+ and git), then render from your repo root:</p>
+
+<!-- rpp:live -->
 ```bash
 # install once
 git clone https://github.com/stackwill/readmeplusplus ~/.readmeplusplus
@@ -139,6 +143,5 @@ Set in [Hubot Sans, Mona Sans](https://github.com/github/mona-sans) and [Monaspa
 <!-- rpp:slice id="end" -->
 <div class="end">
 <p class="end__logo">readme<span>++</span></p>
-<div class="wax"><i class="w1" style="--x:30%;--y:50%;--r:120px"></i><i class="w2" style="--x:56%;--y:40%;--r:100px"></i><i class="w3" style="--x:76%;--y:62%;--r:90px"></i><i class="w4" style="--x:82%;--y:40%;--r:56px"></i></div>
-<div class="end__meta"><span>{{rpp.slices}} slices · {{rpp.lives}} live blocks</span><span>made with readme++</span></div>
+<div class="wax"><i class="w1" style="--x:30%;--y:50%;--r:120px"></i><i class="w2" style="--x:56%;--y:40%;--r:100px"></i><i class="w3" style="--x:70%;--y:64%;--r:90px"></i><i class="w4" style="--x:86%;--y:32%;--r:58px"></i></div>
 </div>

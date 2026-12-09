@@ -23,7 +23,6 @@
 Give this repo a readme++
 README. Follow INSTALL.md in
 stackwill/readmeplusplus
-on GitHub.
 ```
 
 <picture>
@@ -38,8 +37,8 @@ Rather do it by hand? See [Write your own](#write-your-own) and [INSTALL.md](INS
 
 <div><a name="what-it-can-do"></a></div>
 <picture>
-  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/can.dark.narrow.e8a8faf51a.png">
-  <source media="(max-width: 1011px)" srcset="./assets/readme/can.light.narrow.aa691a8412.png">
+  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/can.dark.narrow.e343c3302e.png">
+  <source media="(max-width: 1011px)" srcset="./assets/readme/can.light.narrow.b5fef5f161.png">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/can.dark.29876f5fcc.png">
   <source media="(prefers-color-scheme: light)" srcset="./assets/readme/can.light.531aac3a3a.png">
   <img alt="What your README can do Small, fast and yours. Colour any word Art behind your text Images behind text Aa+ any font Real typography Side-by-side layout Aa+ Aa+ Light and dark Redrawn for phones" src="./assets/readme/can.light.531aac3a3a.png" width="100%">
@@ -47,8 +46,8 @@ Rather do it by hand? See [Write your own](#write-your-own) and [INSTALL.md](INS
 
 <div><a name="examples"></a></div>
 <picture>
-  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/examples.dark.narrow.3e7b3fb419.png">
-  <source media="(max-width: 1011px)" srcset="./assets/readme/examples.light.narrow.e34f20ce90.png">
+  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/examples.dark.narrow.864333c310.png">
+  <source media="(max-width: 1011px)" srcset="./assets/readme/examples.light.narrow.fc4c6095f7.png">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/examples.dark.bb455f1e31.png">
   <source media="(prefers-color-scheme: light)" srcset="./assets/readme/examples.light.0e4963f9ff.png">
   <img alt="Examples Four headers for made-up projects, each one a single slice of HTML and CSS. storm $ storm deploy --region all ✓ 14 regions in 9.2s example · CLI tool Monaspace Neon palette Colour tokens for every theme. example · design system orbit example · space sim Hubot Sans 125 tinygrid example · game Monaspace Radon" src="./assets/readme/examples.light.0e4963f9ff.png" width="100%">
@@ -56,20 +55,20 @@ Rather do it by hand? See [Write your own](#write-your-own) and [INSTALL.md](INS
 
 <div><a name="how-it-works"></a></div>
 <picture>
-  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/how.dark.narrow.20af0ecbe7.png">
-  <source media="(max-width: 1011px)" srcset="./assets/readme/how.light.narrow.8edd3cca34.png">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/how.dark.293c2e72d1.png">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/how.light.8d2ca61565.png">
-  <img alt="How it works source &lt;!-- slice --&gt; &lt;h1&gt;my tool… &lt;!-- live --&gt; ```bash bun add… &lt;!-- slice --&gt; &lt;div class… README.source.md You, or your agent, write one source file. → ++ readme++ Draws the designed parts as images, in light, dark, desktop and phone. → GitHub README.md GitHub shows the images, and real Markdown wherever people copy or click. designed: an image copy or click: real Markdown In detail: the compiler cuts README.source.md at every live block and copies those blocks into README.md untouched. Everything else becomes a slice, drawn by headless Chromium at 838 px (GitHub’s README column) and again at 380 px for phones, in light and dark, on GitHub’s own page colours so there is no visible edge. Each slice becomes one &lt;picture&gt; whose media queries pick the right image, with the slice’s full text as its alt. File names carry a content hash, so GitHub never shows a stale image." src="./assets/readme/how.light.8d2ca61565.png" width="100%">
+  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/how.dark.narrow.73e3321c7c.png">
+  <source media="(max-width: 1011px)" srcset="./assets/readme/how.light.narrow.e0abc8411e.png">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/how.dark.ae620e06c1.png">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/how.light.2d3dfe6c8f.png">
+  <img alt="How it works source &lt;!-- slice --&gt; &lt;h1&gt;my tool… &lt;!-- live --&gt; ```bash bun add… &lt;!-- slice --&gt; &lt;div class… README.source.md You, or your agent, write one source file. → ++ readme++ Draws the designed parts as images, in light, dark, desktop and phone. → GitHub README.md GitHub shows the images, and real Markdown wherever people copy or click. designed: an image copy or click: real Markdown Under the hood, each designed part is drawn by headless Chromium at GitHub’s exact column width, in every theme and screen size. GitHub then picks the right image for each visitor, with the full text kept as alt text." src="./assets/readme/how.light.2d3dfe6c8f.png" width="100%">
 </picture>
 
 <div><a name="write-your-own"></a></div>
 <picture>
-  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/write.dark.narrow.95d33ba0dd.png">
-  <source media="(max-width: 1011px)" srcset="./assets/readme/write.light.narrow.85c43c24ea.png">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/write.dark.6e5e285e2b.png">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/write.light.c07718ecfb.png">
-  <img alt="Write your own You need Bun 1.1 or newer and git. Mark the parts people copy or click as live; everything else is designed in HTML and CSS:" src="./assets/readme/write.light.c07718ecfb.png" width="100%">
+  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/write.dark.narrow.1aa52dbc4c.png">
+  <source media="(max-width: 1011px)" srcset="./assets/readme/write.light.narrow.6294357c67.png">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/write.dark.71cba9b944.png">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/write.light.e3c068083a.png">
+  <img alt="Write your own 1 Mark the parts people copy or click as live. Design everything else in HTML and CSS:" src="./assets/readme/write.light.e3c068083a.png" width="100%">
 </picture>
 
 ````md
@@ -82,6 +81,14 @@ bun add mytool
 ```
 <!-- /rpp:live -->
 ````
+
+<picture>
+  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/write-2.dark.narrow.d45f8145e6.png">
+  <source media="(max-width: 1011px)" srcset="./assets/readme/write-2.light.narrow.353123c6c6.png">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/write-2.dark.7858e41b69.png">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/write-2.light.a8dbd69715.png">
+  <img alt="2 Install once (you need Bun 1.1+ and git), then render from your repo root:" src="./assets/readme/write-2.light.a8dbd69715.png" width="100%">
+</picture>
 
 ```bash
 # install once
@@ -127,9 +134,9 @@ Commit `README.source.md`, `README.md` and `assets/readme/` together.
 Set in [Hubot Sans, Mona Sans](https://github.com/github/mona-sans) and [Monaspace](https://github.com/githubnext/monaspace), GitHub's own typefaces, under the SIL Open Font License. Built with [Bun](https://bun.sh), [Playwright](https://playwright.dev) and [markdown-it](https://github.com/markdown-it/markdown-it).
 
 <picture>
-  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/end.dark.narrow.3b8e0f4018.png">
-  <source media="(max-width: 1011px)" srcset="./assets/readme/end.light.narrow.d296c96cdc.png">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/end.dark.4e0f9d4b6b.png">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/end.light.c882a8f727.png">
-  <img alt="readme++ 11 slices · 5 live blocks made with readme++" src="./assets/readme/end.light.c882a8f727.png" width="100%">
+  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/end.dark.narrow.4efeefa409.png">
+  <source media="(max-width: 1011px)" srcset="./assets/readme/end.light.narrow.238a459475.png">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/end.dark.21118b8c98.png">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/end.light.34ccebb1b5.png">
+  <img alt="readme++" src="./assets/readme/end.light.34ccebb1b5.png" width="100%">
 </picture>
