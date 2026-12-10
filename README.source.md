@@ -1,47 +1,61 @@
 <!-- rpp:style -->
 <style>
 /* This README's own layouts. readme++ supplies blob, mark, chip, display, gh, label and note. */
-/* ---------- Hero: a passing print rule turns Markdown into a designed slice ---------- */
-.rpp-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  align-items: center;
-  text-align: center;
-  gap: 30px;
-  padding: 36px 0 30px;
-}
+/* ---------- Hero ---------- */
+.rpp-hero { padding: 8px 0 0 6px; }
 .rpp-hero .rpp-hero__wordmark {
-  margin: 0;
+  margin: 0 0 23px -.035em;
   color: var(--ink);
-  font: 825 85px/.96 var(--font-display);
+  font: 825 150px/.96 var(--font-display);
   letter-spacing: -.052em;
   white-space: nowrap;
 }
 .rpp-hero__wordmark span { margin-left: .075em; color: var(--proof); font-size: .84em; letter-spacing: -.065em; }
-/* Each time the rule finishes a pass (to Markdown, and back to the design), each +
-   gives a quarter turn, the second a beat after the first, with a glint of lighter orange. A plus turned 90 degrees is
-   the same plus, so the loop has no seam. */
-.rpp-hero__wordmark i { display: inline-block; font-style: normal; transform-origin: 55.9% 51.1%; /* the ink centre, measured: tight tracking shifts the glyph in its box */ animation: rpp-plus 6s infinite; }
+/* The pluses turn a quarter turn and back, with the second following a beat later. */
+/* Interpolate the angle in CSS so the export clock seeks the rotation and glint together. */
+@property --rpp-plus-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.rpp-hero__wordmark i {
+  display: inline-block;
+  font-style: normal;
+  /* Tight tracking shifts the ink centre inside the glyph box. */
+  transform-origin: 55.9% 51.1%;
+  transform: rotate(var(--rpp-plus-angle));
+  animation: rpp-plus 6s infinite;
+}
 .rpp-hero__wordmark i + i { animation-name: rpp-plus-2; }
 @keyframes rpp-plus {
-  0%, 29% { transform: none; color: var(--proof); animation-timing-function: cubic-bezier(.5, 0, .2, 1.35); }
-  36% { transform: rotate(90deg); color: var(--plus-glint, #ffb08a); }
-  43%, 76% { transform: rotate(90deg); color: var(--proof); animation-timing-function: cubic-bezier(.5, 0, .2, 1.35); }
-  83% { transform: rotate(180deg); color: var(--plus-glint, #ffb08a); }
-  90%, 100% { transform: rotate(180deg); color: var(--proof); }
+  0%, 29% { --rpp-plus-angle: 0deg; color: var(--proof); animation-timing-function: cubic-bezier(.5, 0, .2, 1.35); }
+  36% { --rpp-plus-angle: 90deg; color: var(--plus-glint, #ffb08a); }
+  43%, 76% { --rpp-plus-angle: 90deg; color: var(--proof); animation-timing-function: cubic-bezier(.5, 0, .2, 1.35); }
+  83% { --rpp-plus-angle: 0deg; color: var(--plus-glint, #ffb08a); }
+  90%, 100% { --rpp-plus-angle: 0deg; color: var(--proof); }
 }
 /* The second + is its own keyframes rather than a delay, so both reset on the same frame. */
 @keyframes rpp-plus-2 {
-  0%, 32% { transform: none; color: var(--proof); animation-timing-function: cubic-bezier(.5, 0, .2, 1.35); }
-  39% { transform: rotate(90deg); color: var(--plus-glint, #ffb08a); }
-  46%, 79% { transform: rotate(90deg); color: var(--proof); animation-timing-function: cubic-bezier(.5, 0, .2, 1.35); }
-  86% { transform: rotate(180deg); color: var(--plus-glint, #ffb08a); }
-  93%, 100% { transform: rotate(180deg); color: var(--proof); }
+  0%, 32% { --rpp-plus-angle: 0deg; color: var(--proof); animation-timing-function: cubic-bezier(.5, 0, .2, 1.35); }
+  39% { --rpp-plus-angle: 90deg; color: var(--plus-glint, #ffb08a); }
+  46%, 79% { --rpp-plus-angle: 90deg; color: var(--proof); animation-timing-function: cubic-bezier(.5, 0, .2, 1.35); }
+  86% { --rpp-plus-angle: 0deg; color: var(--plus-glint, #ffb08a); }
+  93%, 100% { --rpp-plus-angle: 0deg; color: var(--proof); }
 }
 [data-theme="light"] .rpp-hero__wordmark i { --plus-glint: #f08a55; }
-.rpp-hero .rpp-hero__sub { margin: 20px 0 0; color: var(--ink); font: 500 24px/1.35 var(--font-text); letter-spacing: -.012em; }
+.rpp-hero__summary {
+  display: grid;
+  grid-template-columns: 1fr 295px;
+  align-items: center;
+  gap: 24px;
+  padding-top: 22px;
+  background:
+    linear-gradient(90deg, var(--w2), var(--w1), var(--w3)) left top / 86px 3px no-repeat,
+    linear-gradient(var(--line), var(--line)) left 1px / 100% 1px no-repeat;
+}
+.rpp-hero .rpp-hero__sub { margin: 0; color: var(--ink); font: 600 28px/1.35 var(--font-text); letter-spacing: -.02em; }
 .rpp-hero__sub mark { --c: var(--w1); }
+.rpp-hero .rpp-hero__detail { margin: 0; color: var(--muted); font: 400 17px/1.5 var(--font-text); }
 
 .rpp-demo {
   --paper: #20232a;
@@ -302,9 +316,10 @@
 
 @media (max-width: 500px) {
   .blocks .k code { font-size: 14px; }
-  .rpp-hero { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 7px 0 2px; }
-  .rpp-hero .rpp-hero__wordmark { font-size: 68px; }
-  .rpp-hero .rpp-hero__sub { margin-top: 14px; font-size: 22px; }
+  .rpp-hero { padding: 4px 8px 0; }
+  .rpp-hero .rpp-hero__wordmark { margin-bottom: 18px; font-size: 75px; }
+  .rpp-hero__summary { grid-template-columns: 1fr; gap: 12px; padding-top: 15px; }
+  .rpp-hero .rpp-hero__sub { font-size: 22px; }
   .rpp-demo__area { height: 136px; }
   .rpp-demo__title { font-size: 41px; }
   .rpp-demo__file { font-size: 14px; }
@@ -358,9 +373,10 @@
 
 <!-- rpp:slice id="hero" animate="6s" -->
 <div class="rpp-hero">
-<div class="rpp-hero__intro">
 <h1 class="rpp-hero__wordmark">readme<span><i>+</i><i>+</i></span></h1>
+<div class="rpp-hero__summary">
 <p class="rpp-hero__sub">Custom GitHub README engine<br><mark>for your agent.</mark></p>
+<p class="rpp-hero__detail">Design with HTML and CSS.<br>Keep install commands copyable.</p>
 </div>
 </div>
 
