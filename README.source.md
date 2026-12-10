@@ -2,11 +2,11 @@
 <style>
 /* This README's own layouts. readme++ supplies blob, mark, chip, display, gh, label and note. */
 /* ---------- Hero ---------- */
-.rpp-hero { padding: 8px 0 0 6px; }
+.rpp-hero { padding: 8px 0 0; text-align: center; }
 .rpp-hero .rpp-hero__wordmark {
-  margin: 0 0 23px -.035em;
+  margin: 0 0 22px;
   color: var(--ink);
-  font: 825 150px/.96 var(--font-display);
+  font: 825 128px/.96 var(--font-display);
   letter-spacing: -.052em;
   white-space: nowrap;
 }
@@ -44,18 +44,13 @@
 }
 [data-theme="light"] .rpp-hero__wordmark i { --plus-glint: #f08a55; }
 .rpp-hero__summary {
-  display: grid;
-  grid-template-columns: 1fr 295px;
-  align-items: center;
-  gap: 24px;
   padding-top: 22px;
   background:
-    linear-gradient(90deg, var(--w2), var(--w1), var(--w3)) left top / 86px 3px no-repeat,
-    linear-gradient(var(--line), var(--line)) left 1px / 100% 1px no-repeat;
+    linear-gradient(90deg, var(--w2), var(--w1), var(--w3)) center top / 86px 3px no-repeat,
+    linear-gradient(var(--line), var(--line)) center 1px / 100% 1px no-repeat;
 }
 .rpp-hero .rpp-hero__sub { margin: 0; color: var(--ink); font: 600 28px/1.35 var(--font-text); letter-spacing: -.02em; }
 .rpp-hero__sub mark { --c: var(--w1); }
-.rpp-hero .rpp-hero__detail { margin: 0; color: var(--muted); font: 400 17px/1.5 var(--font-text); }
 
 .rpp-demo {
   --paper: #20232a;
@@ -317,8 +312,8 @@
 @media (max-width: 500px) {
   .blocks .k code { font-size: 14px; }
   .rpp-hero { padding: 4px 8px 0; }
-  .rpp-hero .rpp-hero__wordmark { margin-bottom: 18px; font-size: 75px; }
-  .rpp-hero__summary { grid-template-columns: 1fr; gap: 12px; padding-top: 15px; }
+  .rpp-hero .rpp-hero__wordmark { margin-bottom: 18px; font-size: 70px; }
+  .rpp-hero__summary { padding-top: 15px; }
   .rpp-hero .rpp-hero__sub { font-size: 22px; }
   .rpp-demo__area { height: 136px; }
   .rpp-demo__title { font-size: 41px; }
@@ -376,7 +371,6 @@
 <h1 class="rpp-hero__wordmark">readme<span><i>+</i><i>+</i></span></h1>
 <div class="rpp-hero__summary">
 <p class="rpp-hero__sub">Custom GitHub README engine<br><mark>for your agent.</mark></p>
-<p class="rpp-hero__detail">Design with HTML and CSS.<br>Keep install commands copyable.</p>
 </div>
 </div>
 
