@@ -278,9 +278,12 @@ if (animated.length) {
           await page.close();
         }
         const out = resolve(exportRoot, sliceAssetPath(slice.id, theme, size).replace(/\.png$/, ".gif"));
+        // Chromium writes some frames as RGBA and some as RGB. A format change mid-stream rebuilds
+        // ffmpeg's filters, and ffmpeg 9's paletteuse then fails and quietly drops every frame after
+        // it. So: never rebuild (-reinit_filter 0), and convert everything to rgb24 first.
         const ffmpeg = Bun.spawn([
-          "ffmpeg", "-loglevel", "error", "-y", "-framerate", String(GIF_FPS), "-i", resolve(frames, "%04d.png"),
-          "-vf", "split[a][b];[a]palettegen=max_colors=256:stats_mode=full[p];[b][p]paletteuse=dither=sierra2_4a:diff_mode=rectangle",
+          "ffmpeg", "-loglevel", "error", "-y", "-framerate", String(GIF_FPS), "-reinit_filter", "0", "-i", resolve(frames, "%04d.png"),
+          "-vf", "format=rgb24,split[a][b];[a]palettegen=max_colors=256:stats_mode=full[p];[b][p]paletteuse=dither=sierra2_4a:diff_mode=rectangle",
           "-loop", "0", out,
         ], { stderr: "pipe" });
         if ((await ffmpeg.exited) !== 0) throw new Error(`ffmpeg failed for ${slice.id} ${theme} ${size}:\n${await new Response(ffmpeg.stderr).text()}`);

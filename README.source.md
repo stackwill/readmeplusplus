@@ -74,62 +74,46 @@
   content: "";
 }
 .rpp-demo__page { border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
-.rpp-demo__area { position: relative; overflow: hidden; height: 150px; background: var(--subtle); }
-/* "Before" is the same README as GitHub renders plain Markdown: a 2em, 600-weight
-   heading with its hairline rule, then a 16px paragraph, on the page colour. */
-.rpp-demo__raw {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  height: 100%;
-  padding: 0 18px;
-  background: var(--ground);
-  color: var(--text);
-}
-.slice .rpp-demo__raw h1 {
-  margin: 0 0 16px;
-  padding: 0 0 .3em;
-  border-bottom: 1px solid var(--line);
-  color: var(--ink);
-  font: 600 32px/1.25 var(--font-text);
-  letter-spacing: normal;
-}
-.slice .rpp-demo__raw p { margin: 0; font: 400 16px/1.5 var(--font-text); }
-.rpp-demo__reveal {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  animation: rpp-hero-clip 6s cubic-bezier(.48, .08, .22, 1) infinite;
-}
-.rpp-demo__print {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 0 18px;
-  color: var(--paper-ink);
-  background: var(--paper);
-  animation: rpp-hero-art 6s cubic-bezier(.48, .08, .22, 1) infinite;
-}
-.rpp-demo__title {
-  z-index: 1;
-  font: 850 44px/.95 var(--font-display);
-  letter-spacing: -.052em;
-}
-.rpp-demo__detail {
-  z-index: 1;
-  margin-top: 11px;
-  font: 550 16px/1.25 var(--font-text);
-}
+.rpp-demo__area { position: relative; overflow: hidden; height: 300px; background: var(--ground); }
+/* The card holds a whole README, laid out at full size and shrunk to 66%. Both
+   states share one geometry: the top block, the headings and the code block sit at
+   the same heights, so as the rule passes only the design changes, and the code
+   block, which readme++ leaves as real Markdown, never moves. */
+.rpp-demo__raw, .rpp-demo__print { position: absolute; inset: 0; background: var(--ground); }
+.rpp-demo__print { animation: rpp-hero-art 6s cubic-bezier(.48, .08, .22, 1) infinite; }
+.mini { width: 151.515%; padding: 20px 26px 0; transform: scale(.66); transform-origin: 0 0; color: var(--text); font: 400 16px/1.5 var(--font-text); }
+.slice .mini h1, .slice .mini h2, .slice .mini p, .slice .mini ul, .slice .mini pre { margin: 0; letter-spacing: normal; }
+.mini .top { position: relative; height: 146px; }
+.slice .mini h2 { height: 40px; margin: 26px 0 16px; padding-bottom: 7px; color: var(--ink); font: 600 24px/1.25 var(--font-text); border-bottom: 1px solid var(--line); }
+.slice .mini pre { height: 52px; padding: 14px 16px; border-radius: 6px; background: var(--subtle); color: var(--ink); font: 400 15px/1.6 var(--font-mono); }
+.slice .mini pre b { color: var(--muted); font-weight: 400; }
+/* Before: GitHub's own rendering of the Markdown. */
+.slice .md h1 { padding-bottom: .3em; border-bottom: 1px solid var(--line); color: var(--ink); font: 600 32px/1.25 var(--font-text); }
+.slice .md .top p { margin-top: 16px; }
+.slice .md ul { padding-left: 2em; }
+.slice .md li { margin-top: 4px; }
+/* After: the same page, designed. */
+.dz .top { overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 0 28px; border-radius: 10px; background: var(--paper); color: var(--paper-ink); }
+.rpp-demo__title { position: relative; z-index: 1; font: 850 62px/.95 var(--font-display); letter-spacing: -.052em; }
+.rpp-demo__detail { position: relative; z-index: 1; margin-top: 12px; font: 550 20px/1.25 var(--font-text); }
+.slice .dz h2 { border: 0; color: var(--ink); font: 800 26px/1.25 var(--font-display); letter-spacing: -.02em; background: linear-gradient(90deg, var(--w1), var(--w2), var(--w3), var(--w4)) bottom / 100% 3px no-repeat; }
+.dz .feats { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 2px; }
+.dz .feats span { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 99px; color: var(--ink); font: 550 17px/1.3 var(--font-text); }
+.dz .feats span::before { width: 10px; height: 10px; border-radius: 50%; background: var(--c); content: ""; }
+/* The page runs on below the card. */
+.rpp-demo__area::after { position: absolute; inset: auto 0 0; z-index: 3; height: 26px; background: linear-gradient(transparent, var(--ground)); content: ""; }
+.rpp-demo__caption { margin: 10px 0 0; color: var(--muted); font: 500 14px/1.35 var(--font-text); }
+.rpp-demo__caption b { color: var(--ink); font-weight: 600; }
 
 /* A small relief map, drawn with layered flat colour and hard edges. */
 .rpp-demo__relief {
   position: absolute;
-  right: 0;
-  bottom: 0;
+  right: 6px;
+  bottom: -4px;
   width: 184px;
   height: 100%;
+  scale: 1.1;
+  transform-origin: 100% 100%;
 }
 .rpp-demo__relief i {
   --outline: polygon(0 46%, 17% 24%, 39% 21%, 52% 4%, 74% 7%, 100% 27%, 98% 62%, 83% 80%, 61% 80%, 48% 96%, 23% 91%, 1% 72%);
@@ -303,8 +287,7 @@
   .rpp-hero { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 7px 0 2px; }
   .rpp-hero .rpp-hero__wordmark { font-size: 68px; }
   .rpp-hero .rpp-hero__sub { margin-top: 14px; font-size: 22px; }
-  .rpp-demo__area { height: 136px; }
-  .rpp-demo__title { font-size: 41px; }
+  .rpp-demo__area { height: 270px; }
   .rpp-demo__file { font-size: 14px; }
   .slice .track { grid-template-columns: 1fr; }
   .track::before { left: 17px; right: auto; top: 18px; bottom: 40px; width: 3px; height: auto; background: linear-gradient(180deg, var(--w1), var(--w2), var(--w3), var(--w4)); }
@@ -360,24 +343,31 @@
 <h1 class="rpp-hero__wordmark">readme<span><i>+</i><i>+</i></span></h1>
 <p class="rpp-hero__sub">Custom GitHub README engine<br><mark>for your agent.</mark></p>
 </div>
-<figure class="rpp-demo" aria-hidden="true">
-<div class="rpp-demo__file">Example README.md</div>
-<div class="rpp-demo__page">
+<figure class="rpp-demo">
+<div class="rpp-demo__file" aria-hidden="true">contour / README.md</div>
+<div class="rpp-demo__page" aria-hidden="true">
 <div class="rpp-demo__area">
-<div class="rpp-demo__raw">
-<h1>Contour</h1>
-<p>A toolkit for 3D maps.</p>
-</div>
+<div class="rpp-demo__raw"><div class="mini md">
+<div class="top"><h1>Contour</h1><p>A toolkit for 3D maps.</p></div>
+<h2>Install</h2>
+<pre><b>$</b> bun add contour</pre>
+<h2>Features</h2>
+<ul><li>Terrain from real elevation data</li><li>Exports to SVG and PNG</li><li>Runs in the browser</li></ul>
+</div></div>
 <div class="rpp-demo__reveal">
-<div class="rpp-demo__print">
-<strong class="rpp-demo__title">Contour</strong>
-<span class="rpp-demo__detail">A toolkit for 3D maps.</span>
-<div class="rpp-demo__relief"><i style="--level:0"></i><i style="--level:1"></i><i style="--level:2"></i><i style="--level:3"></i><i style="--level:4"></i></div>
-</div>
+<div class="rpp-demo__print"><div class="mini dz">
+<div class="top"><strong class="rpp-demo__title">Contour</strong><span class="rpp-demo__detail">A toolkit for 3D maps.</span>
+<div class="rpp-demo__relief"><i style="--level:0"></i><i style="--level:1"></i><i style="--level:2"></i><i style="--level:3"></i><i style="--level:4"></i></div></div>
+<h2>Install</h2>
+<pre><b>$</b> bun add contour</pre>
+<h2>Features</h2>
+<div class="feats"><span style="--c:var(--w1)">Real terrain</span><span style="--c:var(--w3)">SVG and PNG</span><span style="--c:var(--w4)">In the browser</span></div>
+</div></div>
 <div class="rpp-demo__rule"></div>
 </div>
 </div>
 </div>
+<figcaption class="rpp-demo__caption">The <b>whole README</b> gets designed, not just the header.</figcaption>
 </figure>
 </div>
 
