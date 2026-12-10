@@ -4,10 +4,12 @@
 /* ---------- Hero: a passing print rule turns Markdown into a designed slice ---------- */
 .rpp-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 394px;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
   align-items: center;
+  text-align: center;
   gap: 30px;
-  padding: 10px 0 6px;
+  padding: 36px 0 30px;
 }
 .rpp-hero .rpp-hero__wordmark {
   margin: 0;
@@ -360,25 +362,6 @@
 <h1 class="rpp-hero__wordmark">readme<span><i>+</i><i>+</i></span></h1>
 <p class="rpp-hero__sub">Custom GitHub README engine<br><mark>for your agent.</mark></p>
 </div>
-<figure class="rpp-demo" aria-hidden="true">
-<div class="rpp-demo__file">Example README.md</div>
-<div class="rpp-demo__page">
-<div class="rpp-demo__area">
-<div class="rpp-demo__raw">
-<h1>Contour</h1>
-<p>A toolkit for 3D maps.</p>
-</div>
-<div class="rpp-demo__reveal">
-<div class="rpp-demo__print">
-<strong class="rpp-demo__title">Contour</strong>
-<span class="rpp-demo__detail">A toolkit for 3D maps.</span>
-<div class="rpp-demo__relief"><i style="--level:0"></i><i style="--level:1"></i><i style="--level:2"></i><i style="--level:3"></i><i style="--level:4"></i></div>
-</div>
-<div class="rpp-demo__rule"></div>
-</div>
-</div>
-</div>
-</figure>
 </div>
 
 <!-- rpp:live -->
