@@ -193,9 +193,10 @@ own box with the accent so it stands out.
 
 ## Motion
 
-A slice marked `animate="4s"` is exported as a looping GIF of its CSS animations (and a still
-PNG of the first frame for reduced motion). readme++'s own hero uses this: its blobs drift
-like a lava lamp and drops rise and merge.
+A slice marked `animate="4s"` is exported as a looping animated WebP of its CSS animations
+(`--animation gif` for a GIF), plus a still image of the first frame for reduced motion.
+readme++'s own hero uses this: an orange rule sweeps an example README between plain
+Markdown and its designed version, and the `++` turns in time.
 
 Rules that keep it classy:
 
@@ -207,10 +208,10 @@ Rules that keep it classy:
   flashes, blinks or spins fast. Text stays still.
 - **Frame 0 is the poster:** it's what reduced-motion visitors and the alt text get, so it
   must be a complete, good composition.
-- **Move little of the slice:** the GIF stores only what changes, so keep motion to one
-  area. The exporter warns over 4 MB a GIF.
-- **Flat colours encode best:** GIF has 256 colours, so big soft gradients band. Soft
-  blobs are fine; full-slice gradients are not.
+- **Move little of the slice:** the animation stores only what changes, so keep motion to
+  one area. The exporter warns over 4 MB an animation.
+- **Flat colours encode best:** WebP keeps full colour, but with `--animation gif` there are
+  only 256 colours and big soft gradients band.
 
 ```css
 /* Drift: breathe in place, each element out of step with the others. */

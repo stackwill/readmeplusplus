@@ -77,7 +77,8 @@ export const RENDER_THEMES: readonly RenderTheme[] = ["light", "dark"] as const;
 /** GitHub's README column: 838 px on desktop. Narrow slices serve phones and tablets. */
 export const SLICE_WIDTHS = {
   wide: { width: 838, scale: 2 },
-  narrow: { width: 380, scale: 3 },
+  // 2.5x: GitHub shows phone slices about 324 px wide, which a 3x phone draws with ~970 pixels.
+  narrow: { width: 380, scale: 2.5 },
 } as const;
 
 export type SliceSize = keyof typeof SLICE_WIDTHS;

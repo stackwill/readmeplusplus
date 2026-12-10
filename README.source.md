@@ -431,7 +431,7 @@ Rather do it by hand? See [Write your own](#write-your-own) and [INSTALL.md](INS
 </div>
 <div class="legend"><span class="l-img">designed: an image</span><span class="l-md">copy or click: real Markdown</span></div>
 
-Under the hood, each designed part is drawn by headless Chromium at GitHub's exact column width, in every theme and screen size. GitHub then picks the right image for each visitor, with the full text kept as alt text.
+Under the hood, each designed part is drawn by headless Chromium at GitHub's exact column width, in every theme and screen size. GitHub then picks the right image for each visitor, with the full text kept as alt text. Images are lossless WebP, about half the weight of PNG.
 
 <!-- rpp:slice id="write" anchor="write-your-own" -->
 <h2 class="gh">Write your own</h2>
@@ -478,7 +478,8 @@ Commit `README.source.md`, `README.md` and `assets/readme/` together.
 Other commands, run inside `~/.readmeplusplus`:
 
 ```bash
-bun run export <source> <out>  # render slices, write <out>/README.md and <out>/assets/readme/
+bun run export <source> <out>  # render slices to WebP, write <out>/README.md and <out>/assets/readme/
+                               # options: --format png, --quality 90, --narrow-scale 2, --animation gif (see --help)
 bun run review <repo>          # GitHub-like screenshots and checks, in <repo>/.readmeplusplus/review
 bun run dev                    # editor with a live preview of slices and live blocks
 bun run check                  # type-check
@@ -497,7 +498,7 @@ Slices take any HTML, CSS and inline SVG. Each README brings its own layouts; th
 <div class="k"><code>mark</code></div><div class="v">A highlighter swash behind words</div><div class="p"><span style="font-size:20px;font-weight:600">a <mark>swash</mark></span></div>
 <div class="k"><code>chip</code></div><div class="v">An inline tag; set <code>--c</code> for its colour</div><div class="p"><span class="chip" style="--c:var(--w3)">chip</span></div>
 <div class="k"><code>gh</code></div><div class="v">GitHub's own <code>h2</code>, with a colour rule</div><div class="p"><h2 class="gh" style="margin:0;font-size:20px;width:150px">Heading</h2></div>
-<div class="k"><code>animate</code></div><div class="v">CSS animation, shipped as a looping GIF, like the header up top</div><div class="p"><code style="font-size:13px">animate="4s"</code></div>
+<div class="k"><code>animate</code></div><div class="v">CSS animation, shipped as a looping animated WebP, like the header up top</div><div class="p"><code style="font-size:13px">animate="4s"</code></div>
 <div class="k"><code>rpp:style</code></div><div class="v">Your own CSS, shared by every slice</div><div class="p"><code style="font-size:13px">&lt;!-- rpp:style --&gt;</code></div>
 </div>
 

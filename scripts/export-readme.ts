@@ -7,12 +7,53 @@ import { getSliceDocument } from "../src/lib/render-document";
 import { extractStyles, splitSource, type Segment } from "../src/lib/segments";
 import { SLICE_WIDTHS, type RenderTheme, type SliceSize } from "../src/lib/theme";
 
-const input = process.argv[2];
-const outputDir = process.argv[3] ?? "export";
+/* ---------- Options: flags, or RPP_* environment variables ---------- */
 
-if (!input) {
-  throw new Error("Usage: bun run scripts/export-readme.ts <input-readme> [output-dir]");
+const USAGE = `Usage: bun run export <README.source.md> [output-dir] [options]
+
+  --format webp|png          still images (default webp; RPP_FORMAT)
+  --quality lossless|1-100   WebP quality (default lossless; RPP_QUALITY)
+  --effort 0-9               WebP compression effort: higher is smaller and slower (default 6; RPP_EFFORT)
+  --wide-scale <n>           pixel density of desktop images (default ${SLICE_WIDTHS.wide.scale}; RPP_WIDE_SCALE)
+  --narrow-scale <n>         pixel density of phone images (default ${SLICE_WIDTHS.narrow.scale}; RPP_NARROW_SCALE)
+  --animation webp|gif       animated slices (default webp; RPP_ANIMATION)`;
+
+const positional: string[] = [];
+const flags = new Map<string, string>();
+for (let index = 2; index < process.argv.length; index += 1) {
+  const arg = process.argv[index];
+  if (arg === "--help" || arg === "-h") { console.log(USAGE); process.exit(0); }
+  if (!arg.startsWith("--")) { positional.push(arg); continue; }
+  const [name, inline] = arg.slice(2).split("=", 2);
+  const value = inline ?? process.argv[++index];
+  if (value === undefined) throw new Error(`--${name} needs a value.\n\n${USAGE}`);
+  flags.set(name, value);
 }
+function option(name: string, fallback: string): string {
+  return flags.get(name) ?? process.env[`RPP_${name.toUpperCase().replaceAll("-", "_")}`] ?? fallback;
+}
+function numberOption(name: string, fallback: number, min: number, max: number): number {
+  const value = Number(option(name, String(fallback)));
+  if (!Number.isFinite(value) || value < min || value > max) throw new Error(`--${name} must be a number from ${min} to ${max}.`);
+  return value;
+}
+const known = new Set(["format", "quality", "effort", "wide-scale", "narrow-scale", "animation"]);
+for (const name of flags.keys()) if (!known.has(name)) throw new Error(`Unknown option --${name}.\n\n${USAGE}`);
+
+const options = {
+  format: option("format", "webp") as "webp" | "png",
+  quality: option("quality", "lossless"),
+  effort: numberOption("effort", 6, 0, 9),
+  scale: { wide: numberOption("wide-scale", SLICE_WIDTHS.wide.scale, 1, 4), narrow: numberOption("narrow-scale", SLICE_WIDTHS.narrow.scale, 1, 4) },
+  animation: option("animation", "webp") as "webp" | "gif",
+};
+if (!["webp", "png"].includes(options.format)) throw new Error(`--format must be webp or png.`);
+if (!["webp", "gif"].includes(options.animation)) throw new Error(`--animation must be webp or gif.`);
+const lossless = options.quality === "lossless";
+const quality = lossless ? 100 : numberOption("quality", 90, 1, 100);
+
+const [input, outputDir = "export"] = positional;
+if (!input) throw new Error(USAGE);
 
 const rootDir = process.cwd();
 const sourcePath = resolve(input);
@@ -101,7 +142,7 @@ const server = Bun.serve({
 
 async function openSlice(browser: Browser, id: string, theme: RenderTheme, size: SliceSize, scaleOverride?: number): Promise<{ page: Page; failures: string[] }> {
   const { width } = SLICE_WIDTHS[size];
-  const scale = scaleOverride ?? SLICE_WIDTHS[size].scale;
+  const scale = scaleOverride ?? options.scale[size];
   const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: scale, colorScheme: theme });
   const failures: string[] = [];
   page.on("response", (response) => {
@@ -261,7 +302,7 @@ if (animated.length) {
       const frames = await mkdtemp(resolve(tmpdir(), "rpp-frames-"));
       try {
         const count = Math.round(slice.animate! * GIF_FPS);
-        const { page, failures } = await openSlice(browser, slice.id, theme, size, GIF_SCALE[size]);
+        const { page, failures } = await openSlice(browser, slice.id, theme, size, Math.min(GIF_SCALE[size], options.scale[size]));
         try {
           assertNoFailures(`${slice.id} ${theme} ${size} (animation)`, failures);
           // A clipped page screenshot skips the element checks Playwright runs on every call.
@@ -277,19 +318,25 @@ if (animated.length) {
         } finally {
           await page.close();
         }
-        const out = resolve(exportRoot, sliceAssetPath(slice.id, theme, size).replace(/\.png$/, ".gif"));
+        const out = resolve(exportRoot, sliceAssetPath(slice.id, theme, size).replace(/\.png$/, `.anim.${options.animation}`));
         // Chromium writes some frames as RGBA and some as RGB. A format change mid-stream rebuilds
         // ffmpeg's filters, and ffmpeg 9's paletteuse then fails and quietly drops every frame after
         // it. So: never rebuild (-reinit_filter 0), and convert everything to rgb24 first.
-        const ffmpeg = Bun.spawn([
-          "ffmpeg", "-loglevel", "error", "-y", "-framerate", String(GIF_FPS), "-reinit_filter", "0", "-i", resolve(frames, "%04d.png"),
+        const input = ["ffmpeg", "-loglevel", "error", "-y", "-framerate", String(GIF_FPS), "-reinit_filter", "0", "-i", resolve(frames, "%04d.png")];
+        const ffmpeg = Bun.spawn(options.animation === "gif" ? [
+          ...input,
           "-vf", "format=rgb24,split[a][b];[a]palettegen=max_colors=256:stats_mode=full[p];[b][p]paletteuse=dither=sierra2_4a:diff_mode=rectangle",
           "-loop", "0", out,
+        ] : [
+          // Animated WebP: full colour, no 256-colour palette, usually far smaller than a GIF.
+          ...input, "-vf", "format=rgb24", "-c:v", "libwebp_anim",
+          ...(lossless ? ["-lossless", "1", "-quality", "75"] : ["-quality", String(quality)]),
+          "-compression_level", String(Math.min(options.effort, 6)), "-loop", "0", out,
         ], { stderr: "pipe" });
         if ((await ffmpeg.exited) !== 0) throw new Error(`ffmpeg failed for ${slice.id} ${theme} ${size}:\n${await new Response(ffmpeg.stderr).text()}`);
         const kb = Math.round((await stat(out)).size / 1024);
-        if (kb > GIF_BUDGET_KB) warnings.push(`${slice.id} (${size}, ${theme}): the GIF is ${(kb / 1024).toFixed(1)} MB. Keep each under ${GIF_BUDGET_KB / 1024} MB: shorten the loop, move less of the slice, or use flatter colours.`);
-        gifSizes.push(`${slice.id}.${theme}${size === "narrow" ? ".narrow" : ""}.gif ${kb} KB`);
+        if (kb > GIF_BUDGET_KB) warnings.push(`${slice.id} (${size}, ${theme}): the animation is ${(kb / 1024).toFixed(1)} MB. Keep each under ${GIF_BUDGET_KB / 1024} MB: shorten the loop, move less of the slice, or use flatter colours.`);
+        gifSizes.push(`${slice.id}.${theme}${size === "narrow" ? ".narrow" : ""}.${options.animation} ${kb} KB`);
       } finally {
         await rm(frames, { recursive: true, force: true });
       }
@@ -300,27 +347,59 @@ if (animated.length) {
 await browser.close();
 server.stop(true);
 
+/* ---------- Still images: WebP by default, PNG on request ---------- */
+
+const stills = (await readdir(assetsDir)).filter((name) => name.endsWith(".png")).map((name) => resolve(assetsDir, name));
+
+/** Run jobs a few at a time, one per CPU core. */
+async function pool<T>(items: T[], run: (item: T) => Promise<void>) {
+  const lanes = Math.max(1, navigator.hardwareConcurrency || 4);
+  let next = 0;
+  await Promise.all(Array.from({ length: lanes }, async () => { while (next < items.length) await run(items[next++]); }));
+}
+
+async function exec(command: string[]) {
+  const child = Bun.spawn(command, { stderr: "pipe" });
+  if ((await child.exited) !== 0) throw new Error(`${command[0]} failed:\n${await new Response(child.stderr).text()}`);
+}
+
+let stillFormat: "webp" | "png" = options.format;
+if (options.format === "webp") {
+  // cwebp (libwebp's own tool) compresses best; ffmpeg's libwebp is the fallback.
+  const cwebp = Bun.which("cwebp");
+  const ffmpeg = Bun.which("ffmpeg");
+  const encode = cwebp
+    ? (png: string, webp: string) => exec([cwebp, "-quiet", "-metadata", "none", ...(lossless ? ["-lossless", "-z", String(options.effort)] : ["-q", String(quality), "-m", String(Math.min(options.effort, 6)), "-sharp_yuv"]), png, "-o", webp])
+    : ffmpeg
+      ? (png: string, webp: string) => exec([ffmpeg, "-loglevel", "error", "-y", "-i", png, "-c:v", "libwebp", ...(lossless ? ["-lossless", "1", "-quality", "75"] : ["-quality", String(quality)]), "-compression_level", String(Math.min(options.effort, 6)), webp])
+      : null;
+  if (encode) {
+    await pool(stills, async (png) => { await encode(png, png.replace(/\.png$/, ".webp")); await rm(png); });
+  } else {
+    stillFormat = "png";
+    warnings.push("WebP needs cwebp (libwebp) or ffmpeg on the PATH; wrote PNG instead. Install one, or pass --format png to say so.");
+  }
+}
 // Lossless squeeze if optipng is around: slices are mostly flat colour.
-if (Bun.which("optipng")) {
-  const files = (await readdir(assetsDir)).filter((name) => name.endsWith(".png")).map((name) => resolve(assetsDir, name));
-  await Promise.all(files.map((file) => Bun.spawn(["optipng", "-quiet", "-o2", "-strip", "all", file]).exited));
+if (stillFormat === "png" && Bun.which("optipng")) {
+  await pool(stills, (file) => exec(["optipng", "-quiet", "-o2", "-strip", "all", file]));
 }
 
 // Content-hashed file names, so GitHub and browsers never serve a stale slice after a re-export.
 const hashedPaths = new Map<string, string>();
 for (const name of await readdir(assetsDir)) {
-  const ext = name.match(/\.(png|gif)$/)?.[1];
+  const ext = name.match(/\.(png|gif|webp)$/)?.[1];
   if (!ext) continue;
   const file = resolve(assetsDir, name);
   const hash = new Bun.CryptoHasher("sha256").update(await Bun.file(file).arrayBuffer()).digest("hex").slice(0, 10);
-  const hashedName = name.replace(/\.(png|gif)$/, `.${hash}.${ext}`);
+  const hashedName = name.replace(/\.(png|gif|webp)$/, `.${hash}.${ext}`);
   await rename(file, resolve(assetsDir, hashedName));
   hashedPaths.set(`${README_ASSET_DIR}/${name}`, `${README_ASSET_DIR}/${hashedName}`);
 }
 
 await Bun.write(
   wrapperPath,
-  buildWrapperReadme(segments, altText, (path) => {
+  buildWrapperReadme(segments, altText, { still: stillFormat, animation: options.animation }, (path) => {
     const hashed = hashedPaths.get(path);
     if (!hashed) throw new Error(`No rendered asset for ${path}`);
     return hashed;
@@ -330,9 +409,9 @@ await Bun.write(
 let bytes = 0;
 for (const name of await readdir(assetsDir)) bytes += (await stat(resolve(assetsDir, name))).size;
 
-console.log(`Exported ${slices.length} slices (${slices.length * 4} PNGs${animated.length ? `, ${animated.length * 4} GIFs` : ""}, ${Math.round(bytes / 1024)} KB) and ${lives.length} live islands.`);
+console.log(`Exported ${slices.length} slices (${slices.length * 4} ${stillFormat.toUpperCase()}s${animated.length ? `, ${animated.length * 4} animated ${options.animation.toUpperCase()}s` : ""}, ${Math.round(bytes / 1024)} KB) and ${lives.length} live islands.`);
 console.log(`Wrapper README: ${wrapperPath}`);
-if (gifSizes.length) console.log(`GIFs: ${gifSizes.sort().join(", ")}`);
+if (gifSizes.length) console.log(`Animations: ${gifSizes.sort().join(", ")}`);
 console.log(`Slice heights at ${SLICE_WIDTHS.wide.width} px: ${slices.map((slice) => `${slice.id} ${heights[slice.id]}`).join(", ")}`);
 
 if (warnings.length) {

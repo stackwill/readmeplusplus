@@ -36,7 +36,7 @@ try {
   await assertFileExists(resolve(successOutputDir, "README.md"));
   const wrapper = await Bun.file(resolve(successOutputDir, "README.md")).text();
   for (const variant of ["light", "dark", "light.narrow", "dark.narrow"]) {
-    const match = wrapper.match(new RegExp(`assets/readme/slice-1\\.${variant.replace(".", "\\.")}\\.[0-9a-f]{10}\\.png`));
+    const match = wrapper.match(new RegExp(`assets/readme/slice-1\\.${variant.replace(".", "\\.")}\\.[0-9a-f]{10}\\.webp`));
     if (!match) throw new Error(`README.md does not reference a hashed ${variant} asset.`);
     await assertFileExists(resolve(successOutputDir, match[0]));
   }

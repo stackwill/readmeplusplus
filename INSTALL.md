@@ -88,7 +88,7 @@ The source is Markdown plus HTML in two kinds of block, plus one shared style bl
   `@media (max-width: 500px)` targets the phone images.
 - Image paths in slices resolve next to `README.source.md`.
 - `animate="4s"` on a slice marker (`<!-- rpp:slice id="hero" animate="4s" -->`) turns its
-  CSS animations into a looping GIF; people who turn motion off get the still first frame. It
+  CSS animations into a looping animated WebP; people who turn motion off get the still first frame. It
   needs `ffmpeg`. Use it on one slice at most: see RECIPES.md, "Motion".
 - `<!-- rpp:include "art/logo.svg" -->` inside a slice pastes that file in at render time,
   so big inline SVG artwork can live in its own file.
@@ -121,9 +121,21 @@ From the user's repository root:
 bun run --cwd ~/.readmeplusplus export "$PWD/README.source.md" "$PWD"
 ```
 
-This writes `README.md` and `assets/readme/*.png`, then prints **Checks**: text that runs off
+This writes `README.md` and `assets/readme/` (lossless WebP; it needs `cwebp` or `ffmpeg`, else
+it falls back to PNG), then prints **Checks**: text that runs off
 a slice, is clipped, or is too small to read on GitHub; links or code inside slices; slices
 that are too tall. Fix every check and render again until it says `Checks: none to fix`.
+
+Options, as flags after the paths or as `RPP_*` environment variables:
+
+| Flag | Default | What it does |
+|---|---|---|
+| `--format webp\|png` | `webp` | still images |
+| `--quality lossless\|1-100` | `lossless` | lossy WebP is smaller but softens text |
+| `--effort 0-9` | `6` | WebP compression effort; `9` is about 10% smaller and much slower |
+| `--narrow-scale <n>` | `2.5` | phone image density; `2` makes phone pages lighter still |
+| `--wide-scale <n>` | `2` | desktop image density |
+| `--animation webp\|gif` | `webp` | animated slices |
 
 ## 7. Review
 

@@ -107,9 +107,9 @@ if (source) {
 let assetBytes = 0;
 try {
   const dir = resolve(repoDir, "assets/readme");
-  for (const name of await Array.fromAsync(new Bun.Glob("*.png").scan(dir))) assetBytes += (await stat(resolve(dir, name))).size;
+  for (const name of await Array.fromAsync(new Bun.Glob("*.{png,webp,gif}").scan(dir))) assetBytes += (await stat(resolve(dir, name))).size;
 } catch {}
-if (assetBytes > 12 * 1024 * 1024) warn(`The slice images add up to ${(assetBytes / 1024 / 1024).toFixed(1)} MB. Over about 12 MB the page loads slowly: shorten or merge slices, or install optipng.`);
+if (assetBytes > 12 * 1024 * 1024) warn(`The slice images add up to ${(assetBytes / 1024 / 1024).toFixed(1)} MB. Over about 12 MB the page loads slowly: shorten or merge slices, or export with --narrow-scale 2.`);
 
 /* ---------- A GitHub-like page ---------- */
 
