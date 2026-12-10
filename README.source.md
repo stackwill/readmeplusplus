@@ -74,7 +74,7 @@
   content: "";
 }
 .rpp-demo__page { border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
-.rpp-demo__area { position: relative; overflow: hidden; height: 360px; background: var(--ground); }
+.rpp-demo__area { position: relative; overflow: hidden; height: 300px; background: var(--ground); }
 /* The card holds a whole README, laid out at full size and shrunk to 66%. Both
    states share one geometry: the top block, the headings and the code block sit at
    the same heights, so as the rule passes only the design changes, and the code
@@ -93,35 +93,14 @@
 .slice .md .top p { margin-top: 16px; }
 .slice .md ul { padding-left: 2em; }
 .slice .md li { margin-top: 4px; }
-.slice .md blockquote { margin: 0; padding: 0 1em; border-left: .25em solid var(--line); color: var(--muted); }
-.slice .md blockquote p { margin: 0; }
 /* After: the same page, designed. */
-.dz .top { display: flex; flex-direction: column; justify-content: center; padding: 0 0 4px; color: var(--ink); }
-/* Contour lines behind the relief map, the project's own name drawn as the backdrop. */
-.dz .rings { position: absolute; right: -2px; top: -18px; width: 300px; height: 182px; color: var(--line); }
-.dz .rings path { fill: none; stroke: currentColor; stroke-width: 1.4; }
-.dz .rings path:nth-child(2) { stroke: color-mix(in srgb, var(--proof) 45%, var(--line)); }
-.rpp-demo__title { position: relative; z-index: 1; color: var(--ink); font: 850 74px/.92 var(--font-display); letter-spacing: -.055em; }
-.rpp-demo__title span { color: var(--proof); }
-.rpp-demo__detail { position: relative; z-index: 1; margin-top: 14px; color: var(--ink); font: 500 22px/1.3 var(--font-text); letter-spacing: -.012em; }
-.rpp-demo__detail mark { --c: var(--w1); }
-.slice .mini.dz h2.gh { border-bottom: 0; }
-/* Claude Code, as the designed page shows the blockquote prompt. */
-.dz .cc { position: relative; padding: 14px 18px 16px; border: 1.5px solid var(--proof); border-radius: 10px; color: var(--ink); font: 400 15px/1.55 var(--font-mono); }
-.dz .cc__head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font: 600 16px/1 var(--font-text); }
-.dz .cc__head i { width: 16px; height: 16px; background: var(--proof); clip-path: polygon(50% 0, 58% 38%, 85% 15%, 62% 42%, 100% 50%, 62% 58%, 85% 85%, 58% 62%, 50% 100%, 42% 62%, 15% 85%, 38% 58%, 0 50%, 38% 42%, 15% 15%, 42% 38%); }
-.dz .cc__head small { margin-left: auto; color: var(--muted); font: 400 13px/1 var(--font-mono); }
-.dz .cc__ask { padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; }
-.dz .cc__ask b { color: var(--muted); font-weight: 400; }
-.dz .cc__out { position: relative; height: 24px; margin-top: 10px; padding-left: 4px; }
-.dz .cc__out > span { position: absolute; inset: 0 0 0 4px; display: flex; align-items: center; gap: 10px; }
-.dz .cc__out > span::before { width: 9px; height: 9px; border-radius: 50%; background: var(--c, #3fb950); content: ""; }
-.dz .cc__out em { color: var(--muted); font-style: normal; }
-.dz .cc__busy { --c: var(--proof); opacity: 0; animation: rpp-cc-busy 6s infinite; }
-.dz .cc__done { animation: rpp-cc-done 6s infinite; }
-/* Once the print is back the agent works for a beat, then reports. Frame 0 is the finished state. */
-@keyframes rpp-cc-busy { 0%, 79%, 89%, 100% { opacity: 0; } 81%, 87% { opacity: 1; } }
-@keyframes rpp-cc-done { 0%, 31%, 100% { opacity: 1; } 33%, 88% { opacity: 0; } 90% { opacity: 1; } }
+.dz .top { overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 0 28px; border-radius: 10px; background: var(--paper); color: var(--paper-ink); }
+.rpp-demo__title { position: relative; z-index: 1; font: 850 62px/.95 var(--font-display); letter-spacing: -.052em; }
+.rpp-demo__detail { position: relative; z-index: 1; margin-top: 12px; font: 550 20px/1.25 var(--font-text); }
+.slice .dz h2 { border: 0; color: var(--ink); font: 800 26px/1.25 var(--font-display); letter-spacing: -.02em; background: linear-gradient(90deg, var(--w1), var(--w2), var(--w3), var(--w4)) bottom / 100% 3px no-repeat; }
+.dz .feats { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 2px; }
+.dz .feats span { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 99px; color: var(--ink); font: 550 17px/1.3 var(--font-text); }
+.dz .feats span::before { width: 10px; height: 10px; border-radius: 50%; background: var(--c); content: ""; }
 /* The page runs on below the card. */
 .rpp-demo__area::after { position: absolute; inset: auto 0 0; z-index: 3; height: 26px; background: linear-gradient(transparent, var(--ground)); content: ""; }
 .rpp-demo__caption { margin: 10px 0 0; color: var(--muted); font: 500 14px/1.35 var(--font-text); }
@@ -309,10 +288,7 @@
   .rpp-hero { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 7px 0 2px; }
   .rpp-hero .rpp-hero__wordmark { font-size: 68px; }
   .rpp-hero .rpp-hero__sub { margin-top: 14px; font-size: 22px; }
-  .rpp-demo__area { height: 368px; }
-  .dz .rings { right: -10px; width: 250px; height: 160px; top: -8px; }
-  .rpp-demo__relief { right: -4px; scale: .92; }
-  .rpp-demo__title { font-size: 68px; }
+  .rpp-demo__area { height: 270px; }
   .rpp-demo__file { font-size: 14px; }
   .slice .track { grid-template-columns: 1fr; }
   .track::before { left: 17px; right: auto; top: 18px; bottom: 40px; width: 3px; height: auto; background: linear-gradient(180deg, var(--w1), var(--w2), var(--w3), var(--w4)); }
@@ -376,19 +352,17 @@
 <div class="top"><h1>Contour</h1><p>A toolkit for 3D maps.</p></div>
 <h2>Install</h2>
 <pre><b>$</b> bun add contour</pre>
-<h2>With Claude Code</h2>
-<blockquote><p>Add a 3D map of Snowdon to the landing page.</p></blockquote>
+<h2>Features</h2>
+<ul><li>Terrain from real elevation data</li><li>Exports to SVG and PNG</li><li>Runs in the browser</li></ul>
 </div></div>
 <div class="rpp-demo__reveal">
 <div class="rpp-demo__print"><div class="mini dz">
-<div class="top"><svg class="rings" viewBox="0 0 330 200" aria-hidden="true"><path d="M30 120C40 60 110 20 190 18s130 40 132 90-50 86-140 86S22 170 30 120Z"/><path d="M70 118c6-40 56-70 120-70s100 30 100 64-40 60-110 60-116-20-110-54Z"/><path d="M110 116c4-24 40-42 84-42s64 18 64 40-30 38-76 38-76-14-72-36Z"/></svg><strong class="rpp-demo__title">Contour<span>.</span></strong><span class="rpp-demo__detail">A toolkit for <mark>3D maps.</mark></span>
+<div class="top"><strong class="rpp-demo__title">Contour</strong><span class="rpp-demo__detail">A toolkit for 3D maps.</span>
 <div class="rpp-demo__relief"><i style="--level:0"></i><i style="--level:1"></i><i style="--level:2"></i><i style="--level:3"></i><i style="--level:4"></i></div></div>
-<h2 class="gh">Install</h2>
+<h2>Install</h2>
 <pre><b>$</b> bun add contour</pre>
-<h2 class="gh">With Claude Code</h2>
-<div class="cc"><div class="cc__head"><i></i>Claude Code<small>~/site</small></div>
-<div class="cc__ask"><b>&gt;</b> Add a 3D map of Snowdon to the landing page.</div>
-<div class="cc__out"><span class="cc__busy">Rendering terrain <em>with contour</em></span><span class="cc__done">Added snowdon.svg <em>1:25k relief, 8 levels</em></span></div></div>
+<h2>Features</h2>
+<div class="feats"><span style="--c:var(--w1)">Real terrain</span><span style="--c:var(--w3)">SVG and PNG</span><span style="--c:var(--w4)">In the browser</span></div>
 </div></div>
 <div class="rpp-demo__rule"></div>
 </div>
