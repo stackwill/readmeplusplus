@@ -75,16 +75,26 @@
 }
 .rpp-demo__page { border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
 .rpp-demo__area { position: relative; overflow: hidden; height: 150px; background: var(--subtle); }
+/* "Before" is the same README as GitHub renders plain Markdown: a 2em, 600-weight
+   heading with its hairline rule, then a 16px paragraph, on the page colour. */
 .rpp-demo__raw {
-  display: grid;
-  align-content: center;
-  gap: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   height: 100%;
   padding: 0 18px;
+  background: var(--ground);
   color: var(--text);
-  font: 500 15px/1.45 var(--font-mono);
 }
-.rpp-demo__raw b { color: var(--proof); font-weight: 650; }
+.slice .rpp-demo__raw h1 {
+  margin: 0 0 16px;
+  padding: 0 0 .3em;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font: 600 32px/1.25 var(--font-text);
+  letter-spacing: normal;
+}
+.slice .rpp-demo__raw p { margin: 0; font: 400 16px/1.5 var(--font-text); }
 .rpp-demo__reveal {
   position: absolute;
   inset: 0;
@@ -355,8 +365,8 @@
 <div class="rpp-demo__page">
 <div class="rpp-demo__area">
 <div class="rpp-demo__raw">
-<span><b>#</b> Contour</span>
-<span>A toolkit for 3D maps.</span>
+<h1>Contour</h1>
+<p>A toolkit for 3D maps.</p>
 </div>
 <div class="rpp-demo__reveal">
 <div class="rpp-demo__print">
