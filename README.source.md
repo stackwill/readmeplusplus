@@ -50,7 +50,9 @@
     linear-gradient(var(--line), var(--line)) center 1px / 100% 1px no-repeat;
 }
 .rpp-hero .rpp-hero__sub { margin: 0; color: var(--ink); font: 600 28px/1.35 var(--font-text); letter-spacing: -.02em; }
-.rpp-hero__sub mark { --c: var(--w1); }
+.rpp-hero__sub mark { --c: var(--w1); rotate: none; }
+/* Level with the text: the house tilt and uneven corners read as out of step at this size. */
+.rpp-hero__sub mark::before { inset: .1em -.06em 0; border-radius: .28em; }
 
 .rpp-demo {
   --paper: #20232a;
