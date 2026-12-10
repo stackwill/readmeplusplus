@@ -14,6 +14,14 @@
 
 **[Install](#install-with-your-agent)** · [What it can do](#what-it-can-do) · [How it works](#how-it-works) · [Write your own](#write-your-own) · [Building blocks](#building-blocks) · [Limits](#limits) · [Credits](#credits)
 
+<picture>
+  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/contour.dark.narrow.c6455f2d8c.webp">
+  <source media="(max-width: 1011px)" srcset="./assets/readme/contour.light.narrow.8cd7030718.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/contour.dark.00af5c0ee9.webp">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/contour.light.8c1279795d.webp">
+  <img alt="Contour, before and after Start with a Markdown README. Your agent can turn a bullet list into a diagram and keep the install command copyable. Before: plain Markdown Contour A toolkit for 3D maps. Install bun add contour Map workflow Pick terrain. Use a heightmap. Trace lines. Match heights. Stack layers. Stack low to high. After: readme++ Contour A toolkit for 3D maps. Install bun add contour Map workflow Pick terrain. Use a heightmap. Trace lines. Match heights. Stack layers. Stack low to high. Contour is a sample project. Try readme++ with the agent prompt below." src="./assets/readme/contour.light.8c1279795d.webp" width="100%">
+</picture>
+
 <div><a name="install-with-your-agent"></a></div>
 <picture>
   <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/install.dark.narrow.f03a037d0f.webp">

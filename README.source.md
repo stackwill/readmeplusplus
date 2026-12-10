@@ -54,169 +54,178 @@
 /* Level with the text: the house tilt and uneven corners read as out of step at this size. */
 .rpp-hero__sub mark::before { inset: .1em -.06em 0; border-radius: .28em; }
 
+/* ---------- Contour before and after ---------- */
 .rpp-demo {
-  --paper: #20232a;
-  --paper-ink: #fff0e5;
-  --plate: #ff7a3d;
-  --plate-side: #ad421d;
-  --plate-shadow: #73311e;
-  --plate-top: #ffa177;
+  --plate: #f47940;
+  --plate-side: #a84725;
+  --plate-top: #ffae73;
+  --outline: polygon(0 46%, 17% 24%, 39% 21%, 52% 4%, 74% 7%, 100% 27%, 98% 62%, 83% 80%, 61% 80%, 48% 96%, 23% 91%, 1% 72%);
   margin: 0;
+  padding-inline: 14px;
 }
 [data-theme="light"] .rpp-demo {
-  --paper: #fff2e9;
-  --paper-ink: #30231e;
-  --plate: #e66a34;
-  --plate-side: #ab411a;
-  --plate-shadow: #6d2e1c;
-  --plate-top: #f49160;
+  --plate: #e16a34;
+  --plate-side: #a44122;
+  --plate-top: #f7a66e;
 }
-.rpp-demo__file {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
-  color: var(--muted);
-  font: 550 13px/1.2 var(--font-mono);
+.rpp-demo__pages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 40px;
 }
-.rpp-demo__file::before {
-  width: 10px;
-  height: 12px;
-  background: currentColor;
-  clip-path: polygon(0 0, 63% 0, 100% 32%, 100% 100%, 0 100%, 0 0, 1px 1px, 1px calc(100% - 1px), calc(100% - 1px) calc(100% - 1px), calc(100% - 1px) 33%, 60% 1px, 1px 1px);
+.slice:has(> .rpp-demo) { padding-top: 8px; }
+.slice .rpp-demo__intro {
+  margin: 0 0 5px;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  font: 650 24px/1.25 var(--font-text);
+}
+.slice .rpp-demo__lede { margin: 0 0 24px; color: var(--muted); font-size: 16px; }
+.rpp-demo__page {
+  position: relative;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+  min-width: 0;
+  font: 400 16px/1.5 var(--font-text);
+}
+.rpp-demo__page + .rpp-demo__page::before {
+  position: absolute;
+  inset: 0 auto 0 -20px;
+  width: 1px;
+  background: var(--line);
   content: "";
 }
-.rpp-demo__page { border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
-.rpp-demo__area { position: relative; overflow: hidden; height: 150px; background: var(--subtle); }
-/* "Before" is the same README as GitHub renders plain Markdown: a 2em, 600-weight
-   heading with its hairline rule, then a 16px paragraph, on the page colour. */
-.rpp-demo__raw {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  height: 100%;
-  padding: 0 18px;
-  background: var(--ground);
-  color: var(--text);
-}
-.slice .rpp-demo__raw h1 {
-  margin: 0 0 16px;
-  padding: 0 0 .3em;
+.slice .rpp-demo__label {
+  margin: 0 0 18px;
+  padding-bottom: 9px;
   border-bottom: 1px solid var(--line);
-  color: var(--ink);
-  font: 600 32px/1.25 var(--font-text);
-  letter-spacing: normal;
+  color: var(--muted);
+  font: 400 15px/1.4 var(--font-text);
 }
-.slice .rpp-demo__raw p { margin: 0; font: 400 16px/1.5 var(--font-text); }
-.rpp-demo__reveal {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  animation: rpp-hero-clip 6s cubic-bezier(.48, .08, .22, 1) infinite;
+.rpp-demo__label strong { color: var(--ink); }
+.slice .rpp-demo__page h1 { margin: 0; color: var(--ink); }
+.slice .rpp-demo__plain h1 {
+  margin-bottom: 16px;
+  padding-bottom: .3em;
+  border-bottom: 1px solid var(--rule);
+  font: 600 2em/1.25 var(--font-text);
 }
-.rpp-demo__print {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 0 18px;
-  color: var(--paper-ink);
-  background: var(--paper);
-  animation: rpp-hero-art 6s cubic-bezier(.48, .08, .22, 1) infinite;
+.rpp-demo__page pre {
+  margin: 0;
+  padding: 16px;
+  border-radius: 6px;
+  color: var(--text);
+  background: var(--code);
+  font: 400 13.6px/1.45 var(--font-mono);
 }
-.rpp-demo__title {
-  z-index: 1;
-  font: 850 44px/.95 var(--font-display);
-  letter-spacing: -.052em;
+.rpp-demo__page pre code { padding: 0; color: inherit; background: none; font: inherit; }
+.rpp-demo__cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 154px;
+  align-items: center;
+  min-height: 92px;
 }
-.rpp-demo__detail {
-  z-index: 1;
-  margin-top: 11px;
-  font: 550 16px/1.25 var(--font-text);
+.slice .rpp-demo__cover h1 {
+  font: 825 53px/.98 var(--font-display);
+  letter-spacing: -.06em;
 }
+.slice .rpp-demo__cover p { margin: 10px 0 0; color: var(--ink); font-weight: 500; }
+.rpp-demo__cover mark { --c: var(--w1); rotate: none; }
+.rpp-demo__cover mark::before { inset: .12em -.04em 0; border-radius: .24em; }
 
-/* A small relief map, drawn with layered flat colour and hard edges. */
-.rpp-demo__relief {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 184px;
-  height: 100%;
-}
+/* The stacked cutouts follow the silhouette of the terrain up to the summit. */
+.rpp-demo__terrain { position: relative; height: 92px; }
+.rpp-demo__relief { position: relative; height: 92px; }
 .rpp-demo__relief i {
-  --outline: polygon(0 46%, 17% 24%, 39% 21%, 52% 4%, 74% 7%, 100% 27%, 98% 62%, 83% 80%, 61% 80%, 48% 96%, 23% 91%, 1% 72%);
   position: absolute;
-  right: calc(13px + var(--level) * 10px);
-  bottom: calc(11px + var(--level) * 16px);
-  width: calc(158px - var(--level) * 21px);
-  height: calc(80px - var(--level) * 8px);
+  right: calc(2px + var(--level) * 8px);
+  bottom: calc(3px + var(--level) * 15px);
+  width: calc(151px - var(--level) * 20px);
+  height: calc(63px - var(--level) * 7px);
   background: var(--plate-side);
   clip-path: var(--outline);
 }
 .rpp-demo__relief i::before {
   position: absolute;
-  inset: -6px 0 6px;
-  background: var(--plate);
+  inset: -5px 0 5px;
+  background: color-mix(in srgb, var(--plate-top) calc(var(--level) * 18%), var(--plate));
   clip-path: var(--outline);
   content: "";
 }
-.rpp-demo__relief i:nth-child(odd)::before {
-  background: color-mix(in srgb, var(--plate) 83%, var(--plate-shadow));
-}
-.rpp-demo__relief i:last-child::before {
-  background: var(--plate-top);
-}
+/* Lift the summit layer to show how the contour cutouts fit together. */
+.rpp-demo__relief i:last-child { transform: translateY(-7px); }
 .rpp-demo__relief i:last-child::after {
   position: absolute;
   top: 24%;
-  left: 55%;
-  width: 11px;
-  height: 11px;
-  background: #673019;
-  clip-path: polygon(43% 0, 57% 0, 57% 43%, 100% 43%, 100% 57%, 57% 57%,
-    57% 100%, 43% 100%, 43% 57%, 0 57%, 0 43%, 43% 43%);
+  left: 56%;
+  width: 9px;
+  height: 9px;
+  color: #692e1a;
+  background: currentColor;
+  clip-path: polygon(40% 0, 60% 0, 60% 40%, 100% 40%, 100% 60%, 60% 60%, 60% 100%, 40% 100%, 40% 60%, 0 60%, 0 40%, 40% 40%);
   content: "";
 }
-.rpp-demo__rule {
+.rpp-demo__relief svg {
   position: absolute;
-  inset: 0 0 0 auto;
-  width: 2px;
-  background: var(--proof);
-  opacity: 0;
-  animation: rpp-hero-rule 6s linear infinite;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: color-mix(in srgb, var(--w1) 55%, var(--line));
+  stroke-width: 1;
 }
-.rpp-demo__rule::after {
+.rpp-demo__relief .site-outline {
+  stroke: color-mix(in srgb, var(--w3) 70%, var(--line));
+}
+.slice .rpp-demo__ideas {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0 6px;
+  list-style: none;
+}
+.rpp-demo__ideas::before {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 8px;
-  height: 8px;
-  background: inherit;
+  inset: 12px calc(100% / 6) auto;
+  height: 12px;
+  background: linear-gradient(90deg, var(--w1), var(--w2), var(--w3));
+  clip-path: polygon(0 45%, 24% 45%, 24% 75%, 43% 75%, 43% 45%, 67% 45%, 67% 10%, 84% 10%, 84% 45%, 100% 45%, 100% 60%, 83% 60%, 83% 25%, 68% 25%, 68% 60%, 44% 60%, 44% 90%, 23% 90%, 23% 60%, 0 60%);
   content: "";
 }
-
-/* Start on the finished layout. Opposite translations keep the print still
-   while its clipping window moves. When the print comes back, the relief map
-   builds itself level by level, top level last. */
-@keyframes rpp-hero-clip {
-  0%, 18%, 78%, 100% { transform: translateX(0); }
-  31%, 51% { transform: translateX(-100%); }
+.slice .rpp-demo__ideas li { position: relative; display: grid; grid-template-rows: 36px auto 1fr; justify-items: center; gap: 7px; margin: 0; text-align: center; }
+.rpp-demo__ideas small { color: var(--text); font-size: 14px; line-height: 1.35; }
+.rpp-demo__ideas li:nth-child(1) { --c: var(--w1); --next: var(--w2); }
+.rpp-demo__ideas li:nth-child(2) { --c: var(--w2); --next: var(--w3); }
+.rpp-demo__ideas li:nth-child(3) { --c: var(--w3); }
+.rpp-demo__ideas .chip {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 36px;
+  padding: 0;
+  border-radius: 0;
+  background: var(--ground);
+  box-shadow: 0 0 0 4px var(--ground);
 }
-@keyframes rpp-hero-art {
-  0%, 18%, 78%, 100% { transform: translateX(0); }
-  31%, 51% { transform: translateX(100%); }
+.rpp-demo__ideas .chip::before {
+  position: absolute;
+  inset: 1px 0;
+  background: var(--c);
+  clip-path: var(--outline);
+  content: "";
 }
-@keyframes rpp-hero-rule {
-  0%, 17%, 32%, 50%, 79%, 100% { opacity: 0; }
-  19%, 29%, 52%, 76% { opacity: 1; }
-}
-.rpp-demo__relief i { animation: rpp-relief 6s cubic-bezier(.3, 0, .2, 1) infinite; animation-delay: calc((var(--level) - 4) * .12s); }
-@keyframes rpp-relief {
-  0%, 50% { transform: none; opacity: 1; }
-  52%, 64% { transform: translateY(calc(var(--level) * 16px + 18px)); opacity: 0; }
-  73% { transform: translateY(-5px); opacity: 1; }
-  78%, 100% { transform: none; opacity: 1; }
+.rpp-demo__ideas svg { position: relative; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linejoin: round; stroke-linecap: round; }
+.rpp-demo__caption {
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font: 400 15px/1.5 var(--font-text);
 }
 
 /* ---------- After the prompt: what your agent does ---------- */
@@ -317,9 +326,63 @@
   .rpp-hero .rpp-hero__wordmark { margin-bottom: 18px; font-size: 70px; }
   .rpp-hero__summary { padding-top: 15px; }
   .rpp-hero .rpp-hero__sub { font-size: 22px; }
-  .rpp-demo__area { height: 136px; }
-  .rpp-demo__title { font-size: 41px; }
-  .rpp-demo__file { font-size: 14px; }
+  .rpp-demo { padding-inline: 8px; }
+  .slice .rpp-demo__lede { margin-bottom: 20px; }
+  .rpp-demo__pages { column-gap: 14px; }
+  .rpp-demo__page { grid-row: span 7; }
+  .rpp-demo__page + .rpp-demo__page::before { left: -7px; }
+  .slice .rpp-demo__label { margin-bottom: 14px; }
+  .rpp-demo__workflow, .rpp-demo__workflow ul {
+    display: grid;
+    grid-template-rows: subgrid;
+  }
+  .rpp-demo__workflow { grid-row: span 4; }
+  .rpp-demo__workflow ul { grid-row: span 3; row-gap: 9px; }
+  .slice .rpp-demo__plain ul { margin-bottom: 0; padding-left: 1.15em; }
+  .slice .rpp-demo__plain li + li { margin-top: 0; }
+  .rpp-demo__plain li strong { display: block; }
+  .slice .rpp-demo__page h2 { margin: 17px 0 11px; font-size: 19px; }
+  .rpp-demo__cover {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 8px;
+    min-height: 0;
+  }
+  .rpp-demo__cover > div:first-child { display: contents; }
+  .slice .rpp-demo__cover h1 { grid-column: 1 / -1; font-size: 39px; }
+  .slice .rpp-demo__cover p { margin: 0; line-height: 1.4; white-space: nowrap; }
+  .rpp-demo__terrain { width: 96px; height: 43px; margin-top: 7px; justify-self: end; }
+  .rpp-demo__relief {
+    position: absolute;
+    right: 1px;
+    bottom: 0;
+    width: 154px;
+    scale: .56;
+    transform-origin: right bottom;
+  }
+  .rpp-demo__page pre { padding: 12px 8px; font-size: 13.6px; }
+  .slice .rpp-demo__ideas { grid-template-columns: 1fr; gap: 9px; padding: 0; }
+  .rpp-demo__ideas::before { display: none; }
+  .rpp-demo__ideas li:not(:last-child)::before {
+    position: absolute;
+    inset: 14px auto -23px 11px;
+    width: 7px;
+    background: linear-gradient(var(--c), var(--next));
+    clip-path: polygon(0 0, 25% 0, 25% 35%, 100% 35%, 100% 65%, 25% 65%, 25% 100%, 0 100%, 0 62%, 75% 62%, 75% 38%, 0 38%);
+    content: "";
+  }
+  .slice .rpp-demo__ideas li {
+    grid-template: auto auto / 24px minmax(0, 1fr);
+    justify-items: start;
+    align-items: start;
+    align-content: start;
+    gap: 0 5px;
+    text-align: left;
+  }
+  .rpp-demo__ideas .chip { grid-row: span 2; width: 24px; height: 27px; margin-top: 2px; }
+  .rpp-demo__ideas svg { width: 18px; height: 18px; }
+  .rpp-demo__ideas small { max-width: none; font-size: 15.5px; }
+  .rpp-demo__caption { font-size: 17px; }
   .slice .track { grid-template-columns: 1fr; }
   .track::before { left: 17px; right: auto; top: 18px; bottom: 40px; width: 3px; height: auto; background: linear-gradient(180deg, var(--w1), var(--w2), var(--w3), var(--w4)); }
   .slice .track li { min-height: 36px; padding: 4px 0 22px 54px; }
@@ -379,6 +442,62 @@
 <!-- rpp:live -->
 **[Install](#install-with-your-agent)** · [What it can do](#what-it-can-do) · [How it works](#how-it-works) · [Write your own](#write-your-own) · [Building blocks](#building-blocks) · [Limits](#limits) · [Credits](#credits)
 <!-- /rpp:live -->
+
+<!-- rpp:slice id="contour" -->
+<figure class="rpp-demo">
+<h2 class="rpp-demo__intro">Contour, before and after</h2>
+<p class="rpp-demo__lede">Start with a Markdown README. Your agent can turn a bullet list into a diagram and keep the install command copyable.</p>
+<div class="rpp-demo__pages">
+<article class="rpp-demo__page rpp-demo__plain">
+<p class="rpp-demo__label"><strong>Before:</strong> plain Markdown</p>
+<header>
+<h1>Contour</h1>
+<p>A toolkit for 3D maps.</p>
+</header>
+<div>
+<h2>Install</h2>
+<pre><code>bun add contour</code></pre>
+</div>
+<div class="rpp-demo__workflow">
+<h2>Map workflow</h2>
+<ul>
+<li><strong>Pick terrain.</strong> Use a heightmap.</li>
+<li><strong>Trace lines.</strong> Match heights.</li>
+<li><strong>Stack layers.</strong> Stack low to high.</li>
+</ul>
+</div>
+</article>
+<article class="rpp-demo__page">
+<p class="rpp-demo__label"><strong>After:</strong> readme++</p>
+<header class="rpp-demo__cover">
+<div>
+<h1>Contour</h1>
+<p>A toolkit for <mark>3D maps.</mark></p>
+</div>
+<div class="rpp-demo__terrain" aria-hidden="true"><div class="rpp-demo__relief">
+<svg viewBox="0 0 154 92" preserveAspectRatio="none">
+<path class="site-outline" d="M2 70 18 52l24-3 16-16 26 1 22 9 37 9 9 13-5 15-22 4-32-1-18 8-37-1-22-5Z"/>
+<path stroke-dasharray="2 3" d="M12 54h128M25 36h106M36 18h81M38 7v78M57 6v80M76 5v86M95 9v78M114 16v68"/>
+</svg>
+<i style="--level:0"></i><i style="--level:1"></i><i style="--level:2"></i><i style="--level:3"></i><i style="--level:4"></i>
+</div></div>
+</header>
+<div>
+<h2 class="gh">Install</h2>
+<pre><code>bun add contour</code></pre>
+</div>
+<div class="rpp-demo__workflow">
+<h2 class="gh">Map workflow</h2>
+<ul class="rpp-demo__ideas">
+<li><span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2.5 13 9.5-7 9.5 5-9.5 7Z"/><path d="m5.5 10.8 9.5 5m-6.5-7.2 9.5 5M5.5 14.6l9.5-7m-6.4 8.7 9.5-7"/></svg></span><strong>Pick terrain.</strong><small>Use a heightmap.</small></li>
+<li><span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 12.5c1-2.8 3.2-2 4.6-4.5s8.2-3.8 11-1.5 1.9 6-1 7.4-3.8 4.6-8 4.4-7.8-2.3-6.6-5.8Z"/><path d="M7.5 13c0-1.2 2-2.2 3.3-3.2s3.3-2 5.3-1 1.6 2.5-.1 3.6-3 2.7-5.5 2.6-3-1-3-2Z"/></svg></span><strong>Trace lines.</strong><small>Match heights.</small></li>
+<li><span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 9 4-2 4 .4 4-2.4L21 8l-1 3-5 1-4 2-7-2Z"/><path d="m3 13 1 2 7 2 4-2 5-1 1-2M3 17l1 2 7 2 4-2 5-1 1-2"/></svg></span><strong>Stack layers.</strong><small>Stack low to high.</small></li>
+</ul>
+</div>
+</article>
+</div>
+<figcaption class="rpp-demo__caption">Contour is a sample project. Try readme++ with the agent prompt below.</figcaption>
+</figure>
 
 <!-- rpp:slice id="install" anchor="install-with-your-agent" -->
 <h2 class="gh">Install with your agent</h2>
