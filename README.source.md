@@ -28,7 +28,14 @@
 }
 /* A slow, continuous turn. A plus looks the same every 90 degrees, so 180 degrees per loop has no seam.
  */
-@keyframes rpp-plus { from { --rpp-plus-angle: 0deg; } to { --rpp-plus-angle: 180deg; } }
+@keyframes rpp-plus { from { --rpp-plus-angle: 0deg; } to { --rpp-plus-angle: 360deg; } }
+/* A light motion blur: two faint copies trail the turn. */
+.rpp-hero__wordmark i { position: relative; }
+.rpp-hero__wordmark i::before, .rpp-hero__wordmark i::after { position: absolute; inset: 0; transform-origin: 55.9% 51.1%; content: "+"; animation: rpp-plus-blur 6s linear infinite; }
+/* Frame 0 is also the reduced-motion still, so the trail is off there. */
+@keyframes rpp-plus-blur { 0%, 100% { opacity: 0; } 4%, 96% { opacity: var(--o); } }
+.rpp-hero__wordmark i::before { --o: .24; rotate: -6deg; }
+.rpp-hero__wordmark i::after { --o: .1; rotate: -12deg; }
 [data-theme="light"] .rpp-hero__wordmark i { --plus-glint: #f08a55; }
 .rpp-hero__summary {
   padding-top: 22px;
