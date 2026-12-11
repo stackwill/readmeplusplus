@@ -5,11 +5,11 @@
   <source media="(max-width: 1011px) and (prefers-reduced-motion: reduce)" srcset="./assets/readme/hero.light.narrow.9125c3ded5.webp">
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme:dark)" srcset="./assets/readme/hero.dark.8c1d1d4eda.webp">
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/readme/hero.light.40cfd355e0.webp">
-  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/hero.dark.narrow.anim.aff419c947.webp">
-  <source media="(max-width: 1011px)" srcset="./assets/readme/hero.light.narrow.anim.61e626db44.webp">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/hero.dark.anim.94eb35d59a.webp">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/hero.light.anim.453eaf1d4d.webp">
-  <img alt="readme++ Custom GitHub README engine for your agent." src="./assets/readme/hero.light.anim.453eaf1d4d.webp" width="100%">
+  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/hero.dark.narrow.anim.a9666119b8.webp">
+  <source media="(max-width: 1011px)" srcset="./assets/readme/hero.light.narrow.anim.952b0be860.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/hero.dark.anim.3aeadca8e7.webp">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/hero.light.anim.bc534d3611.webp">
+  <img alt="readme++ Custom GitHub README engine for your agent." src="./assets/readme/hero.light.anim.bc534d3611.webp" width="100%">
 </picture>
 
 **[Install](#install-with-your-agent)** · [What it can do](#what-it-can-do) · [How it works](#how-it-works) · [Write your own](#write-your-own) · [Building blocks](#building-blocks) · [Limits](#limits) · [Credits](#credits)

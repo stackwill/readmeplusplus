@@ -24,24 +24,11 @@
   /* Tight tracking shifts the ink centre inside the glyph box. */
   transform-origin: 55.9% 51.1%;
   transform: rotate(var(--rpp-plus-angle));
-  animation: rpp-plus 6s infinite;
+  animation: rpp-plus 6s linear infinite;
 }
-.rpp-hero__wordmark i + i { animation-name: rpp-plus-2; }
-@keyframes rpp-plus {
-  0%, 29% { --rpp-plus-angle: 0deg; color: var(--proof); animation-timing-function: cubic-bezier(.5, 0, .2, 1.35); }
-  36% { --rpp-plus-angle: 90deg; color: var(--plus-glint, #ffb08a); }
-  43%, 76% { --rpp-plus-angle: 90deg; color: var(--proof); animation-timing-function: cubic-bezier(.5, 0, .2, 1.35); }
-  83% { --rpp-plus-angle: 0deg; color: var(--plus-glint, #ffb08a); }
-  90%, 100% { --rpp-plus-angle: 0deg; color: var(--proof); }
-}
-/* The second + is its own keyframes rather than a delay, so both reset on the same frame. */
-@keyframes rpp-plus-2 {
-  0%, 32% { --rpp-plus-angle: 0deg; color: var(--proof); animation-timing-function: cubic-bezier(.5, 0, .2, 1.35); }
-  39% { --rpp-plus-angle: 90deg; color: var(--plus-glint, #ffb08a); }
-  46%, 79% { --rpp-plus-angle: 90deg; color: var(--proof); animation-timing-function: cubic-bezier(.5, 0, .2, 1.35); }
-  86% { --rpp-plus-angle: 0deg; color: var(--plus-glint, #ffb08a); }
-  93%, 100% { --rpp-plus-angle: 0deg; color: var(--proof); }
-}
+/* A slow, continuous turn. A plus looks the same every 90 degrees, so 180 degrees per loop has no seam.
+ */
+@keyframes rpp-plus { from { --rpp-plus-angle: 0deg; } to { --rpp-plus-angle: 180deg; } }
 [data-theme="light"] .rpp-hero__wordmark i { --plus-glint: #f08a55; }
 .rpp-hero__summary {
   padding-top: 22px;
