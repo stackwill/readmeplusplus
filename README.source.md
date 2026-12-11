@@ -54,179 +54,75 @@
 /* Level with the text: the house tilt and uneven corners read as out of step at this size. */
 .rpp-hero__sub mark::before { inset: .1em -.06em 0; border-radius: .28em; }
 
-/* ---------- Contour before and after ---------- */
-.rpp-demo {
-  --plate: #f47940;
-  --plate-side: #a84725;
-  --plate-top: #ffae73;
+/* ---------- Contour before and after: two README windows on a stage ---------- */
+.cmp {
+  --plate: #ff7a3d; --plate-side: #ad421d; --plate-shadow: #73311e; --plate-top: #ffa177;
+  --stage: #161b22; --stage-dot: rgba(240, 246, 252, .07); --card-shadow: 0 18px 40px rgba(1, 4, 9, .55), 0 2px 6px rgba(1, 4, 9, .4);
+  margin: 0; padding: 26px 24px 18px; border: 1px solid var(--line); border-radius: 16px;
+  background: radial-gradient(var(--stage-dot) 1px, transparent 1.5px) 0 0 / 14px 14px, var(--stage);
+}
+[data-theme="light"] .cmp {
+  --plate: #e66a34; --plate-side: #ab411a; --plate-shadow: #6d2e1c; --plate-top: #f49160;
+  --stage: #f3f5f8; --stage-dot: rgba(31, 35, 40, .09); --card-shadow: 0 16px 36px rgba(31, 35, 40, .16), 0 2px 6px rgba(31, 35, 40, .08);
+}
+.cmp__row { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+.cmp__side { min-width: 0; }
+.slice .cmp__tag { margin: 0 0 12px 2px; color: var(--muted); font: 850 34px/1 var(--font-display); letter-spacing: -.03em; }
+.slice .cmp__side--after .cmp__tag { color: var(--ink); }
+.cmp__tag span { color: var(--proof); }
+/* The arrow between the two windows. */
+.cmp__arrow { position: absolute; left: 50%; top: 50%; z-index: 2; display: grid; place-items: center; width: 34px; height: 34px; margin: 0 0 0 -17px; border-radius: 50%; background: var(--proof); box-shadow: 0 0 0 5px var(--stage); }
+.cmp__arrow::before { width: 13px; height: 13px; background: #fff; clip-path: polygon(0 40%, 55% 40%, 55% 10%, 100% 50%, 55% 90%, 55% 60%, 0 60%); content: ""; }
+.cmp__win { overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--ground); box-shadow: var(--card-shadow); }
+.cmp__bar { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border-bottom: 1px solid var(--line); background: var(--subtle); color: var(--ink); font: 600 12.5px/1 var(--font-text); }
+.cmp__bar::before { width: 13px; height: 13px; background: var(--muted); clip-path: polygon(0 10%, 30% 10%, 30% 25%, 70% 25%, 70% 10%, 100% 10%, 100% 90%, 0 90%, 0 10%, 12% 22%, 12% 78%, 88% 78%, 88% 37%, 12% 37%, 12% 22%); content: ""; }
+.cmp__bar span { color: var(--muted); font-weight: 400; }
+.cmp__body { position: relative; height: 414px; overflow: hidden; }
+.cmp__body::after { position: absolute; inset: auto 0 0; height: 30px; background: linear-gradient(transparent, var(--ground)); content: ""; }
+/* Each page is laid out at full README size, then shrunk to fit the window. */
+.pg { width: 540px; --k: .685; padding: 22px 26px 0; transform: scale(var(--k, .66)); transform-origin: 0 0; color: var(--text); font: 400 16px/1.5 var(--font-text); }
+.slice .pg h1, .slice .pg h2, .slice .pg p, .slice .pg ul, .slice .pg pre { margin: 0; letter-spacing: normal; }
+.slice .pg h2 { margin: 24px 0 14px; padding-bottom: 7px; color: var(--ink); font: 600 24px/1.25 var(--font-text); border-bottom: 1px solid var(--line); }
+.slice .pg pre { padding: 15px 16px; border-radius: 6px; background: var(--subtle); color: var(--ink); font: 400 15px/1.5 var(--font-mono); }
+/* Before: GitHub's own rendering. */
+.slice .pg--md h1 { padding-bottom: .3em; border-bottom: 1px solid var(--line); color: var(--ink); font: 600 32px/1.25 var(--font-text); }
+.slice .pg--md h1 + p { margin-top: 16px; }
+.slice .pg--md h2 + p { margin-bottom: 14px; }
+.slice .pg--md ul { padding-left: 2em; }
+.slice .pg--md li + li { margin-top: 4px; }
+/* After. */
+.pg__head { position: relative; display: flex; flex-direction: column; justify-content: center; height: 156px; }
+.pg__title { position: relative; z-index: 1; color: var(--ink); font: 850 76px/.92 var(--font-display); letter-spacing: -.055em; }
+.pg__title span { color: var(--proof); }
+.slice .pg__sub { position: relative; z-index: 1; margin-top: 14px; color: var(--ink); font: 500 22px/1.3 var(--font-text); letter-spacing: -.012em; }
+.pg__sub mark { --c: var(--w1); rotate: none; }
+.pg__sub mark::before { inset: .1em -.06em 0; border-radius: .26em; }
+.pg__rings { position: absolute; right: -14px; top: 4px; width: 236px; height: 144px; color: var(--line); }
+.pg__rings path { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.pg__rings path:nth-child(2) { stroke: color-mix(in srgb, var(--proof) 50%, var(--line)); }
+.slice .pg--rpp h2.gh { border-bottom: 0; }
+.pg__os { display: flex; gap: 8px; margin: -2px 0 12px; }
+.pg__os span { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px 0 11px; border: 1px solid var(--line); border-radius: 99px; color: var(--ink); font: 550 16px/1 var(--font-text); }
+.pg__os svg { width: 17px; height: 17px; fill: currentColor; }
+.pg__feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.pg__feats figure { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; }
+.pg__feats svg { display: block; width: 100%; height: 92px; background: var(--subtle); }
+.pg__feats figcaption { padding: 9px 12px 11px; color: var(--ink); font: 600 15px/1.25 var(--font-text); }
+.pg__feats figcaption small { display: block; margin-top: 2px; color: var(--muted); font-weight: 400; font-size: 13.5px; }
+.ln { fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+/* The relief map: layered flat colour with hard edges. */
+.relief { position: absolute; right: 10px; bottom: 2px; width: 184px; height: 150px; scale: .86; transform-origin: 100% 100%; }
+.relief i {
   --outline: polygon(0 46%, 17% 24%, 39% 21%, 52% 4%, 74% 7%, 100% 27%, 98% 62%, 83% 80%, 61% 80%, 48% 96%, 23% 91%, 1% 72%);
-  margin: 0;
-  padding-inline: 14px;
+  position: absolute; right: calc(13px + var(--level) * 10px); bottom: calc(11px + var(--level) * 16px);
+  width: calc(158px - var(--level) * 21px); height: calc(80px - var(--level) * 8px);
+  background: var(--plate-side); clip-path: var(--outline);
 }
-[data-theme="light"] .rpp-demo {
-  --plate: #e16a34;
-  --plate-side: #a44122;
-  --plate-top: #f7a66e;
-}
-.rpp-demo__pages {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 40px;
-}
-.slice:has(> .rpp-demo) { padding-top: 8px; }
-.slice .rpp-demo__intro {
-  margin: 0 0 5px;
-  padding: 0;
-  border: 0;
-  color: var(--ink);
-  font: 650 24px/1.25 var(--font-text);
-}
-.slice .rpp-demo__lede { margin: 0 0 24px; color: var(--muted); font-size: 16px; }
-.rpp-demo__page {
-  position: relative;
-  display: grid;
-  grid-template-rows: subgrid;
-  grid-row: span 4;
-  min-width: 0;
-  font: 400 16px/1.5 var(--font-text);
-}
-.rpp-demo__page + .rpp-demo__page::before {
-  position: absolute;
-  inset: 0 auto 0 -20px;
-  width: 1px;
-  background: var(--line);
-  content: "";
-}
-.slice .rpp-demo__label {
-  margin: 0 0 18px;
-  padding-bottom: 9px;
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-  font: 400 15px/1.4 var(--font-text);
-}
-.rpp-demo__label strong { color: var(--ink); }
-.slice .rpp-demo__page h1 { margin: 0; color: var(--ink); }
-.slice .rpp-demo__plain h1 {
-  margin-bottom: 16px;
-  padding-bottom: .3em;
-  border-bottom: 1px solid var(--rule);
-  font: 600 2em/1.25 var(--font-text);
-}
-.rpp-demo__page pre {
-  margin: 0;
-  padding: 16px;
-  border-radius: 6px;
-  color: var(--text);
-  background: var(--code);
-  font: 400 13.6px/1.45 var(--font-mono);
-}
-.rpp-demo__page pre code { padding: 0; color: inherit; background: none; font: inherit; }
-.rpp-demo__cover {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 154px;
-  align-items: center;
-  min-height: 92px;
-}
-.slice .rpp-demo__cover h1 {
-  font: 825 53px/.98 var(--font-display);
-  letter-spacing: -.06em;
-}
-.slice .rpp-demo__cover p { margin: 10px 0 0; color: var(--ink); font-weight: 500; }
-.rpp-demo__cover mark { --c: var(--w1); rotate: none; }
-.rpp-demo__cover mark::before { inset: .12em -.04em 0; border-radius: .24em; }
-
-/* The stacked cutouts follow the silhouette of the terrain up to the summit. */
-.rpp-demo__terrain { position: relative; height: 92px; }
-.rpp-demo__relief { position: relative; height: 92px; }
-.rpp-demo__relief i {
-  position: absolute;
-  right: calc(2px + var(--level) * 8px);
-  bottom: calc(3px + var(--level) * 15px);
-  width: calc(151px - var(--level) * 20px);
-  height: calc(63px - var(--level) * 7px);
-  background: var(--plate-side);
-  clip-path: var(--outline);
-}
-.rpp-demo__relief i::before {
-  position: absolute;
-  inset: -5px 0 5px;
-  background: color-mix(in srgb, var(--plate-top) calc(var(--level) * 18%), var(--plate));
-  clip-path: var(--outline);
-  content: "";
-}
-/* Lift the summit layer to show how the contour cutouts fit together. */
-.rpp-demo__relief i:last-child { transform: translateY(-7px); }
-.rpp-demo__relief i:last-child::after {
-  position: absolute;
-  top: 24%;
-  left: 56%;
-  width: 9px;
-  height: 9px;
-  color: #692e1a;
-  background: currentColor;
-  clip-path: polygon(40% 0, 60% 0, 60% 40%, 100% 40%, 100% 60%, 60% 60%, 60% 100%, 40% 100%, 40% 60%, 0 60%, 0 40%, 40% 40%);
-  content: "";
-}
-.rpp-demo__relief svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: color-mix(in srgb, var(--w1) 55%, var(--line));
-  stroke-width: 1;
-}
-.rpp-demo__relief .site-outline {
-  stroke: color-mix(in srgb, var(--w3) 70%, var(--line));
-}
-.slice .rpp-demo__ideas {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin: 0;
-  padding: 0 6px;
-  list-style: none;
-}
-.rpp-demo__ideas::before {
-  position: absolute;
-  inset: 12px calc(100% / 6) auto;
-  height: 12px;
-  background: linear-gradient(90deg, var(--w1), var(--w2), var(--w3));
-  clip-path: polygon(0 45%, 24% 45%, 24% 75%, 43% 75%, 43% 45%, 67% 45%, 67% 10%, 84% 10%, 84% 45%, 100% 45%, 100% 60%, 83% 60%, 83% 25%, 68% 25%, 68% 60%, 44% 60%, 44% 90%, 23% 90%, 23% 60%, 0 60%);
-  content: "";
-}
-.slice .rpp-demo__ideas li { position: relative; display: grid; grid-template-rows: 36px auto 1fr; justify-items: center; gap: 7px; margin: 0; text-align: center; }
-.rpp-demo__ideas small { color: var(--text); font-size: 14px; line-height: 1.35; }
-.rpp-demo__ideas li:nth-child(1) { --c: var(--w1); --next: var(--w2); }
-.rpp-demo__ideas li:nth-child(2) { --c: var(--w2); --next: var(--w3); }
-.rpp-demo__ideas li:nth-child(3) { --c: var(--w3); }
-.rpp-demo__ideas .chip {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 36px;
-  padding: 0;
-  border-radius: 0;
-  background: var(--ground);
-  box-shadow: 0 0 0 4px var(--ground);
-}
-.rpp-demo__ideas .chip::before {
-  position: absolute;
-  inset: 1px 0;
-  background: var(--c);
-  clip-path: var(--outline);
-  content: "";
-}
-.rpp-demo__ideas svg { position: relative; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linejoin: round; stroke-linecap: round; }
-.rpp-demo__caption {
-  margin-top: 24px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font: 400 15px/1.5 var(--font-text);
-}
+.relief i::before { position: absolute; inset: -6px 0 6px; background: var(--plate); clip-path: var(--outline); content: ""; }
+.relief i:nth-child(odd)::before { background: color-mix(in srgb, var(--plate) 83%, var(--plate-shadow)); }
+.relief i:last-child::before { background: var(--plate-top); }
+.relief i:last-child::after { position: absolute; top: 24%; left: 55%; width: 11px; height: 11px; background: #673019; clip-path: polygon(43% 0, 57% 0, 57% 43%, 100% 43%, 100% 57%, 57% 57%, 57% 100%, 43% 100%, 43% 57%, 0 57%, 0 43%, 43% 43%); content: ""; }
+.cmp__cap { display: flex; justify-content: center; margin: 16px 0 0; color: var(--muted); font: 500 14px/1 var(--font-text); }
 
 /* ---------- After the prompt: what your agent does ---------- */
 /* What your agent does: four stops on one colour track */
@@ -326,63 +222,15 @@
   .rpp-hero .rpp-hero__wordmark { margin-bottom: 18px; font-size: 70px; }
   .rpp-hero__summary { padding-top: 15px; }
   .rpp-hero .rpp-hero__sub { font-size: 22px; }
-  .rpp-demo { padding-inline: 8px; }
-  .slice .rpp-demo__lede { margin-bottom: 20px; }
-  .rpp-demo__pages { column-gap: 14px; }
-  .rpp-demo__page { grid-row: span 7; }
-  .rpp-demo__page + .rpp-demo__page::before { left: -7px; }
-  .slice .rpp-demo__label { margin-bottom: 14px; }
-  .rpp-demo__workflow, .rpp-demo__workflow ul {
-    display: grid;
-    grid-template-rows: subgrid;
-  }
-  .rpp-demo__workflow { grid-row: span 4; }
-  .rpp-demo__workflow ul { grid-row: span 3; row-gap: 9px; }
-  .slice .rpp-demo__plain ul { margin-bottom: 0; padding-left: 1.15em; }
-  .slice .rpp-demo__plain li + li { margin-top: 0; }
-  .rpp-demo__plain li strong { display: block; }
-  .slice .rpp-demo__page h2 { margin: 17px 0 11px; font-size: 19px; }
-  .rpp-demo__cover {
-    grid-template-columns: minmax(0, 1fr);
-    align-content: start;
-    gap: 8px;
-    min-height: 0;
-  }
-  .rpp-demo__cover > div:first-child { display: contents; }
-  .slice .rpp-demo__cover h1 { grid-column: 1 / -1; font-size: 39px; }
-  .slice .rpp-demo__cover p { margin: 0; line-height: 1.4; white-space: nowrap; }
-  .rpp-demo__terrain { width: 96px; height: 43px; margin-top: 7px; justify-self: end; }
-  .rpp-demo__relief {
-    position: absolute;
-    right: 1px;
-    bottom: 0;
-    width: 154px;
-    scale: .56;
-    transform-origin: right bottom;
-  }
-  .rpp-demo__page pre { padding: 12px 8px; font-size: 13.6px; }
-  .slice .rpp-demo__ideas { grid-template-columns: 1fr; gap: 9px; padding: 0; }
-  .rpp-demo__ideas::before { display: none; }
-  .rpp-demo__ideas li:not(:last-child)::before {
-    position: absolute;
-    inset: 14px auto -23px 11px;
-    width: 7px;
-    background: linear-gradient(var(--c), var(--next));
-    clip-path: polygon(0 0, 25% 0, 25% 35%, 100% 35%, 100% 65%, 25% 65%, 25% 100%, 0 100%, 0 62%, 75% 62%, 75% 38%, 0 38%);
-    content: "";
-  }
-  .slice .rpp-demo__ideas li {
-    grid-template: auto auto / 24px minmax(0, 1fr);
-    justify-items: start;
-    align-items: start;
-    align-content: start;
-    gap: 0 5px;
-    text-align: left;
-  }
-  .rpp-demo__ideas .chip { grid-row: span 2; width: 24px; height: 27px; margin-top: 2px; }
-  .rpp-demo__ideas svg { width: 18px; height: 18px; }
-  .rpp-demo__ideas small { max-width: none; font-size: 15.5px; }
-  .rpp-demo__caption { font-size: 17px; }
+  .cmp { padding: 18px 12px 14px; }
+  .cmp__row { grid-template-columns: 1fr; gap: 36px; }
+  .slice .cmp__tag { font-size: 30px; }
+  .pg { --k: .62; }
+  .cmp__body { height: 366px; }
+  .cmp__side:first-child .cmp__body { height: 296px; }
+  .cmp__arrow { display: none; }
+  .cmp__bar { height: 40px; font-size: 15px; }
+  .cmp__cap { font-size: 15px; }
   .slice .track { grid-template-columns: 1fr; }
   .track::before { left: 17px; right: auto; top: 18px; bottom: 40px; width: 3px; height: auto; background: linear-gradient(180deg, var(--w1), var(--w2), var(--w3), var(--w4)); }
   .slice .track li { min-height: 36px; padding: 4px 0 22px 54px; }
@@ -444,59 +292,38 @@
 <!-- /rpp:live -->
 
 <!-- rpp:slice id="contour" -->
-<figure class="rpp-demo">
-<h2 class="rpp-demo__intro">Contour, before and after</h2>
-<p class="rpp-demo__lede">Start with a Markdown README. Your agent can turn a bullet list into a diagram and keep the install command copyable.</p>
-<div class="rpp-demo__pages">
-<article class="rpp-demo__page rpp-demo__plain">
-<p class="rpp-demo__label"><strong>Before:</strong> plain Markdown</p>
-<header>
+<figure class="cmp" aria-label="Sample project: the Contour README before and after readme++">
+<div class="cmp__row">
+<div class="cmp__side">
+<p class="cmp__tag">Before</p>
+<div class="cmp__win"><div class="cmp__bar">README.md <span>· plain Markdown</span></div><div class="cmp__body">
+<div class="pg pg--md">
 <h1>Contour</h1>
 <p>A toolkit for 3D maps.</p>
-</header>
-<div>
 <h2>Install</h2>
-<pre><code>bun add contour</code></pre>
+<p>Works on macOS, Linux and Windows.</p>
+<pre>bun add contour</pre>
+<h2>Features</h2>
+<ul><li>Contour lines from any heightmap</li><li>Layered 3D relief</li><li>Export to SVG and PNG</li></ul>
+</div></div></div>
 </div>
-<div class="rpp-demo__workflow">
-<h2>Map workflow</h2>
-<ul>
-<li><strong>Pick terrain.</strong> Use a heightmap.</li>
-<li><strong>Trace lines.</strong> Match heights.</li>
-<li><strong>Stack layers.</strong> Stack low to high.</li>
-</ul>
-</div>
-</article>
-<article class="rpp-demo__page">
-<p class="rpp-demo__label"><strong>After:</strong> readme++</p>
-<header class="rpp-demo__cover">
-<div>
-<h1>Contour</h1>
-<p>A toolkit for <mark>3D maps.</mark></p>
-</div>
-<div class="rpp-demo__terrain" aria-hidden="true"><div class="rpp-demo__relief">
-<svg viewBox="0 0 154 92" preserveAspectRatio="none">
-<path class="site-outline" d="M2 70 18 52l24-3 16-16 26 1 22 9 37 9 9 13-5 15-22 4-32-1-18 8-37-1-22-5Z"/>
-<path stroke-dasharray="2 3" d="M12 54h128M25 36h106M36 18h81M38 7v78M57 6v80M76 5v86M95 9v78M114 16v68"/>
-</svg>
-<i style="--level:0"></i><i style="--level:1"></i><i style="--level:2"></i><i style="--level:3"></i><i style="--level:4"></i>
-</div></div>
-</header>
-<div>
+<div class="cmp__arrow" aria-hidden="true"></div>
+<div class="cmp__side cmp__side--after">
+<p class="cmp__tag">After<span>.</span></p>
+<div class="cmp__win"><div class="cmp__bar">README.md <span>· readme++</span></div><div class="cmp__body">
+<div class="pg pg--rpp">
+<div class="pg__head"><svg class="pg__rings" viewBox="0 0 270 164" aria-hidden="true"><path d="M24 98C32 50 90 16 156 15s108 32 110 74-42 70-116 70S18 140 24 98Z"/><path d="M58 96c5-33 46-57 99-57s83 25 83 52-33 49-91 49-96-16-91-44Z"/><path d="M92 95c3-20 33-35 70-35s53 15 53 33-25 31-63 31-63-11-60-29Z"/></svg>
+<strong class="pg__title">Contour<span>.</span></strong><p class="pg__sub">A toolkit for <mark>3D maps.</mark></p>
+<div class="relief"><i style="--level:0"></i><i style="--level:1"></i><i style="--level:2"></i><i style="--level:3"></i><i style="--level:4"></i></div></div>
 <h2 class="gh">Install</h2>
-<pre><code>bun add contour</code></pre>
+<div class="pg__os"><span><svg viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>macOS</span><span><svg viewBox="0 0 24 24"><path d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z"/></svg>Linux</span><span><svg viewBox="0 0 24 24"><path d="M1 3.5 10 2.3V11.4H1ZM11.2 2.1 23 .5v10.9H11.2ZM1 12.6h9v9.1l-9-1.2ZM11.2 12.6H23v10.9l-11.8-1.6Z"/></svg>Windows</span></div>
+<pre>bun add contour</pre>
+<h2 class="gh">Features</h2>
+<div class="pg__feats"><figure><svg viewBox="0 0 160 92" class="ln"><path stroke="var(--w4)" d="M20 64c6-26 34-42 66-42s58 14 58 34-26 30-62 30-68-4-62-22Z"/><path stroke="var(--w3)" d="M40 60c4-16 24-26 46-26s38 9 38 22-18 20-42 20-46-2-42-16Z"/><path stroke="var(--w2)" d="M60 57c3-8 14-13 27-13s21 5 21 12-10 11-24 11-26-2-24-10Z"/><path stroke="var(--w1)" d="M76 55c1-3 5-5 10-5s8 2 8 5-4 5-9 5-10-1-9-5Z"/></svg><figcaption>Contour lines<small>Any heightmap</small></figcaption></figure><figure><svg viewBox="0 0 160 92"><path fill="var(--plate-side)" d="M30 64 80 80l50-16-50-16Z"/><path fill="var(--plate)" d="M30 60 80 76l50-16-50-16Z"/><path fill="var(--plate-side)" d="M46 50 80 61l34-11-34-11Z"/><path fill="color-mix(in srgb, var(--plate) 83%, var(--plate-shadow))" d="M46 46 80 57l34-11-34-11Z"/><path fill="var(--plate-side)" d="M60 36 80 43l20-7-20-7Z"/><path fill="var(--plate-top)" d="M60 32 80 39l20-7-20-7Z"/></svg><figcaption>3D relief<small>Stacked in layers</small></figcaption></figure><figure><svg viewBox="0 0 160 92" class="ln"><g stroke="var(--muted)"><path d="M38 20h38l12 12v42H38Z"/><path d="M76 20v12h12"/><path d="M84 26h26l12 12v40H84"/></g><text x="49" y="60" fill="var(--ink)" style="font:700 13px var(--font-mono)">SVG</text><text x="96" y="66" fill="var(--proof)" style="font:700 13px var(--font-mono)">PNG</text></svg><figcaption>Export<small>SVG and PNG</small></figcaption></figure></div>
+</div></div></div>
 </div>
-<div class="rpp-demo__workflow">
-<h2 class="gh">Map workflow</h2>
-<ul class="rpp-demo__ideas">
-<li><span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2.5 13 9.5-7 9.5 5-9.5 7Z"/><path d="m5.5 10.8 9.5 5m-6.5-7.2 9.5 5M5.5 14.6l9.5-7m-6.4 8.7 9.5-7"/></svg></span><strong>Pick terrain.</strong><small>Use a heightmap.</small></li>
-<li><span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 12.5c1-2.8 3.2-2 4.6-4.5s8.2-3.8 11-1.5 1.9 6-1 7.4-3.8 4.6-8 4.4-7.8-2.3-6.6-5.8Z"/><path d="M7.5 13c0-1.2 2-2.2 3.3-3.2s3.3-2 5.3-1 1.6 2.5-.1 3.6-3 2.7-5.5 2.6-3-1-3-2Z"/></svg></span><strong>Trace lines.</strong><small>Match heights.</small></li>
-<li><span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 9 4-2 4 .4 4-2.4L21 8l-1 3-5 1-4 2-7-2Z"/><path d="m3 13 1 2 7 2 4-2 5-1 1-2M3 17l1 2 7 2 4-2 5-1 1-2"/></svg></span><strong>Stack layers.</strong><small>Stack low to high.</small></li>
-</ul>
 </div>
-</article>
-</div>
-<figcaption class="rpp-demo__caption">Contour is a sample project. Try readme++ with the agent prompt below.</figcaption>
+<figcaption class="cmp__cap">Sample project</figcaption>
 </figure>
 
 <!-- rpp:slice id="install" anchor="install-with-your-agent" -->
