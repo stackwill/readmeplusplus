@@ -57,30 +57,27 @@
 /* ---------- Contour before and after: two README windows on a stage ---------- */
 .cmp {
   --plate: #ff7a3d; --plate-side: #ad421d; --plate-shadow: #73311e; --plate-top: #ffa177;
-  --stage: #161b22; --stage-dot: rgba(240, 246, 252, .07); --card-shadow: 0 18px 40px rgba(1, 4, 9, .55), 0 2px 6px rgba(1, 4, 9, .4);
-  margin: 0; padding: 26px 24px 18px; border: 1px solid var(--line); border-radius: 16px;
-  background: radial-gradient(var(--stage-dot) 1px, transparent 1.5px) 0 0 / 14px 14px, var(--stage);
+  --card-shadow: 0 18px 40px rgba(1, 4, 9, .55), 0 2px 6px rgba(1, 4, 9, .4);
+  margin: 0; padding: 4px 6px 2px;
 }
 [data-theme="light"] .cmp {
   --plate: #e66a34; --plate-side: #ab411a; --plate-shadow: #6d2e1c; --plate-top: #f49160;
-  --stage: #f3f5f8; --stage-dot: rgba(31, 35, 40, .09); --card-shadow: 0 16px 36px rgba(31, 35, 40, .16), 0 2px 6px rgba(31, 35, 40, .08);
+  --card-shadow: 0 16px 36px rgba(31, 35, 40, .16), 0 2px 6px rgba(31, 35, 40, .08);
 }
-.cmp__row { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+.cmp__row { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 34px; }
 .cmp__side { min-width: 0; }
-.slice .cmp__tag { margin: 0 0 12px 2px; color: var(--muted); font: 850 34px/1 var(--font-display); letter-spacing: -.03em; }
-.slice .cmp__side--after .cmp__tag { color: var(--ink); }
-.cmp__tag span { color: var(--proof); }
+.slice .cmp__tag { margin: 0 0 10px 1px; color: var(--ink); font: 600 22px/1.25 var(--font-text); letter-spacing: -.01em; }
 /* The arrow between the two windows. */
-.cmp__arrow { position: absolute; left: 50%; top: 50%; z-index: 2; display: grid; place-items: center; width: 34px; height: 34px; margin: 0 0 0 -17px; border-radius: 50%; background: var(--proof); box-shadow: 0 0 0 5px var(--stage); }
+.cmp__arrow { position: absolute; left: 50%; top: 50%; z-index: 2; display: grid; place-items: center; width: 34px; height: 34px; margin: 0 0 0 -17px; border-radius: 50%; background: var(--proof); box-shadow: 0 0 0 5px var(--ground); }
 .cmp__arrow::before { width: 13px; height: 13px; background: #fff; clip-path: polygon(0 40%, 55% 40%, 55% 10%, 100% 50%, 55% 90%, 55% 60%, 0 60%); content: ""; }
 .cmp__win { overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--ground); box-shadow: var(--card-shadow); }
 .cmp__bar { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border-bottom: 1px solid var(--line); background: var(--subtle); color: var(--ink); font: 600 12.5px/1 var(--font-text); }
 .cmp__bar::before { width: 13px; height: 13px; background: var(--muted); clip-path: polygon(0 10%, 30% 10%, 30% 25%, 70% 25%, 70% 10%, 100% 10%, 100% 90%, 0 90%, 0 10%, 12% 22%, 12% 78%, 88% 78%, 88% 37%, 12% 37%, 12% 22%); content: ""; }
 .cmp__bar span { color: var(--muted); font-weight: 400; }
-.cmp__body { position: relative; height: 414px; overflow: hidden; }
+.cmp__body { position: relative; height: 448px; overflow: hidden; }
 .cmp__body::after { position: absolute; inset: auto 0 0; height: 30px; background: linear-gradient(transparent, var(--ground)); content: ""; }
 /* Each page is laid out at full README size, then shrunk to fit the window. */
-.pg { width: 540px; --k: .685; padding: 22px 26px 0; transform: scale(var(--k, .66)); transform-origin: 0 0; color: var(--text); font: 400 16px/1.5 var(--font-text); }
+.pg { width: 540px; --k: .74; padding: 22px 26px 0; transform: scale(var(--k, .66)); transform-origin: 0 0; color: var(--text); font: 400 16px/1.5 var(--font-text); }
 .slice .pg h1, .slice .pg h2, .slice .pg p, .slice .pg ul, .slice .pg pre { margin: 0; letter-spacing: normal; }
 .slice .pg h2 { margin: 24px 0 14px; padding-bottom: 7px; color: var(--ink); font: 600 24px/1.25 var(--font-text); border-bottom: 1px solid var(--line); }
 .slice .pg pre { padding: 15px 16px; border-radius: 6px; background: var(--subtle); color: var(--ink); font: 400 15px/1.5 var(--font-mono); }
@@ -222,12 +219,11 @@
   .rpp-hero .rpp-hero__wordmark { margin-bottom: 18px; font-size: 70px; }
   .rpp-hero__summary { padding-top: 15px; }
   .rpp-hero .rpp-hero__sub { font-size: 22px; }
-  .cmp { padding: 18px 12px 14px; }
   .cmp__row { grid-template-columns: 1fr; gap: 36px; }
-  .slice .cmp__tag { font-size: 30px; }
-  .pg { --k: .62; }
-  .cmp__body { height: 366px; }
-  .cmp__side:first-child .cmp__body { height: 296px; }
+  .cmp__row { gap: 28px; }
+  .pg { --k: .665; }
+  .cmp__body { height: 392px; }
+  .cmp__side:first-child .cmp__body { height: 318px; }
   .cmp__arrow { display: none; }
   .cmp__bar { height: 40px; font-size: 15px; }
   .cmp__cap { font-size: 15px; }
@@ -309,7 +305,7 @@
 </div>
 <div class="cmp__arrow" aria-hidden="true"></div>
 <div class="cmp__side cmp__side--after">
-<p class="cmp__tag">After<span>.</span></p>
+<p class="cmp__tag">After</p>
 <div class="cmp__win"><div class="cmp__bar">README.md <span>· readme++</span></div><div class="cmp__body">
 <div class="pg pg--rpp">
 <div class="pg__head"><svg class="pg__rings" viewBox="0 0 270 164" aria-hidden="true"><path d="M24 98C32 50 90 16 156 15s108 32 110 74-42 70-116 70S18 140 24 98Z"/><path d="M58 96c5-33 46-57 99-57s83 25 83 52-33 49-91 49-96-16-91-44Z"/><path d="M92 95c3-20 33-35 70-35s53 15 53 33-25 31-63 31-63-11-60-29Z"/></svg>

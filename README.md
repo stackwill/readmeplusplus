@@ -15,11 +15,11 @@
 **[Install](#install-with-your-agent)** · [What it can do](#what-it-can-do) · [How it works](#how-it-works) · [Write your own](#write-your-own) · [Building blocks](#building-blocks) · [Limits](#limits) · [Credits](#credits)
 
 <picture>
-  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/contour.dark.narrow.ddbf4fbfec.webp">
-  <source media="(max-width: 1011px)" srcset="./assets/readme/contour.light.narrow.14ee52c39e.webp">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/contour.dark.426c2b2d67.webp">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/contour.light.3efa73b442.webp">
-  <img alt="Before README.md · plain Markdown Contour A toolkit for 3D maps. Install Works on macOS, Linux and Windows. bun add contour Features Contour lines from any heightmap Layered 3D relief Export to SVG and PNG After. README.md · readme++ Contour. A toolkit for 3D maps. Install macOS Linux Windows bun add contour Features Contour lines Any heightmap 3D relief Stacked in layers Export SVG and PNG Sample project" src="./assets/readme/contour.light.3efa73b442.webp" width="100%">
+  <source media="(max-width: 1011px) and (prefers-color-scheme:dark)" srcset="./assets/readme/contour.dark.narrow.ed2473f76d.webp">
+  <source media="(max-width: 1011px)" srcset="./assets/readme/contour.light.narrow.352bf25f43.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/contour.dark.e336391bc0.webp">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/readme/contour.light.6e30ab4b92.webp">
+  <img alt="Before README.md · plain Markdown Contour A toolkit for 3D maps. Install Works on macOS, Linux and Windows. bun add contour Features Contour lines from any heightmap Layered 3D relief Export to SVG and PNG After README.md · readme++ Contour. A toolkit for 3D maps. Install macOS Linux Windows bun add contour Features Contour lines Any heightmap 3D relief Stacked in layers Export SVG and PNG Sample project" src="./assets/readme/contour.light.6e30ab4b92.webp" width="100%">
 </picture>
 
 <div><a name="install-with-your-agent"></a></div>
